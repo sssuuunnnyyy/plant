@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>식물일지 2.0</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="식물일지">
+<meta name="theme-color" content="#F6F4EE">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEfUlEQVR4nO3cP25TTRSGcQexiUhUlMgVC2ABSFkArhAFBS0uEAuIEEo2QIGoHImWfVAhSiokNkFBcaWryPh1ru+fc97JeX76qsCXXM88M2Nf45w9f/NsBRzyIPsC4Is4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAelh9gVYeP/2xd5XLq9vUq7EylnxX2/9fxa3FU+k9LFyvIwhf+F+qxvHwImv3EfROE6a8rJ9VIxjxGTX7KNcHKOnuWAf5eLAcLXimLj6q20eteLASYgDEnFAKnT7fK5nDOqe+u5qd/Drm+2m+6PNdjPLBYThjbfxVA3qrzWXCMfKybo5HljGwf+9+2/Wi1oEO8cYs0xt/01s9xJ2jny2uwhxWPDsg2PFheEp02Qc/dP+4wvOZ5Qb1dJ9jtF7b1/J9Fsd6/OLid9hIIey24hjriP5x59vE79DWBwrgz6sjxXPp2lhdle73D58X60UL6OTOwiOO8dyI7I+v5hyskSeKQ68do5W7itHShwQrzgCjF79idtGVh8ux0rk4x9xuFQ7UDoWO0f8yjhpsmuWsXKII2vPHDjlJmWkjFJ+HInunHiTMrIkx5H+2mR9fnGwgMvrG7eP2MePVeYT0vQyOt1dyM8fvvRfefXuZf9HJheZovSxguPS4vBZkT5X4iYnDqv5OP7mVvpbo4ly4mhrxNu62hmxcwy6mJp9JMRhVcaq6sQPkRCH1WQMv5j0y46/AHaOE6T3Eaz0fY5qk32qhDukTd927HuKfAhZEXOsQHL5xz7Bpq/F7jsEhJ549lV/tTLR0o+Fjya0bbPdLDSF6auo3LGy6ETOcsqkN9HjvZU5dbvIlEdnNTJpO0fwC9rgQb/9ivf4pmJVw55yx0qwfu6dI1Ay4wh4NdjilPjg1Qqk/GNlof2DPWO6/Dg6cyVCEzNyiaMz+m0tmliCVxw9Vcne7xFP/90391sbvxMswMEPNRXHqxVIxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFACvqXYJ+ePon5QbPwv9rX338G/BR2DkjEAYk4IBEHJOKAZPq5lXh/v37MvgQ77ByQiAMScUAKes6xd0fv6vGjmJ97b2x//Y7/oewckHLiSFkH7coaLnYOSGlxsHkMlDhQ7ByQMuNg87hT7hCxc0BKjoPN44j0wWHngJQfR/r68OQwLPlxwJZFHA6rxIrJgFjEAU8ucZisFQc+Q+ESBwwZxeGzYhJZDYJRHHDjFYfVuonn9vC94oAVuzjcVk8YwwduFwd8OMZhuIaW5vmQHeOACdM4PFfSQmwfrGkccOD7KXvb9VQHOwck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJD+AfP8Mh4d2W5mAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEfUlEQVR4nO3cP25TTRSGcQexiUhUlMgVC2ABSFkArhAFBS0uEAuIEEo2QIGoHImWfVAhSiokNkFBcaWryPh1ru+fc97JeX76qsCXXM88M2Nf45w9f/NsBRzyIPsC4Is4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAelh9gVYeP/2xd5XLq9vUq7EylnxX2/9fxa3FU+k9LFyvIwhf+F+qxvHwImv3EfROE6a8rJ9VIxjxGTX7KNcHKOnuWAf5eLAcLXimLj6q20eteLASYgDEnFAKnT7fK5nDOqe+u5qd/Drm+2m+6PNdjPLBYThjbfxVA3qrzWXCMfKybo5HljGwf+9+2/Wi1oEO8cYs0xt/01s9xJ2jny2uwhxWPDsg2PFheEp02Qc/dP+4wvOZ5Qb1dJ9jtF7b1/J9Fsd6/OLid9hIIey24hjriP5x59vE79DWBwrgz6sjxXPp2lhdle73D58X60UL6OTOwiOO8dyI7I+v5hyskSeKQ68do5W7itHShwQrzgCjF79idtGVh8ux0rk4x9xuFQ7UDoWO0f8yjhpsmuWsXKII2vPHDjlJmWkjFJ+HInunHiTMrIkx5H+2mR9fnGwgMvrG7eP2MePVeYT0vQyOt1dyM8fvvRfefXuZf9HJheZovSxguPS4vBZkT5X4iYnDqv5OP7mVvpbo4ly4mhrxNu62hmxcwy6mJp9JMRhVcaq6sQPkRCH1WQMv5j0y46/AHaOE6T3Eaz0fY5qk32qhDukTd927HuKfAhZEXOsQHL5xz7Bpq/F7jsEhJ549lV/tTLR0o+Fjya0bbPdLDSF6auo3LGy6ETOcsqkN9HjvZU5dbvIlEdnNTJpO0fwC9rgQb/9ivf4pmJVw55yx0qwfu6dI1Ay4wh4NdjilPjg1Qqk/GNlof2DPWO6/Dg6cyVCEzNyiaMz+m0tmliCVxw9Vcne7xFP/90391sbvxMswMEPNRXHqxVIxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFACvqXYJ+ePon5QbPwv9rX338G/BR2DkjEAYk4IBEHJOKAZPq5lXh/v37MvgQ77ByQiAMScUAKes6xd0fv6vGjmJ97b2x//Y7/oewckHLiSFkH7coaLnYOSGlxsHkMlDhQ7ByQMuNg87hT7hCxc0BKjoPN44j0wWHngJQfR/r68OQwLPlxwJZFHA6rxIrJgFjEAU8ucZisFQc+Q+ESBwwZxeGzYhJZDYJRHHDjFYfVuonn9vC94oAVuzjcVk8YwwduFwd8OMZhuIaW5vmQHeOACdM4PFfSQmwfrGkccOD7KXvb9VQHOwck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJD+AfP8Mh4d2W5mAAAAAElFTkSuQmCC">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%EC%8B%9D%EB%AC%BC%EC%9D%BC%EC%A7%80%202.0%22%2C%20%22short_name%22%3A%20%22%EC%8B%9D%EB%AC%BC%EC%9D%BC%EC%A7%80%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22scope%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23F6F4EE%22%2C%20%22theme_color%22%3A%20%22%23F6F4EE%22%2C%20%22lang%22%3A%20%22ko%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAANzUlEQVR4nO3dsWpl1xXHYU2YV0hhSBVSBVd5gGkDBj%2BAVRkXLqb1FMYPMJigeYEUxpUG0qbKS7gKrkKqQIq8QooUF4QiIVnS3Wfvtfb/%2B6phLJvje89Zv73P0ZVeffb2zQUAeX61%2BgAAWEMAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEer36AGC277754qF/9P7Dx5lHAmu9%2Buztm9XHAId7ZOg/RAzYngCwuReM/ttkgI0JANs6c/TfJgNsyUNg9jRw%2Bg//r0ERdgDs5tBhbSvATuwA2MrRS3VbAXYiAOxjznTWALYhAGxi5lzWAPYgAOxg/kTWADYgALS3ahZrAN0JAL2tncIaQGsCQGMV5m%2BFY4CXEQCAUAJAV3WW3nWOBJ5FAGip2sytdjzwFAIAEEoA6KfmcrvmUcEjBIBmKs/ZyscG9wkAQCgBoJP6S%2Bz6Rwg3BAAglAAAhBIA2uhyd6XLcYIAAIQSAHrotazudbTEEgCAUAIAEEoAaKDjHZWOx0waAQAIJQAAoQQAIJQAUF3fm%2Bl9j5wQAgAQSgAAQgkAbOX66nr1IdDG69UHADzJncl%2B%2Be7yoVl/%2BvubL7h8dznh8OhIAKCo66vrX5zyj//rD32lNnDy6rO3b1YfAzxog2%2Bkef/h49O/eNUNHCXIZAcAK52W%2BRer793fv7%2B06kiYSQBgmdPYLfjY9uaQlGBvAgBrFJz79ynB3gQApmox9%2B9Tgi0JAEzSdPTf4duHdiIAcKw95v4dNgR78Elg4OW2zFsOAQDOcn11LQNNCQAwgAx05BkAMIxnA73YAQCEsgMAxrMVaMEOADiQBwOVCQBwLA0oy4%2BDprrWPxH6008%2BX30IhbgdVI0dADCJrUA1HgLzmDs/rf7%2BL6h65G9Of7Do4zYPh0txC4j/c8Qa7cwkuAW0JQGoQAC4uJi%2BN39WCQRgVxqwnAAkqnYr9vFBIAAb04C1BCBItbl/30PjoGkDTP8nkoFVPASOUH/0n3hCmMk3C6wiADvrMvfvMxFgAgHYUN%2B5f5vdQBS/aXIJzwD2scfcf8jf//3X1YfwPB4AvIwGzOSTwJvYe/qTw5k8kwDswDXDTpzP03gG0FjUdfLpJ583ugvk/g8tCEA/UXOfTJ4Jz%2BEWEG10WVZ3OU4QgE6ur64t/8nhbD%2BaAPRg9JPJaX8oAWjANXCj/t2V%2BkcINwSgNAt/cAkcRwBopvISu/KxtaYBB/FtoBU53R9X8zMBpj/t2AEADVgVHcEPg6vFWf50pTYBlv9z%2BGjYWHYAhZj%2Bz1Jn5tY5ku25RsbyDKAEpzUwnx0AjVVYelc4BngZAVjP8v8ca%2Bev6T%2Bf62Ugt4BWcioPseq7Qk1/urMDYAfzZ7Hpv5CV0yh2AGs4g4ebuQ8w/dmDHQD7mDOXTX%2B2IQBs5ejpbPoXYQ89hE8Cz%2BbEnWP47aD3Hz5676rxweAz2QGwp7FL9fcfPg78rzGE6X8%2BD4HnsX6c7NSAM7cCRn9Z11fXGnAmAWBzpwn%2B3TdfvOxfvO3y3aWKsxMBmMTgWOv9h48/fP/j6c//%2BM/fHvqy3/36jxcXF199%2B%2BWUg4LFBGAG07%2BU05RnA%2B4CnclDYHgG44adCMDhLP/X8vrDQwQAIJQAHOj66tryc7nhN23cBSrFJXYOAWBzBsTe9PgcAgDPZuiwBwE4ioVnEYb13lxo5xAANnfQgNCVIrwR5xCAQ1iV1GFA7M21dg4BGM8ZGUJa6E4AgMZk%2BBwCAC9n%2Bixnw30OARjM6VjKhAGtAfQlAOxMj7cnwOcQAIBQAjCS9WY1c5aHl%2B8urUPpSABGMgWSefdpRwBGsgMoZfJE9u7TjgAM4/oP50YQ7QjAMC5%2BLpwGc3m1zyQAw9gBcGIq0YUAsCdTeHve4vMJAIxnNtGCALChCvO3wjHA4wQAjuL7go7jhR1CAABCCQC7qbY2tA8Yzus5igCM4XtAizAatuctHkgAxnBSVlD5XbAPoCABYB/192EaQCkCMEb90bO9LkvsFgdZlldvLAEYw3m5Vq/Xv0urqvGiDScAsIZx9ixeriMIACxjqD2RF%2Bogr1cfwD4u3116EjBf99Fwc/xOHuYTgGFcwDBc98AX5xYQlODJ8H1ekKMJwDBO1sm2nJj7/R%2B9mJdiAgGgpY2nw5Zhey6vwByeAUBFsQ%2BHjf6Z7ABGcu7OEfU652wIcv5P6xAAmjEjYBS3gAbzaQCOsPcdIVFfRQDowYw42awE3ta1BABaal0Cc78IARjvdHJ3vCxrMiwe1%2B5884bWIQCwg8obgtODMXO/IAGgLiPjBW6XoMLm4HQM3sqaBOAovh2ItW5m7uTNgVnfiM8BUJQ5MtzNJ61uf%2BTqzNf59gLfJ7naefXZ2zerj2Fz9gHPddAQ%2BeH7H5/4lV99%2B%2BURB9DI/Vv2d/7GPf09uAVEIWZKEfffiDt/453ag1tAh3OpPJEXCiYTgBmMtse5dwxLCMAkBhxQjWcA81T4puxSRBHWsgNgDdMflhOA2Qw%2Bd/yhCLeAFoi9F2TuQykCsEzOz4ow96Emt4BWcjMEWMgOYL1dtwLaBsUJQAmVf5j7Cxj90IIA1NJ6N2DuQy8CUE673YC5D00JQF3Fv1vU3IfuBKC6Oz%2BEfe2RnA7A6Ic9CEAnS%2B4O3R73Rj/sRABauj%2BIz0zCndW93/cECfxKyN088sv8Tn%2BIHfR%2BJSTcIQCkEAC4w4%2BCAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQr1efQA9/PkPv199CMzj7d7D1z/9vPoQqrMDAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEL5fQCk%2BO9f/rT6EKAWOwCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQyo%2BCeJKvf/r5F7/m6re/mXAkwMXFxbt//mv1IezADgAglAAMY0kCc7jWRhEAgFACMJKFCRzNVTaQAACEEoDBLE/gOK6vsQQAIJQAjGeRAkdwZQ0nAAChBOAQliowlmvqCAIAEEoAjmLBAqO4mg4iAAChBOBAli1wPtfRcQQAIJQAHMviBc7hCjqUAACEEoDDWcLAy7h2jiYAAKEEYAYLGXguV80EAgAQSgAmsZyBp3O9zCEAAKEEYB6LGngKV8o0AgAQSgCmsrSBx7lGZhIAgFACMJsFDjzE1TGZAACEEoAFLHPgPtfFfAIAEEoA1rDYgdtcEUsIAEAoAVjGkgdOXAurCABAKAFYycIHXAULCQBAKAFYzPKHZM7/tQQAIJQArGcRRCZn/nICABBKAEqwFCKNc74CAQAIJQBVWBCRw9lehAAAhBKAQiyLSOA8r0MAAEIJQC0WR%2BzNGV6KAACEEoByLJHYlXO7GgEACCUAFVkosR9ndUECABBKAIqyXGInzueaBAAglADUZdHEHpzJZQkAQCgBKM3Sie6cw5UJAEAoAajOAoq%2BnL3FCQBAKAFowDKKjpy39QkAQCgB6MFiil6csS0IAEAoAWjDkoounKtdCABAKAHoxMKK%2BpyljQgAQCgBaMbyisqcn70IAEAoAejHIouanJntCABAqNerD4CXsNQCzmcHABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUP8DYdxnbYOQJKYAAAAASUVORK5CYII%3D%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEfUlEQVR4nO3cP25TTRSGcQexiUhUlMgVC2ABSFkArhAFBS0uEAuIEEo2QIGoHImWfVAhSiokNkFBcaWryPh1ru%2Bfc97JeX76qsCXXM88M2Nf45w9f/NsBRzyIPsC4Is4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAelh9gVYeP/2xd5XLq9vUq7EylnxX2/9fxa3FU%2Bk9LFyvIwhf%2BF%2BqxvHwImv3EfROE6a8rJ9VIxjxGTX7KNcHKOnuWAf5eLAcLXimLj6q20eteLASYgDEnFAKnT7fK5nDOqe%2Bu5qd/Drm%2B2m%2B6PNdjPLBYThjbfxVA3qrzWXCMfKybo5HljGwf%2B9%2B2/Wi1oEO8cYs0xt/01s9xJ2jny2uwhxWPDsg2PFheEp02Qc/dP%2B4wvOZ5Qb1dJ9jtF7b1/J9Fsd6/OLid9hIIey24hjriP5x59vE79DWBwrgz6sjxXPp2lhdle73D58X60UL6OTOwiOO8dyI7I%2Bv5hyskSeKQ68do5W7itHShwQrzgCjF79idtGVh8ux0rk4x9xuFQ7UDoWO0f8yjhpsmuWsXKII2vPHDjlJmWkjFJ%2BHInunHiTMrIkx5H%2B2mR9fnGwgMvrG7eP2MePVeYT0vQyOt1dyM8fvvRfefXuZf9HJheZovSxguPS4vBZkT5X4iYnDqv5OP7mVvpbo4ly4mhrxNu62hmxcwy6mJp9JMRhVcaq6sQPkRCH1WQMv5j0y46/AHaOE6T3Eaz0fY5qk32qhDukTd927HuKfAhZEXOsQHL5xz7Bpq/F7jsEhJ549lV/tTLR0o%2BFjya0bbPdLDSF6auo3LGy6ETOcsqkN9HjvZU5dbvIlEdnNTJpO0fwC9rgQb/9ivf4pmJVw55yx0qwfu6dI1Ay4wh4NdjilPjg1Qqk/GNlof2DPWO6/Dg6cyVCEzNyiaMz%2Bm0tmliCVxw9Vcne7xFP/90391sbvxMswMEPNRXHqxVIxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFACvqXYJ%2BePon5QbPwv9rX338G/BR2DkjEAYk4IBEHJOKAZPq5lXh/v37MvgQ77ByQiAMScUAKes6xd0fv6vGjmJ97b2x//Y7/oewckHLiSFkH7coaLnYOSGlxsHkMlDhQ7ByQMuNg87hT7hCxc0BKjoPN44j0wWHngJQfR/r68OQwLPlxwJZFHA6rxIrJgFjEAU8ucZisFQc%2BQ%2BESBwwZxeGzYhJZDYJRHHDjFYfVuonn9vC94oAVuzjcVk8YwwduFwd8OMZhuIaW5vmQHeOACdM4PFfSQmwfrGkccOD7KXvb9VQHOwck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJD%2BAfP8Mh4d2W5mAAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22180x180%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --bg:#F6F4EE; --ink:#23271F; --sub:#9AA08F; --line:#ECE9DE;
+    --green:#4C7A3E; --green-d:#3D5E30; --green-soft:#F2F8EF;
+    --warn:#C77A3E; --warn-soft:#FBF3EC; --card:#fff;
+  }
+  html,body{height:100%;}
+  body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.5;overflow:hidden;}
+  #app{position:relative;width:100%;height:100vh;max-width:500px;margin:0 auto;overflow:hidden;background:var(--bg);}
+
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;}
+  .screen.active{display:flex;}
+  .content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .content::-webkit-scrollbar{display:none;}
+  .safetop{height:env(safe-area-inset-top,0);}
+
+  .appbar{padding:14px 20px 8px;display:flex;justify-content:space-between;align-items:center;flex:none;}
+  .appbar .greet .d{font-size:11.5px;color:var(--sub);letter-spacing:.02em;}
+  .appbar .greet .h{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:1px;}
+  .appbar .title{font-size:21px;font-weight:800;letter-spacing:-.02em;}
+  .appbar .title small{font-size:12px;color:var(--sub);font-weight:600;margin-left:5px;}
+  .iconbtn{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;color:#5E7350;flex:none;cursor:pointer;}
+  .addbtn{background:var(--green);color:#fff;border:none;font-size:12.5px;font-weight:800;padding:9px 13px;border-radius:12px;cursor:pointer;}
+
+  .strip{margin:2px 16px 14px;display:flex;gap:9px;}
+  .schip{flex:1;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center;position:relative;box-shadow:0 3px 10px rgba(40,50,30,.05);cursor:pointer;}
+  .schip .num{font-size:23px;font-weight:800;letter-spacing:-.02em;}
+  .schip .lab{font-size:10px;color:var(--sub);margin-top:2px;}
+  .schip.alert .num{color:var(--warn);}
+  .schip .arr{position:absolute;top:8px;right:10px;font-size:11px;color:#C3C7B4;}
+
+  .sect{padding:6px 20px 8px;display:flex;justify-content:space-between;align-items:center;}
+  .sect .t{font-size:13px;font-weight:800;letter-spacing:-.01em;}
+  .sect .t b{color:var(--warn);}
+  .sect .more{font-size:11px;color:#A9AE9B;}
+
+  .deck{display:flex;gap:12px;padding:2px 16px 8px;overflow-x:auto;}
+  .deck::-webkit-scrollbar{display:none;}
+  .ccard{flex:none;width:165px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(40,50,30,.08);}
+  .ccard .cph{height:118px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;cursor:pointer;background-size:cover;background-position:center;}
+  .ccard .badge{position:absolute;top:9px;left:9px;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;}
+  .ccard .cbody{padding:11px 12px 13px;}
+  .ccard .cn{font-size:15px;font-weight:800;letter-spacing:-.01em;}
+  .ccard .csu{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .ccard .csu.warn{color:var(--warn);font-weight:700;}
+  .ccard .cbtn{margin-top:11px;width:100%;border:none;background:var(--green);color:#fff;font-size:13px;font-weight:800;padding:10px;border-radius:12px;cursor:pointer;}
+  .ccard .cbtn.done{background:#DCEBD3;color:#6E9560;}
+
+  .jlist{padding:0 16px;}
+  .jrow{padding:9px 4px;border-bottom:1px solid #EFEDE3;display:flex;align-items:center;gap:11px;cursor:pointer;}
+  .jrow:last-child{border-bottom:none;}
+  .jrow .jt{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;background-size:cover;background-position:center;}
+  .jrow .jm{flex:1;min-width:0;}
+  .jrow .jn{font-size:13.5px;font-weight:700;}
+  .jrow .js{font-size:11px;color:var(--sub);}
+  .jrow .jc{font-size:11px;color:#C3C7B4;}
+
+  .ctrl{padding:4px 18px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .segs{display:flex;background:#EAE7DC;border-radius:11px;padding:3px;gap:2px;}
+  .segs .s{font-size:11.5px;font-weight:700;color:#8B9179;padding:6px 12px;border-radius:8px;cursor:pointer;}
+  .segs .s.on{background:#fff;color:var(--green-d);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .sortbtn{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#7E8472;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:10px;cursor:pointer;}
+
+  .ghead{padding:10px 20px 6px;display:flex;align-items:center;gap:7px;}
+  .ghead .gt{font-size:12.5px;font-weight:800;}
+  .ghead .gc{font-size:10.5px;color:#A9AE9B;}
+  .ghead .gline{flex:1;height:1px;background:#EAE7DC;}
+  .grid{padding:2px 14px 8px;display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 14px rgba(40,50,30,.08);position:relative;}
+  .pcard .pph{height:118px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;cursor:pointer;background-size:cover;background-position:center;}
+  .pcard .health{position:absolute;top:12px;left:11px;width:9px;height:9px;border-radius:50%;border:2px solid #fff;}
+  .pcard .hb{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.12);border:none;cursor:pointer;}
+  .pcard .pbody{padding:9px 11px 11px;cursor:pointer;}
+  .pcard .pn{font-size:14px;font-weight:800;}
+  .pcard .psp{font-size:10px;color:#A9AE9B;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pcard .pw{font-size:11px;margin-top:6px;color:#7E8472;}
+  .pcard .pw.warn{color:var(--warn);font-weight:700;}
+
+  .archive{margin:10px 18px 30px;padding:11px 14px;background:#EFEDE3;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8B9179;font-weight:700;cursor:pointer;}
+
+  .dhead{height:200px;position:relative;display:flex;align-items:flex-end;flex:none;}
+  .dhead .dph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:68px;background-size:cover;background-position:center;}
+  .dhead .dov{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(15,20,10,.82));}
+  .dhead .backbtn{position:absolute;top:46px;left:14px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:18px;border:none;cursor:pointer;}
+  .dhead .editbtn{position:absolute;top:46px;right:14px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:15px;border:none;cursor:pointer;}
+  .dhead .dc{position:relative;z-index:1;padding:14px 18px;color:#fff;width:100%;}
+  .dhead .dc .dn{font-size:22px;font-weight:800;}
+  .dhead .dc .dsp{font-size:11.5px;color:#E2E8D6;margin-top:1px;}
+  .dhead .dc .dmeta{font-size:10.5px;color:#CFE0BE;margin-top:6px;display:flex;gap:10px;}
+  .dact{display:flex;gap:8px;padding:11px 18px 6px;flex:none;}
+  .dact button{flex:1;border:none;font-size:13px;font-weight:800;padding:12px;border-radius:13px;cursor:pointer;}
+  .dact .a1{background:var(--green);color:#fff;}
+  .dact .a2{background:var(--card);color:var(--green-d);border:1px solid #D7E0CF;}
+
+  .tabs{display:flex;padding:4px 16px;gap:3px;border-bottom:1px solid var(--line);flex:none;}
+  .tabs .t{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:var(--sub);padding:10px 2px 11px;position:relative;cursor:pointer;}
+  .tabs .t.on{color:var(--green-d);font-weight:800;}
+  .tabs .t.on::after{content:"";position:absolute;bottom:-1px;left:16%;right:16%;height:2.5px;background:var(--green);border-radius:2px;}
+  .tabpane{padding:6px 16px 30px;}
+
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:4px 14px;margin-top:11px;box-shadow:0 4px 12px rgba(40,50,30,.05);}
+  .gcard .gh{font-size:11px;font-weight:800;letter-spacing:.06em;color:#A0A693;text-transform:uppercase;padding:11px 0 7px;display:flex;justify-content:space-between;align-items:center;}
+  .gcard .gh .ed{font-size:11px;color:var(--green);font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer;}
+  .gcard .ln{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #F1EFE6;gap:12px;}
+  .gcard .ln:first-of-type{border-top:none;}
+  .gcard .ln .k{font-size:12.5px;color:#7E8472;flex:none;}
+  .gcard .ln .v{font-size:12.5px;font-weight:700;text-align:right;}
+  .gcard .para{font-size:12.5px;line-height:1.55;padding:8px 0 11px;}
+  .statline{display:flex;padding:11px 0 12px;}
+  .statline .st{text-align:center;flex:1;}
+  .statline .st+.st{border-left:1px solid #F1EFE6;}
+  .statline .num{font-size:18px;font-weight:800;color:var(--green-d);}
+  .statline .lab{font-size:9.5px;color:var(--sub);margin-top:2px;}
+
+  .placeholder-note{background:#F0F4EC;border:1px dashed #C5D6BC;border-radius:12px;padding:14px;margin-top:11px;font-size:12px;color:#5E7D52;text-align:center;line-height:1.5;}
+
+  .seasonbox{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;padding:8px 0 11px;}
+  .season{border:1px solid var(--line);border-radius:9px;padding:7px 3px;text-align:center;}
+  .season.now{border-color:var(--green);background:var(--green-soft);}
+  .season .sn{font-size:9px;color:var(--sub);}
+  .season .sd{font-size:13px;font-weight:800;color:var(--green-d);margin-top:1px;}
+  .speclink{background:var(--green);color:#fff;text-align:center;font-size:12.5px;font-weight:800;padding:12px;border-radius:12px;margin-top:8px;cursor:pointer;}
+  .issue{padding:9px 0;border-top:1px solid #F1EFE6;}
+  .issue:first-child{border-top:none;}
+  .issue .sym{font-size:12.5px;font-weight:700;color:var(--warn);}
+  .issue .sol{font-size:11.5px;color:#7E8472;margin-top:2px;}
+
+  .nav{height:62px;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;flex:none;padding-bottom:env(safe-area-inset-bottom,0);}
+  .nav .it{font-size:10px;color:#AEB29F;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;}
+  .nav .it.on{color:var(--green);font-weight:800;}
+  .nav .it i{font-size:18px;font-style:normal;}
+
+  .fab{position:absolute;bottom:80px;right:calc(50% - 250px + 20px);width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(76,122,62,.5);z-index:40;cursor:pointer;border:none;}
+  @media(max-width:500px){.fab{right:20px;}}
+
+  .sheet-mask{position:absolute;inset:0;background:rgba(20,24,14,.4);z-index:60;display:none;}
+  .sheet-mask.show{display:block;}
+  .sheet{position:absolute;left:50%;transform:translateX(-50%) translateY(100%);bottom:0;width:100%;max-width:500px;background:var(--bg);border-radius:24px 24px 0 0;z-index:61;transition:transform .26s cubic-bezier(.3,.8,.4,1);max-height:90%;display:flex;flex-direction:column;}
+  .sheet.show{transform:translateX(-50%) translateY(0);}
+  .sheet .grip{width:38px;height:4px;border-radius:2px;background:#D2CFC0;margin:10px auto 4px;flex:none;}
+  .sheet .shead{padding:8px 18px 6px;display:flex;align-items:center;justify-content:space-between;flex:none;}
+  .sheet .shead .x{font-size:20px;color:var(--sub);background:none;border:none;cursor:pointer;}
+  .sheet .shead .st{font-size:15px;font-weight:800;}
+  .sheet .shead .save{font-size:13px;font-weight:800;color:var(--green);background:none;border:none;cursor:pointer;}
+  .sheet .sbody{padding:4px 18px 30px;overflow-y:auto;}
+  .sheet .sbody::-webkit-scrollbar{display:none;}
+
+  .fl{font-size:11px;font-weight:800;letter-spacing:.05em;color:#A0A693;text-transform:uppercase;margin:14px 0 8px;}
+  .inp{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:14px;color:var(--ink);width:100%;font-family:inherit;}
+  .inp::placeholder{color:#A9AE9B;}
+  select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%239AA08F' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+  .photobox{background:#fff;border:2px dashed #D2CFC0;border-radius:15px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--sub);cursor:pointer;overflow:hidden;background-size:cover;background-position:center;}
+  .photobox .ic{font-size:30px;}.photobox .tx{font-size:12px;font-weight:700;}
+  .bigbtn{width:100%;background:var(--green);color:#fff;border:none;font-size:14px;font-weight:800;padding:14px;border-radius:13px;margin-top:18px;cursor:pointer;}
+  .bigbtn:disabled{background:#CFD8C7;color:#fff;}
+  .ghostbtn{width:100%;background:none;color:var(--warn);border:none;font-size:13px;font-weight:700;padding:12px;margin-top:6px;cursor:pointer;}
+
+  .toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%) translateY(12px);width:calc(100% - 32px);max-width:468px;background:#23271F;color:#fff;border-radius:13px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;z-index:65;opacity:0;transition:all .25s;pointer-events:none;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  .toast .undo{font-weight:800;color:#A8D08C;cursor:pointer;}
+
+  .confirm-mask{position:absolute;inset:0;background:rgba(20,24,14,.45);z-index:70;display:none;align-items:center;justify-content:center;}
+  .confirm-mask.show{display:flex;}
+  .confirm{background:#fff;border-radius:22px;padding:28px 24px;text-align:center;width:78%;max-width:320px;animation:pop .3s;}
+  @keyframes pop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .confirm .bigic{width:88px;height:88px;border-radius:50%;background:#EAF3E4;display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 14px;}
+  .confirm .ct{font-size:18px;font-weight:800;}
+  .confirm .cs{font-size:13px;color:#8B9179;margin-top:4px;}
+  .confirm .cnext{font-size:12.5px;color:var(--green);font-weight:700;margin-top:12px;}
+
+  .search{margin:2px 16px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13px;color:#A9AE9B;display:flex;gap:7px;}
+  .seclbl{padding:8px 18px 6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#A0A693;text-transform:uppercase;}
+  .spcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;align-items:center;gap:12px;margin:0 14px 8px;box-shadow:0 3px 10px rgba(40,50,30,.05);cursor:pointer;}
+  .spcard .spph{width:50px;height:50px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:25px;}
+  .spcard .spn{font-size:14px;font-weight:800;}
+  .spcard .spsc{font-size:10.5px;color:#A9AE9B;font-style:italic;}
+  .spcard .splink{font-size:10px;color:#5E7D52;margin-top:3px;}
+  .spcard .badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;flex:none;}
+  .badge.conf{background:#E9F2E3;color:var(--green);}
+  .badge.imp{background:#FBF1E8;color:var(--warn);}
+  .spcard .ar{color:#C3C7B4;flex:none;}
+
+  .setgrp{margin:11px 16px 0;}
+  .setgrp .sgl{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#A0A693;text-transform:uppercase;margin:0 4px 6px;}
+  .setrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;gap:11px;margin-bottom:7px;cursor:pointer;}
+  .setrow .ic{font-size:19px;}.setrow .stt{font-size:13px;font-weight:700;}.setrow .sss{font-size:10.5px;color:var(--sub);}
+  .setrow .sm{flex:1;}.setrow .ar{color:#C3C7B4;}
+  .statbar{display:flex;gap:7px;margin:0 16px 10px;}
+  .statbar .sc{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 6px;text-align:center;}
+  .statbar .sc .n{font-size:17px;font-weight:800;color:var(--green-d);}.statbar .sc .l{font-size:9px;color:var(--sub);margin-top:2px;}
+
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:50px 30px;line-height:1.7;}
+  .empty .ic{font-size:40px;margin-bottom:12px;}
+  .stage-badge{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:rgba(76,122,62,.92);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;z-index:100;}
+
+  /* ---- 기록 폼 (2단계) ---- */
+  .fl .auto{font-size:9.5px;font-weight:700;color:var(--green);background:#E9F2E3;border-radius:999px;padding:2px 7px;letter-spacing:0;text-transform:none;margin-left:6px;}
+  .recsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+  .recbtn{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 8px;text-align:center;cursor:pointer;}
+  .recbtn .ic{font-size:30px;}.recbtn .rl{font-size:12.5px;font-weight:700;margin-top:7px;}
+  .typegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .typebtn{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 10px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;cursor:pointer;}
+  .typebtn .ic{font-size:21px;}
+  .typebtn.on{border-color:var(--green);background:var(--green-soft);color:var(--green-d);}
+  .envcard{background:#F0F4EC;border:1px solid #D9E4D0;border-radius:14px;padding:12px;}
+  .envcard .et{font-size:12px;font-weight:800;color:#5E7D52;display:flex;justify-content:space-between;align-items:center;}
+  .envcard .chg{font-size:10.5px;color:#7E9570;font-weight:700;cursor:pointer;}
+  .weather{display:flex;gap:5px;margin:9px 0;}
+  .wbtn{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 0;text-align:center;cursor:pointer;}
+  .wbtn .we{font-size:18px;}.wbtn .wl{font-size:8.5px;color:var(--sub);margin-top:1px;}
+  .wbtn.on{border-color:var(--green);background:var(--green-soft);}
+  .th{display:flex;gap:8px;}
+  .th .ti2{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;display:flex;align-items:center;gap:5px;}
+  .th .ti2 .tl{font-size:11px;color:var(--sub);}
+  .th .ti2 input{border:none;font-size:15px;font-weight:800;flex:1;text-align:right;width:100%;background:none;font-family:inherit;color:var(--ink);}
+  .th .ti2 .tu{font-size:11px;color:var(--sub);}
+  .dater{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;justify-content:space-between;align-items:center;}
+  .dater .dl{font-size:12.5px;color:#7E8472;}.dater .dv{font-size:13px;font-weight:700;}
+  .health5{display:flex;gap:6px;}
+  .hbtn{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 0;text-align:center;cursor:pointer;}
+  .hbtn .e{font-size:19px;}.hbtn .l{font-size:8.5px;color:var(--sub);margin-top:2px;}
+  .hbtn.on{border-color:var(--green);background:var(--green-soft);}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tagchip{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:#EAE7DC;color:#8B9179;cursor:pointer;}
+  .tagchip.on{background:var(--green);color:#fff;}
+  .measure{display:flex;gap:8px;}
+  .measure .mi{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;display:flex;align-items:center;gap:6px;}
+  .measure .ml{font-size:11px;color:var(--sub);}
+  .measure input{border:none;font-size:14px;font-weight:700;flex:1;text-align:right;background:none;width:100%;font-family:inherit;color:var(--ink);}
+  .measure .mu{font-size:11px;color:var(--sub);}
+  .evlist .evi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;}
+  .evlist .evi .ic{font-size:22px;}.evlist .evi .et{font-size:14px;font-weight:700;}.evlist .evi .es{font-size:11px;color:var(--sub);}
+  .evlist .evi .ar{margin-left:auto;color:#C3C7B4;}
+  textarea.inp{height:80px;resize:none;}
+
+  /* timeline (2단계 실제) */
+  .tlfilter{display:flex;gap:6px;margin:10px 0;}
+  .chip{font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:#EAE7DC;color:#8B9179;cursor:pointer;}
+  .chip.on{background:var(--green);color:#fff;}
+  .tl{position:relative;padding-left:20px;}
+  .tl::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#E2DFD3;}
+  .ti{position:relative;margin-bottom:13px;}
+  .ti .dot{position:absolute;left:-19px;top:3px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bg);}
+  .ti .dt{font-size:10px;color:#A9AE9B;}
+  .ti .ev{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:3px;}
+  .ti .ev.event{background:var(--warn-soft);border-color:#F0DEC9;}
+  .ti .ev .et{font-size:12.5px;font-weight:700;}
+  .ti .ev .es{font-size:11px;color:#8B9179;margin-top:1px;}
+  .ti .ev .envtag{font-size:10px;color:#7E9570;margin-top:4px;}
+  .ti.care .ev .et{font-weight:600;color:#5E7350;}
+  .ti .ev .del{float:right;font-size:11px;color:#C3C7B4;cursor:pointer;}
+  /* ===== 3단계: 사진 ===== */
+  .photobox .repl{font-size:12px;font-weight:700;color:#fff;background:rgba(35,39,31,.5);padding:5px 12px;border-radius:20px;}
+  .photorow{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px;}
+  .jph{width:72px;height:72px;border-radius:12px;background:#EEE9DC;background-size:cover;background-position:center;position:relative;cursor:pointer;flex:none;}
+  .jph .rm{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#23271F;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .addph{width:72px;height:72px;border-radius:12px;border:2px dashed #D2CFC0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sub);cursor:pointer;flex:none;}
+  .addph .ic{font-size:22px;line-height:1;}.addph .t2{font-size:10px;margin-top:2px;}
+  .ti .ev .phrow{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+  .ti .ev .ph{width:60px;height:60px;border-radius:9px;background-size:cover;background-position:center;cursor:pointer;}
+  /* ===== 3단계: 성장 탭 ===== */
+  .gh2{font-size:12px;font-weight:800;color:#7E8472;margin:14px 2px 8px;display:flex;justify-content:space-between;align-items:baseline;}
+  .gsub2{font-size:10.5px;font-weight:600;color:var(--sub);}
+  .note2{background:#F0F4EC;border:1px dashed #C5D6BC;border-radius:11px;padding:13px;font-size:11.5px;color:#5E7D52;text-align:center;line-height:1.5;}
+  .gstrip{display:flex;gap:9px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;}
+  .gstrip::-webkit-scrollbar{height:0;}
+  .gpf{flex:none;width:84px;text-align:center;}
+  .gpf .gimg{height:102px;border-radius:12px;background:#EEE9DC;background-size:cover;background-position:center;cursor:pointer;}
+  .gpf .glab{font-size:10.5px;color:var(--sub);margin-top:5px;}
+  .grow2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:4px;}
+  .cmpbox{position:relative;width:100%;height:200px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#EEE9DC;}
+  .cmplayer{position:absolute;inset:0;background-size:cover;background-position:center;}
+  .cmpfirst{clip-path:inset(0 50% 0 0);}
+  .cmptag{position:absolute;font-size:9.5px;color:#fff;background:rgba(35,39,31,.55);padding:2px 6px;border-radius:20px;z-index:2;}
+  .cmptag.tl{left:6px;top:6px;}.cmptag.tr{right:6px;bottom:6px;}
+  .cmpline{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.2);z-index:3;}
+  .tlbox{position:relative;width:100%;height:200px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#EEE9DC;cursor:pointer;}
+  .tlframe{position:absolute;inset:0;background-size:cover;background-position:center;}
+  .tlplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--green-d);display:flex;align-items:center;justify-content:center;font-size:18px;}
+  .grow2 input[type=range]{width:100%;margin-top:7px;}
+  /* ===== 3단계: 전체화면 뷰어 ===== */
+  .viewer{position:fixed;inset:0;background:rgba(20,22,17,.94);z-index:200;display:none;align-items:center;justify-content:center;}
+  .viewer.show{display:flex;}
+  .viewer img{max-width:100%;max-height:100%;object-fit:contain;}
+  .vclose{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:none;font-size:18px;cursor:pointer;}
+  .vnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:none;font-size:24px;cursor:pointer;}
+  .vprev{left:12px;}.vnext{right:12px;}
+  .vcount{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-size:13px;letter-spacing:.04em;}
+  /* ===== 4단계: 백업 ===== */
+  .bk-ok{width:54px;height:54px;border-radius:50%;background:var(--green-soft);color:var(--green-d);display:flex;align-items:center;justify-content:center;font-size:26px;margin:8px auto 0;}
+  .bk-warn{width:54px;height:54px;border-radius:50%;background:var(--warn-soft);display:flex;align-items:center;justify-content:center;font-size:26px;margin:8px auto 0;}
+  .bk-info{font-size:11.5px;color:#7E8472;background:#F4F2EA;border-radius:11px;padding:11px;margin-top:12px;line-height:1.6;}
+  .bigbtn.ghost2{background:#fff;border:1px solid var(--line);color:#7E8472;box-shadow:none;}
+  .bigbtn.danger2{background:#FBEDE6;border:1px solid #EBC7B4;color:#B5582F;box-shadow:none;}
+  /* ===== 5단계: PWA 설치 안내 ===== */
+  .installhint{position:fixed;left:12px;right:12px;bottom:80px;max-width:476px;margin:0 auto;background:var(--green-d);color:#fff;border-radius:14px;padding:13px 15px;display:none;align-items:center;gap:12px;z-index:150;box-shadow:0 8px 24px rgba(40,50,30,.28);}
+  .installhint.show{display:flex;}
+  .installhint .ih-tx{font-size:12px;line-height:1.55;flex:1;}
+  .installhint .ih-sh{font-size:12px;}
+  .installhint .ih-x{flex:none;background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="screens"></div>
+  <button class="fab" id="fab" onclick="openRecordSheet()">＋</button>
+  <div class="toast" id="toast"><span id="toastMsg">기록됨</span><span class="undo" id="toastUndo" onclick="undoCare()">실행 취소</span></div>
+  <div class="confirm-mask" id="confirmMask"><div class="confirm">
+    <div class="bigic" id="confirmIc">💧</div>
+    <div class="ct" id="confirmTitle">물 줬어요</div>
+    <div class="cs" id="confirmSub"></div>
+    <div class="cnext" id="confirmNext"></div>
+  </div></div>
+  <div class="sheet-mask" id="sheetMask" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="viewer" id="viewer" onclick="closeViewer(event)">
+    <img id="viewerImg" alt="식물 사진">
+    <button class="vclose" onclick="closeViewer(event,true)">✕</button>
+    <button class="vnav vprev" onclick="viewerNav(-1,event)">‹</button>
+    <button class="vnav vnext" onclick="viewerNav(1,event)">›</button>
+    <div class="vcount" id="viewerCount"></div>
+  </div>
+  <div class="installhint" id="installHint">
+    <div class="ih-tx">홈 화면에 추가하면 앱처럼 쓸 수 있어요.<br>Safari <b>공유 <span class="ih-sh">⬆️</span></b> → <b>'홈 화면에 추가'</b></div>
+    <button class="ih-x" onclick="dismissInstallHint()">알겠어요</button>
+  </div>
+</div>
+<div class="stage-badge">5단계 · 아이폰/PWA</div>
+<script>
+const SEED={"species": {"tea-tree": {"speciesKey": "tea-tree", "koreanName": "티트리", "scientificName": "Melaleuca alternifolia", "englishName": "Tea Tree", "family": "도금양과(Myrtaceae)", "origin": "호주 동부 (습지·하천가)", "characteristics": "가늘고 부드러운 침엽 같은 잎을 가진 호주 원산 상록 관목. 성장이 빠르고 향이 좋다.", "type": "관목", "maxHeight": 700, "difficulty": "어려움", "difficultyReason": "한국 실내에서 과습·분갈이 스트레스에 약하고 빛을 많이 요구함", "care": {"light": "직사광 충분히. 햇빛 잘 드는 창가", "water": {"spring": {"intervalDays": 5, "note": "속까지 마르면 흠뻑. 과습 금물"}, "summer": {"intervalDays": 3, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 12, "note": "물 줄이기"}}, "humidity": "보통", "tempRange": "10–30°C (영하 금물)", "soilMix": "분갈이흙 + 마사토 5:5 (배수 중요)", "fertilizer": "봄~여름 묽은 액비 가끔"}, "commonIssues": [{"symptom": "끝잎 갈변·고사", "causes": ["과습/배수 불량", "분갈이 몸살"], "solution": "배수 좋은 흙, 마르면 흠뻑, 밝고 통풍 좋은 자리"}, {"symptom": "전체 시들음", "causes": ["뿌리 과습", "건조 방치"], "solution": "흙 상태 확인해 물 조절, 통풍"}], "toxicity": "잎·오일 섭취 시 독성", "airPurifying": false, "koreaNote": "여름 베란다 직사광+통풍 좋아함. 겨울은 얼지 않는 베란다 월동 가능(5도↑, 찬바람 주의).", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌿", "grad": "#5C7A45,#9CB870", "key": "tea-tree"}, "eucalyptus": {"speciesKey": "eucalyptus", "koreanName": "유칼립투스", "scientificName": "Eucalyptus (cinerea 등)", "englishName": "Eucalyptus", "family": "도금양과(Myrtaceae)", "origin": "호주", "characteristics": "은청색 둥근 잎과 청량한 향이 특징인 호주 원산. 물을 좋아하나 뿌리가 예민하고 과습·건조 양쪽에 민감.", "type": "관목", "maxHeight": 1000, "difficulty": "어려움", "difficultyReason": "뿌리가 예민해 분갈이에 약하고 과습·건조 모두에 민감", "care": {"light": "하루 5~6시간 이상 직사광", "water": {"spring": {"intervalDays": 5, "note": "속까지 마르면 흠뻑"}, "summer": {"intervalDays": 3, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 12, "note": "물 줄이기"}}, "humidity": "보통", "tempRange": "5–30°C", "soilMix": "분갈이흙 + 마사토/펄라이트 30~50%", "fertilizer": "봄~여름 가끔"}, "commonIssues": [{"symptom": "잎 마름·줄기 고사", "causes": ["과습/배수 불량"], "solution": "물 끊고 통풍·밝은 곳에서 말리기, 죽은 줄기 제거"}, {"symptom": "분갈이 후 시들음", "causes": ["예민한 뿌리 손상"], "solution": "뿌리 안 털고 통째로, 회복까지 안정"}], "toxicity": "섭취 시 독성", "airPurifying": false, "koreaNote": "여름 직사광·통풍 좋아함. 분갈이는 뿌리 안 건드리고. 겨울 추위 약해 실내 또는 얼지 않는 곳.", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🍃", "grad": "#4A6A4E,#7CA06A", "key": "eucalyptus"}, "plumeria-filifolia": {"speciesKey": "plumeria-filifolia", "koreanName": "플루메리아 필리폴리아", "scientificName": "Plumeria filifolia", "englishName": "Needle-Leaf Frangipani", "family": "협죽도과(Apocynaceae)", "origin": "쿠바 (석회암 바위 비탈)", "characteristics": "바늘처럼 가는 잎이 특징인 희귀 쿠바 원산 플루메리아. 노란 목의 흰 꽃. 다른 플루메리아보다 예민하고 더 따뜻한 환경 요구.", "type": "관목", "maxHeight": 300, "difficulty": "어려움", "difficultyReason": "열대성으로 추위·저광에 약하고 환경 변화에 잎을 떨굼", "care": {"light": "하루 5시간 이상 직사광. 가장 밝은 곳", "water": {"spring": {"intervalDays": 7, "note": "흙 완전히 마르면 흠뻑"}, "summer": {"intervalDays": 5, "note": "성장기"}, "fall": {"intervalDays": 12, "note": "점차 줄이기"}, "winter": {"intervalDays": 30, "note": "휴면, 거의 안 줌"}}, "humidity": "보통", "tempRange": "15–30°C (10도 이하 위험)", "soilMix": "배양토 + 마사/펄라이트 (배수 좋게)", "fertilizer": "여름 인산 많은 비료"}, "commonIssues": [{"symptom": "잎 떨굼", "causes": ["추위", "이사/환경 변화", "저광"], "solution": "따뜻하고 밝은 곳, 물 아끼며 적응 기다리기"}, {"symptom": "잎 노랗게", "causes": ["과습"], "solution": "물 줄이고 완전히 마른 뒤 급수"}], "toxicity": "수액 독성·자극", "airPurifying": false, "koreaNote": "한국 봄 쌀쌀할 때 잎 떨굴 수 있음(정상). 여름 더위·강한 빛에 호전. 겨울 실내 10도↑, 잎 떨구고 휴면 가능.", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌺", "grad": "#7A5578,#B080A0", "key": "plumeria-filifolia"}, "euphorbia-hedyotoides": {"speciesKey": "euphorbia-hedyotoides", "koreanName": "유포르비아 헤디오토이데스", "scientificName": "Euphorbia hedyotoides", "englishName": "Needle-Leaf Euphorbia", "family": "대극과(Euphorbiaceae)", "origin": "마다가스카르 남부 (반사막 가시숲)", "characteristics": "땅속에 물 저장하는 뚱뚱한 괴근(caudex)을 가진 다육성 관목. 가는 가지에 좁은 잎과 작은 노란 꽃. 가뭄에 매우 강하고 키우기 쉬운 편.", "type": "다육(괴근)", "maxHeight": 150, "difficulty": "쉬움", "difficultyReason": "가뭄에 강하고 잘 안 죽지만 빛이 충분해야 함", "care": {"light": "밝은 직사광. 약한 빛 못 견딤", "water": {"spring": {"intervalDays": 10, "note": "흙 완전히 마르면 흠뻑"}, "summer": {"intervalDays": 7, "note": "성장기"}, "fall": {"intervalDays": 14, "note": "줄이기"}, "winter": {"intervalDays": 30, "note": "휴면, 거의 안 줌"}}, "humidity": "낮음", "tempRange": "15–35°C (10도 이상)", "soilMix": "다육·선인장 배합 (마사·화산석 위주)", "fertilizer": "성장기 묽게 가끔"}, "commonIssues": [{"symptom": "웃자람·약해짐", "causes": ["빛 부족"], "solution": "밝은 직사광 자리로 이동"}, {"symptom": "무름", "causes": ["과습"], "solution": "물 줄이고 완전히 마른 뒤 급수"}], "toxicity": "흰 유액 피부·눈 자극, 섭취 독성", "airPurifying": false, "koreaNote": "여름 베란다 직사광에서 잘 큼. 겨울 잎 떨구고 휴면 가능, 실내 10도↑. 다육처럼 관리.", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌵", "grad": "#458077,#70B0A0", "key": "euphorbia-hedyotoides"}, "dracaena-marginata": {"speciesKey": "dracaena-marginata", "koreanName": "드라세나 마지나타", "scientificName": "Dracaena marginata", "englishName": "Madagascar Dragon Tree", "family": "아스파라거스과(Asparagaceae)", "origin": "마다가스카르", "characteristics": "가늘고 긴 띠 모양 잎에 붉은-자주 테두리가 있는 관엽. 가는 목질 줄기(케인)에서 잎이 분수처럼 뻗고, 줄기에 잎 떨어진 자국이 고리처럼 남는다.", "type": "관엽", "maxHeight": 200, "difficulty": "쉬움", "difficultyReason": "건조와 약한 빛을 잘 견딤. 과습과 수돗물 불소·염소로 인한 잎끝 갈변 정도만 주의.", "care": {"light": "밝은 간접광. 약한 빛도 견디지만 빛이 많을수록 붉은색이 선명해짐", "water": {"spring": {"intervalDays": 10, "note": "흙이 절반 이상 마르면 흠뻑"}, "summer": {"intervalDays": 7, "note": "증발 빠름"}, "fall": {"intervalDays": 12, "note": "성장 둔화"}, "winter": {"intervalDays": 18, "note": "과습 주의, 물 줄이기"}}, "humidity": "보통(40~50%)", "tempRange": "15~28°C (10°C 이하 주의)", "soilMix": "배수 좋은 실내 분갈이흙 + 펄라이트", "fertilizer": "봄~여름 월 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎끝 갈변", "causes": ["수돗물 불소·염소", "건조", "과습"], "solution": "받아둔 물 사용, 적정 습도, 물주기 조절"}, {"symptom": "아래 잎 누렇게 떨어짐", "causes": ["자연스러운 노화", "빛 부족"], "solution": "오래된 아래 잎은 정상. 너무 잦으면 밝은 자리로"}], "toxicity": "반려동물(개·고양이)에게 독성", "airPurifying": true, "koreaNote": "동향 베란다 빛으로도 무난. 붉은 색을 살리려면 가장 밝은 자리나 식물등. 겨울 추운 베란다는 10°C 이상 유지하고 찬바람 주의.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🪴", "grad": "#5C7A45,#9CB870", "key": "dracaena-marginata"}, "dracaena-marginata-tarzan": {"speciesKey": "dracaena-marginata-tarzan", "koreanName": "드라세나 마지나타 '타잔' (추정)", "scientificName": "Dracaena marginata 'Tarzan'", "englishName": "Dracaena Tarzan", "family": "아스파라거스과(Asparagaceae)", "origin": "마다가스카르(원예 품종)", "characteristics": "마지나타의 변종으로 잎이 더 넓고(약 1.5cm) 두껍고 진하며 풍성하게 퍼진다. 잎폭과 색이 일반 마지나타보다 강해 '타잔'으로 추정(미확정).", "type": "관엽", "maxHeight": 200, "difficulty": "쉬움", "difficultyReason": "마지나타와 동일하게 강건. 물꽂이 번식도 잘 됨.", "care": {"light": "밝은 간접광", "water": {"spring": {"intervalDays": 3, "note": "물꽂이 중: 2~3일마다 물 갈기"}, "summer": {"intervalDays": 3, "note": "물꽂이 중: 자주 물 갈기"}, "fall": {"intervalDays": 3, "note": "물꽂이 중: 물 갈기"}, "winter": {"intervalDays": 4, "note": "물꽂이 중: 물 갈기"}}, "humidity": "보통", "tempRange": "15~28°C", "soilMix": "(흙에 옮길 때) 배수 좋은 분갈이흙 + 펄라이트", "fertilizer": "뿌리 내린 뒤 봄~여름 가끔"}, "commonIssues": [{"symptom": "물꽂이 줄기 물러짐", "causes": ["물을 오래 안 갈음", "무름병"], "solution": "물 자주 갈기, 무른 부분 잘라내고 깨끗한 물에"}, {"symptom": "잎끝 갈변", "causes": ["수돗물 불소", "건조"], "solution": "받아둔 물, 습도 유지"}], "toxicity": "반려동물에게 독성", "airPurifying": true, "koreaNote": "뿌리가 5cm 이상 자라면 배수 좋은 흙에 옮겨심기 좋음. 따뜻하고 밝은 곳에서 뿌리가 빨리 난다.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🪴", "grad": "#4E6E4E,#82A877", "key": "dracaena-marginata-tarzan"}, "begonia-don-miller": {"speciesKey": "begonia-don-miller", "koreanName": "베고니아 던밀러", "scientificName": "Begonia 'Don Miller'", "englishName": "Angel Wing Begonia 'Don Miller' (aka 'Frosty')", "family": "베고니아과(Begoniaceae)", "origin": "교배종 ('Torch' × U062)", "characteristics": "천사날개형 케인 베고니아. 연초록 잎에 자잘한 은점이 빽빽하고, 빛을 많이 받으면 은색이 짙어진다. 마디 있는 붉은 줄기, 처지는 분홍 꽃송이(직사광 시 장미빛).", "type": "관엽", "maxHeight": 120, "difficulty": "쉬움", "difficultyReason": "더위에 강하고 가지가 잘 뻗어 풍성해짐. 케인 베고니아 중 강건한 편.", "care": {"light": "반음지~밝은 간접광. 빛이 많을수록 은색·꽃색이 진해짐(직사광은 서서히 적응)", "water": {"spring": {"intervalDays": 5, "note": "흙 위 2cm 마르면 흠뻑"}, "summer": {"intervalDays": 4, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 10, "note": "과습 주의"}}, "humidity": "높은 편 선호(50%+)", "tempRange": "16~28°C (추위 약함)", "soilMix": "배수 좋은 상토 + 펄라이트", "fertilizer": "봄~가을 월 1~2회 묽은 액비"}, "commonIssues": [{"symptom": "잎 가장자리 갈변", "causes": ["건조", "직사광"], "solution": "습도 올리고 빛 조절"}, {"symptom": "웃자람", "causes": ["빛 부족"], "solution": "밝은 자리, 순지르기로 풍성하게"}], "toxicity": "반려동물에게 약한 독성(수산칼슘)", "airPurifying": false, "koreaNote": "한국 여름 더위를 잘 견딤. 겨울 10°C 이하 주의. 줄기를 잘라 물꽂이/삽목으로 쉽게 번식.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌸", "grad": "#7A4578,#B070A8", "key": "begonia-don-miller"}, "brachychiton-rupestris": {"speciesKey": "brachychiton-rupestris", "koreanName": "퀸즐랜드 보틀트리", "scientificName": "Brachychiton rupestris", "englishName": "Queensland Bottle Tree", "family": "아욱과(Malvaceae)", "origin": "호주 퀸즐랜드", "characteristics": "줄기 밑동에 물을 저장해 술병 모양으로 부푸는 괴간식물. 어릴 땐 손바닥꼴 가는 갈래잎(유엽)이고 자라면 잎이 단순해지며 줄기가 부푼다(병 모양까지 5~10년).", "type": "관목", "maxHeight": 300, "difficulty": "중간", "difficultyReason": "과습에 약하고 빛을 많이 요구. 어린 묘목은 정착기 물관리가 필요.", "care": {"light": "직사광~밝은 간접광. 남향/서향 창. 빛이 많아야 줄기 형태가 잡힘", "water": {"spring": {"intervalDays": 10, "note": "흙이 거의 마르면. 단 어린 묘목은 완전히 말리지 않기"}, "summer": {"intervalDays": 7, "note": "증발 빠름"}, "fall": {"intervalDays": 14, "note": "물 줄이기"}, "winter": {"intervalDays": 25, "note": "휴면기 물 거의 끊기"}}, "humidity": "낮음~보통(건조 견딤)", "tempRange": "18~30°C (서리 금물, 추위 약함)", "soilMix": "배수 매우 좋은 흙(다육·선인장 흙 + 모래/펄라이트)", "fertilizer": "봄에 연 1회"}, "commonIssues": [{"symptom": "줄기·뿌리 무름", "causes": ["과습", "배수 불량"], "solution": "물 줄이고 배수 좋은 흙, 마른 뒤 관수"}, {"symptom": "잎 떨굼", "causes": ["계절 변화(반낙엽성)", "환경 변화"], "solution": "자연스러운 현상, 적응 후 새잎이 남"}], "toxicity": "알려진 강한 독성 없음(자료 제한적, 반려동물 섭취는 피하기)", "airPurifying": false, "koreaNote": "빛을 많이 필요로 해 동향 베란다는 부족할 수 있음 → 가장 밝은 자리나 식물등 권장. 겨울 추운 베란다 피해 실내로. 어린 묘목이라 과습과 완전건조 둘 다 주의.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌳", "grad": "#8A7048,#C0A06A", "key": "brachychiton-rupestris"}, "plerandra-elegantissima": {"speciesKey": "plerandra-elegantissima", "koreanName": "아랄리아 (false aralia)", "scientificName": "Plerandra elegantissima", "englishName": "False Aralia", "family": "두릅나무과(Araliaceae)", "origin": "뉴칼레도니아", "characteristics": "가늘고 긴 톱니 소엽 7~10개가 한 점에서 손바닥처럼 펼쳐지는 잎. 잎자루에 갈색 점박이 무늬, 거의 검은빛 도는 진한 구릿빛 초록. 성숙하면 잎이 넓어짐. (옛 이름 Dizygotheca / Schefflera elegantissima)", "type": "관엽", "maxHeight": 200, "difficulty": "쉬움", "difficultyReason": "흔한 '까다롭다'는 평판은 환경이 급변할 때에 한함.", "care": {"light": "밝은 간접광 선호하나 중간~약한 빛도 잘 견딤", "water": {"spring": {"intervalDays": 6, "note": "흙 표면 마르면. 살짝 촉촉하게 유지"}, "summer": {"intervalDays": 5, "note": "증발 빠름"}, "fall": {"intervalDays": 8, "note": "성장 둔화"}, "winter": {"intervalDays": 12, "note": "물 줄이기"}}, "humidity": "높은 편 선호(건조하면 잎을 떨굴 수 있음)", "tempRange": "16~28°C (추위·찬바람 약함)", "soilMix": "배수 좋은 실내 분갈이흙", "fertilizer": "봄~여름 월 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎 떨굼", "causes": ["급격한 환경 변화", "물·온도 스트레스"], "solution": "한자리에 안정되게 두고 물주기를 일정하게"}, {"symptom": "잎끝 마름", "causes": ["건조"], "solution": "습도 올리기"}], "toxicity": "약한 독성(반려동물 주의)", "airPurifying": true, "koreaNote": "환경 급변에 예민하니 자주 옮기지 않기. 겨울 찬바람 주의.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌴", "grad": "#3A5A3E,#6E8C5A", "key": "plerandra-elegantissima"}, "coleus-black-dragon": {"speciesKey": "coleus-black-dragon", "koreanName": "콜레우스 (블랙 드래곤)", "scientificName": "Coleus scutellarioides 'Black Dragon'", "englishName": "Coleus 'Black Dragon'", "family": "꿀풀과(Lamiaceae)", "origin": "동남아시아(원예 품종)", "characteristics": "검붉은-자주 잎에 밝은 라임색 주름 가장자리, 분홍-빨강 잎맥. 사각 줄기에 잎이 마주난다. 벨벳 같은 질감. (옛 분류 Plectranthus / Solenostemon)", "type": "관엽", "maxHeight": 60, "difficulty": "쉬움", "difficultyReason": "빛과 물만 맞으면 빨리 자람. 추위에만 약함.", "care": {"light": "밝은 빛. 빛이 충분해야 색이 진하고, 부족하면 초록으로 돌아가며 웃자람. 강한 직사광은 탈 수 있음", "water": {"spring": {"intervalDays": 3, "note": "흙 마르면 바로. 마르면 금방 축 처짐"}, "summer": {"intervalDays": 2, "note": "물 많이"}, "fall": {"intervalDays": 4, "note": "성장 둔화"}, "winter": {"intervalDays": 6, "note": "물 줄이되 마르지 않게"}}, "humidity": "보통~높음", "tempRange": "18~30°C (10°C 이하 위험, 추위에 매우 약함)", "soilMix": "배수 좋고 보습되는 상토", "fertilizer": "봄~가을 2주 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎 색 흐려지고 웃자람", "causes": ["빛 부족"], "solution": "밝은 자리로, 순지르기"}, {"symptom": "축 처짐", "causes": ["물 부족"], "solution": "바로 관수, 꾸준히 촉촉하게"}, {"symptom": "꽃대 올라옴", "causes": ["개화기"], "solution": "꽃대를 제거해 잎을 유지"}], "toxicity": "반려동물·사람에 약한 독성(에센셜 오일)", "airPurifying": false, "koreaNote": "추위에 매우 약해 겨울은 무조건 실내. 빛을 충분히 줘야 색이 발현됨. 순지르기로 풍성하게. 줄기 물꽂이 번식이 쉬움.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🍂", "grad": "#5A3A4A,#8C5A6A", "key": "coleus-black-dragon"}, "asparagus-setaceus-nanus": {"speciesKey": "asparagus-setaceus-nanus", "koreanName": "아스파라거스 나누스", "scientificName": "Asparagus setaceus 'Nanus'", "englishName": "Asparagus Fern (dwarf)", "family": "아스파라거스과(Asparagaceae)", "origin": "남아프리카", "characteristics": "가늘고 부드러운 깃털/레이스 같은 엽상지가 수평으로 펼쳐진다. '나누스'는 소형 품종. 이름은 '고사리'지만 고사리가 아닌 아스파라거스속. 줄기에 작은 가시가 있음.", "type": "관엽", "maxHeight": 100, "difficulty": "쉬움", "difficultyReason": "강건하나 건조하거나 빛이 부족하면 잎(엽상지)을 노랗게 떨굼.", "care": {"light": "밝은 간접광. 직사광은 피하고 약간의 그늘도 견딤", "water": {"spring": {"intervalDays": 4, "note": "꾸준히 촉촉하게. 마르면 잎이 노래짐"}, "summer": {"intervalDays": 3, "note": "증발 빠름, 물 자주"}, "fall": {"intervalDays": 6, "note": "성장 둔화"}, "winter": {"intervalDays": 8, "note": "물 줄이되 완전건조 금물"}}, "humidity": "높은 편 선호(건조하면 갈변·낙엽, 분무 도움)", "tempRange": "13~28°C (추위 약함)", "soilMix": "배수와 보습이 균형 잡힌 상토(괴근이 물을 저장)", "fertilizer": "봄~여름 월 1~2회 묽은 액비"}, "commonIssues": [{"symptom": "잎(엽상지) 노랗게 우수수", "causes": ["건조", "빛 부족", "물 부족"], "solution": "습도·물 보충, 밝은 간접광으로"}, {"symptom": "갈변", "causes": ["직사광", "저습"], "solution": "직사광 피하고 분무"}], "toxicity": "열매에 독성(반려동물 주의), 줄기 가시 주의", "airPurifying": true, "koreaNote": "건조에 약하니 습도에 신경. 직사광 피하고 밝은 간접광에 두기. 겨울 실내 월동. 빛이 부족하면 웃자라므로 식물등이 도움.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌿", "grad": "#5C8A55,#9CC080", "key": "asparagus-setaceus-nanus"}, "tomato-cherry": {"speciesKey": "tomato-cherry", "koreanName": "방울토마토", "scientificName": "Solanum lycopersicum var. cerasiforme", "englishName": "Cherry Tomato", "family": "가지과(Solanaceae)", "origin": "남아메리카(재배종)", "characteristics": "떡잎은 길쭉하고, 본잎은 가장자리가 갈라지고 톱니가 있어 바질과 구분됨. 자라면 노란 꽃 뒤 방울 열매. 한해살이 채소.", "type": "채소(한해살이)", "maxHeight": 150, "difficulty": "중간", "difficultyReason": "빛과 물을 많이 요구.", "care": {"light": "빛이 아주 많이 필요(하루 6시간 이상 직사광 수준). 실내라면 식물등이 사실상 필수", "water": {"spring": {"intervalDays": 2, "note": "흙 마르면 충분히. 어린 모종은 마르지 않게"}, "summer": {"intervalDays": 1, "note": "물 많이"}, "fall": {"intervalDays": 3, "note": "성장 둔화"}, "winter": {"intervalDays": 4, "note": "실내 월동 시 물 줄이기"}}, "humidity": "보통", "tempRange": "18~28°C (서리 약함)", "soilMix": "배수 좋고 영양 풍부한 상토", "fertilizer": "본잎 후 2주 1회, 꽃·열매기에 인산·칼륨 비료"}, "commonIssues": [{"symptom": "웃자람(가늘고 길쭉)", "causes": ["빛 부족"], "solution": "강한 빛/식물등, 통풍, 흙 살짝 더 덮어 지지"}, {"symptom": "본잎 후 성장 더딤", "causes": ["빛·영양 부족"], "solution": "빛 충분히, 본잎 후 묽은 액비"}], "toxicity": "잎·줄기에 독성(솔라닌), 열매는 식용", "airPurifying": false, "koreaNote": "동향 베란다는 빛이 부족하니 식물등 강력 권장. 본잎 2~3장 나면 개별 화분으로 옮겨심기.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🍅", "grad": "#A84838,#D07058", "key": "tomato-cherry"}, "basil-sweet": {"speciesKey": "basil-sweet", "koreanName": "스위트바질", "scientificName": "Ocimum basilicum", "englishName": "Sweet Basil", "family": "꿀풀과(Lamiaceae)", "origin": "열대 아시아·아프리카", "characteristics": "떡잎은 길쭉하고, 본잎은 둥글고 매끈하며 향이 난다(토마토 잎과 구분). 사각 줄기. 한해살이 허브.", "type": "허브(한해살이)", "maxHeight": 60, "difficulty": "쉬움", "difficultyReason": "빛과 물만 맞으면 잘 자람. 추위와 과습에만 주의.", "care": {"light": "빛 많이(하루 6시간 이상 밝은 빛/직사광). 실내라면 식물등이 도움", "water": {"spring": {"intervalDays": 2, "note": "흙 표면 마르면. 마르면 금방 처짐"}, "summer": {"intervalDays": 1, "note": "물 많이"}, "fall": {"intervalDays": 3, "note": "성장 둔화"}, "winter": {"intervalDays": 4, "note": "물 줄이기"}}, "humidity": "보통", "tempRange": "18~30°C (추위 약함)", "soilMix": "배수 좋은 상토", "fertilizer": "본잎 후 2주 1회 묽은 액비"}, "commonIssues": [{"symptom": "웃자람", "causes": ["빛 부족"], "solution": "밝은 빛, 순지르기로 풍성하게"}, {"symptom": "꽃대 올라옴", "causes": ["개화"], "solution": "꽃대를 따주면 잎이 계속 나 수확이 늘어남"}], "toxicity": "식용 안전", "airPurifying": false, "koreaNote": "빛이 충분해야 향과 잎이 좋음. 순지르기하면 풍성. 추위에 약해 겨울 실내.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌿", "grad": "#4C8A45,#82C060", "key": "basil-sweet"}, "cordyline-fruticosa": {"speciesKey": "cordyline-fruticosa", "koreanName": "코르딜리네 (품종 'Kiwi' 추정)", "scientificName": "Cordyline fruticosa", "englishName": "Ti Plant / Hawaiian Ti ('Kiwi' 추정)", "family": "아스파라거스과(Asparagaceae)", "origin": "동남아시아·태평양 도서 (원예 품종)", "characteristics": "마디 자국 있는 가는 목대 끝에 잎이 로제트로 달리는 목대 식물. 잎은 넓은 피침형으로 초록 중심 + 크림·흰색 세로 무늬 + 가장자리에 분홍빛. 잎이 짧은 잎자루로 줄기를 감싸고, 물꽂이 뿌리는 흰색/반투명 — 이 두 가지로 드라세나와 구분됨. 빛 많이 받을수록 분홍·붉은색이 진해짐.", "type": "관엽", "maxHeight": 150, "difficulty": "쉬움", "difficultyReason": "강건하고 물꽂이 번식이 잘 됨. 추위와 건조에만 주의.", "care": {"light": "밝은 간접광~약한 직사광. 빛이 많을수록 분홍·붉은색이 진해짐", "water": {"spring": {"intervalDays": 3, "note": "물꽂이 중: 2~3일마다 물 갈기"}, "summer": {"intervalDays": 3, "note": "물꽂이 중: 자주 물 갈기"}, "fall": {"intervalDays": 3, "note": "물꽂이 중: 물 갈기"}, "winter": {"intervalDays": 4, "note": "물꽂이 중: 물 갈기"}}, "humidity": "보통~약간 높은 편 선호. 건조하면 잎끝 갈변", "tempRange": "16~28°C (추위 약함)", "soilMix": "(흙에 옮길 때) 배수 좋은 상토 + 펄라이트", "fertilizer": "뿌리 내린 뒤 봄~여름 월 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎끝/가장자리 갈변", "causes": ["건조", "수돗물 불소·염소"], "solution": "받아둔 물 사용, 습도 유지"}, {"symptom": "물꽂이 줄기 물러짐", "causes": ["물을 오래 안 갈음", "무름병"], "solution": "물 자주 갈기, 무른 부분 잘라내고 깨끗한 물에"}, {"symptom": "색이 흐려짐", "causes": ["빛 부족"], "solution": "더 밝은 자리로"}], "toxicity": "반려동물(고양이·개)에게 독성(사포닌)", "airPurifying": false, "koreaNote": "뿌리 5cm↑ 자라면 배수 좋은 흙으로. 겨울 실내 10°C 이상.", "generatedAt": "2026-06-08T15:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌺", "grad": "#7A4555,#B07088", "key": "cordyline-fruticosa"}, "begonia-maculata": {"speciesKey": "begonia-maculata", "koreanName": "베고니아 마큘라타 (폴카)", "scientificName": "Begonia maculata", "englishName": "Polka Dot Begonia", "family": "베고니아과(Begoniaceae)", "origin": "브라질", "characteristics": "천사날개형 케인 베고니아. 잎 윗면은 초록 바탕에 은색 물방울 점, 뒷면은 진한 자주빛. 빛을 세게 받으면 윗면이 붉게/브론즈빛으로 뜸. 마디 있는 케인 줄기에 흰분홍 꽃송이가 처져 핌.", "type": "관엽", "maxHeight": 150, "difficulty": "중간", "difficultyReason": "빛·습도·물 균형이 필요. 과습 시 줄기 무름, 건조 시 잎끝 갈변. 같은 케인이라도 던밀러보다 약간 까다로움.", "care": {"light": "밝은 간접광. 한여름 직사광은 잎이 탈 수 있어 주의", "water": {"spring": {"intervalDays": 5, "note": "흙 위 2cm 마르면 흠뻑"}, "summer": {"intervalDays": 4, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 10, "note": "과습 주의"}}, "humidity": "높은 편 선호(50%+). 건조하면 잎 가장자리 바삭", "tempRange": "16~28°C (추위 약함, 15°C↑ 권장)", "soilMix": "배수 좋은 상토 + 펄라이트", "fertilizer": "봄~가을 월 1~2회 묽은 액비"}, "commonIssues": [{"symptom": "잎 가장자리·끝 바삭 갈변", "causes": ["건조", "직사광"], "solution": "습도 올리고 빛 조절"}, {"symptom": "줄기·밑동 무름", "causes": ["과습"], "solution": "물 줄이고 통풍 확보"}, {"symptom": "휑하게 웃자람", "causes": ["케인 특성", "빛 부족"], "solution": "순지르기로 옆가지 유도해 풍성하게"}], "toxicity": "반려동물에게 약한 독성(수산칼슘)", "airPurifying": false, "koreaNote": "줄기 물꽂이/삽목으로 쉽게 번식. 겨울 15°C 이상.", "generatedAt": "2026-06-08T15:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌸", "grad": "#7A4578,#B070A8", "key": "begonia-maculata"}, "unknown-cane-1": {"speciesKey": "unknown-cane-1", "koreanName": "미확인 목대 (드라세나/코르딜리네 계열)", "scientificName": "미확인 (Dracaena 또는 Cordyline 추정)", "englishName": "Unidentified cane cutting", "family": "아스파라거스과(Asparagaceae) 추정", "origin": "미상", "characteristics": "마디 자국이 빙 둘러 있는 목질 줄기. 새순만으론 드라세나·코르딜리네·유카가 비슷해 종 확정 불가 — 잎 2~3장 펼쳐져야 가름. 잘린 목대 마디에서 새순이 터지는 회복 방식은 드라세나(특히 행운목/Dracaena fragrans 계열)에 가장 전형적이라 그쪽 가능성이 높음.", "type": "관엽 (추정)", "maxHeight": null, "difficulty": "미확인", "difficultyReason": "", "care": {"light": "밝은 간접광", "water": {"spring": {"intervalDays": 3, "note": "물꽂이 중: 2~3일마다 물 갈기"}, "summer": {"intervalDays": 3, "note": "물꽂이 중: 자주 물 갈기"}, "fall": {"intervalDays": 3, "note": "물꽂이 중: 물 갈기"}, "winter": {"intervalDays": 4, "note": "물꽂이 중: 물 갈기"}}, "humidity": "보통", "tempRange": "15~28°C (추정)", "soilMix": "(흙에 옮길 때) 배수 좋은 분갈이흙 + 펄라이트", "fertilizer": "뿌리 내린 뒤"}, "commonIssues": [{"symptom": "물꽂이 줄기 물러짐", "causes": ["물을 오래 안 갈음", "무름병"], "solution": "물 자주 갈기, 무른 부분 제거"}, {"symptom": "새순만 나고 뿌리가 안 남", "causes": ["아직 발근 전"], "solution": "따뜻하고 밝은 곳 유지, 물 자주 갈며 발근 기다리기"}], "toxicity": "미상 (드라세나/코르딜리네라면 반려동물 독성 가능)", "airPurifying": false, "koreaNote": "", "generatedAt": "2026-06-08T15:00:00", "source": "manual", "userConfirmed": false, "emoji": "🪴", "grad": "#6A6A50,#9C9C78", "key": "unknown-cane-1"}}, "plants": []};
+/* ============================================================
+   식물일지 2.0 — 5단계 (PWA 설치·아이콘·영구저장)
+   범위: 식물 추가/수정/삭제/보관 영속, 도감 16종 탑재, 종 연결
+   다음 단계: 기록 저장, 사진 업로드, 백업
+   ============================================================ */
+
+/* ---------- IndexedDB Layer ---------- */
+const DB_NAME='plantjournal', DB_VER=2;
+let db=null;
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(DB_NAME,DB_VER);
+    req.onupgradeneeded=e=>{
+      const d=e.target.result;
+      if(!d.objectStoreNames.contains('plants')) d.createObjectStore('plants',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('species')) d.createObjectStore('species',{keyPath:'key'});
+      if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta',{keyPath:'k'});
+      if(!d.objectStoreNames.contains('records')){const s=d.createObjectStore('records',{keyPath:'id'});s.createIndex('byPlant','plantId');}
+      // 사진: 메타+썸네일 서랍(가벼움, 시작 시 적재) / 원본 서랍(필요할 때만)
+      if(!d.objectStoreNames.contains('photos')) d.createObjectStore('photos',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('photos_full')) d.createObjectStore('photos_full',{keyPath:'id'});
+    };
+    req.onsuccess=e=>{db=e.target.result;resolve(db);};
+    req.onerror=e=>reject(e.target.error);
+  });
+}
+function tx(store,mode){return db.transaction(store,mode).objectStore(store);}
+function dbGetAll(store){return new Promise((res,rej)=>{const r=tx(store,'readonly').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function dbGet(store,key){return new Promise((res,rej)=>{const r=tx(store,'readonly').get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function dbPut(store,val){return new Promise((res,rej)=>{const r=tx(store,'readwrite').put(val);r.onsuccess=()=>res(val);r.onerror=()=>rej(r.error);});}
+function dbDel(store,key){return new Promise((res,rej)=>{const r=tx(store,'readwrite').delete(key);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+
+/* ---------- In-memory state (mirror of DB) ---------- */
+let SPECIES={};   // key -> species
+let PLANTS=[];    // array
+let RECORDS=[];   // 모든 기록 (care/journal/event)
+let ENVDAYS={};   // 'YYYY-MM-DD' -> {weather,temp,humid}
+let PHOTOS={};    // photoId -> {id,plantId,recordId,kind,thumb(Blob),w,h,createdAt} (원본 제외)
+
+/* ---------- Seed on first run ---------- */
+async function seedIfEmpty(){
+  const meta=await dbGet('meta','seeded');
+  if(meta&&meta.v) return;
+  // 도감
+  for(const k in SEED.species){await dbPut('species',SEED.species[k]);}
+  // 식물
+  for(const p of SEED.plants){await dbPut('plants',p);}
+  await dbPut('meta',{k:'seeded',v:true,at:new Date().toISOString()});
+}
+async function loadAll(){
+  const sp=await dbGetAll('species'); SPECIES={}; sp.forEach(s=>SPECIES[s.key]=s);
+  PLANTS=await dbGetAll('plants');
+  PLANTS.sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
+  RECORDS=await dbGetAll('records');
+  RECORDS.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||'').localeCompare(a.createdAt||''));
+  const envMeta=await dbGet('meta','envdays');
+  ENVDAYS=(envMeta&&envMeta.v)||{};
+  const ph=await dbGetAll('photos'); PHOTOS={}; ph.forEach(p=>PHOTOS[p.id]=p);
+}
+
+/* ---------- 사진 엔진 (3단계): 압축·저장·표시·삭제 ---------- */
+const PHOTO_MAX=1280, THUMB_MAX=400, JPEG_Q=0.82;
+let THUMBURL={};  // photoId -> objectURL(썸네일)  동기 렌더용 캐시
+let FULLURL={};   // photoId -> objectURL(원본)    뷰어/비교에서 필요시
+
+// 파일 입력(카메라/갤러리). 사용자 제스처 안에서 호출.
+function pickImage(multiple, cb){
+  const inp=document.createElement('input');
+  inp.type='file'; inp.accept='image/*'; if(multiple) inp.multiple=true;
+  inp.onchange=async()=>{ const files=[...(inp.files||[])]; if(files.length) await cb(files); };
+  inp.click();
+}
+// EXIF 회전 자동 보정해 비트맵 얻기 (아이폰 세로사진 눕는 문제 방지)
+async function loadBitmap(file){
+  if(window.createImageBitmap){
+    try{ return await createImageBitmap(file,{imageOrientation:'from-image'}); }catch(e){}
+  }
+  return await new Promise((res,rej)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{URL.revokeObjectURL(url);res(img);};
+    img.onerror=ev=>{URL.revokeObjectURL(url);rej(ev);};
+    img.src=url;
+  });
+}
+// 캔버스로 긴 변 maxSide까지 축소 + JPEG 압축 → {blob,w,h}
+function drawScaled(src,maxSide){
+  return new Promise(res=>{
+    const sw=src.width, sh=src.height;
+    const scale=Math.min(1, maxSide/Math.max(sw,sh));
+    const w=Math.max(1,Math.round(sw*scale)), h=Math.max(1,Math.round(sh*scale));
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    c.getContext('2d').drawImage(src,0,0,w,h);
+    c.toBlob(b=>res({blob:b,w,h}),'image/jpeg',JPEG_Q);
+  });
+}
+// 파일 → 압축 → photos/photos_full 저장 → photoId 반환
+async function savePhotoFile(file,meta){
+  const bmp=await loadBitmap(file);
+  const full=await drawScaled(bmp,PHOTO_MAX);
+  const thumb=await drawScaled(bmp,THUMB_MAX);
+  if(bmp.close) try{bmp.close();}catch(e){}
+  const id='ph'+Date.now()+Math.floor(Math.random()*100000);
+  const rec=Object.assign({id,createdAt:new Date().toISOString(),thumb:thumb.blob,w:full.w,h:full.h,kind:'journal'},meta||{});
+  await dbPut('photos',rec);
+  await dbPut('photos_full',{id,blob:full.blob});
+  PHOTOS[id]=rec;
+  THUMBURL[id]=URL.createObjectURL(thumb.blob);
+  return id;
+}
+// 썸네일 objectURL (동기). 없으면 메모리 썸네일로 생성.
+function photoThumb(id){
+  if(!id) return null;
+  if(THUMBURL[id]) return THUMBURL[id];
+  const rec=PHOTOS[id];
+  if(rec&&rec.thumb){ THUMBURL[id]=URL.createObjectURL(rec.thumb); return THUMBURL[id]; }
+  return null;
+}
+// 원본 objectURL (비동기). 뷰어/비교/재생에서만.
+async function photoFull(id){
+  if(FULLURL[id]) return FULLURL[id];
+  try{ const rec=await dbGet('photos_full',id); if(rec&&rec.blob){ FULLURL[id]=URL.createObjectURL(rec.blob); return FULLURL[id]; } }catch(e){}
+  return photoThumb(id);
+}
+// 사진 한 장 삭제 (서랍 둘 다 + 캐시 해제)
+async function deletePhoto(id){
+  try{await dbDel('photos',id);}catch(e){}
+  try{await dbDel('photos_full',id);}catch(e){}
+  if(THUMBURL[id]){URL.revokeObjectURL(THUMBURL[id]);delete THUMBURL[id];}
+  if(FULLURL[id]){URL.revokeObjectURL(FULLURL[id]);delete FULLURL[id];}
+  delete PHOTOS[id];
+}
+// 식물/기록의 사진 일괄 정리 (삭제 시 고아 방지)
+async function deletePhotosOf(pred){
+  const ids=Object.keys(PHOTOS).filter(id=>pred(PHOTOS[id]));
+  for(const id of ids) await deletePhoto(id);
+}
+// 사진 메타에 소속(plantId/recordId) 붙이기
+async function tagPhoto(id,patch){
+  const rec=PHOTOS[id]; if(!rec)return;
+  Object.assign(rec,patch); await dbPut('photos',rec);
+}
+
+/* ---------- 대표(커버) 사진 해석 (D17: 기본 자동=최신 일지) ---------- */
+function coverPhotoId(p){
+  if(p.coverPhotoId && PHOTOS[p.coverPhotoId]) return p.coverPhotoId; // 수동 지정 우선
+  const js=recordsOf(p.id).filter(r=>r.type==='journal'&&r.photos&&r.photos.length)
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||'').localeCompare(a.createdAt||''));
+  return js.length? js[0].photos[0] : null; // 자동: 가장 최신 일지의 첫 사진
+}
+function hasCover(p){ return !!coverPhotoId(p); }
+
+/* ---------- 백업 (4단계): 내보내기·가져오기 (D18 단일 JSON / D19 덮어쓰기) ---------- */
+function blobToDataURL(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob);});}
+function dataURLtoBlob(durl){
+  const c=durl.indexOf(','); const head=durl.slice(0,c), b64=durl.slice(c+1);
+  const mime=(head.match(/data:(.*?);base64/)||[])[1]||'image/jpeg';
+  const bin=atob(b64), len=bin.length, arr=new Uint8Array(len);
+  for(let i=0;i<len;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+function clearStore(store){return new Promise((res,rej)=>{const r=tx(store,'readwrite').clear();r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+
+async function buildBackup(){
+  const plants=await dbGetAll('plants');
+  const records=await dbGetAll('records');
+  const species=await dbGetAll('species');
+  const envMeta=await dbGet('meta','envdays'); const envdays=(envMeta&&envMeta.v)||{};
+  const photosMeta=await dbGetAll('photos');
+  const photos=[];
+  for(const m of photosMeta){
+    const fullRec=await dbGet('photos_full',m.id);
+    photos.push({id:m.id,plantId:m.plantId||null,recordId:m.recordId||null,kind:m.kind||'journal',w:m.w,h:m.h,createdAt:m.createdAt,
+      thumb:m.thumb?await blobToDataURL(m.thumb):null,
+      full:(fullRec&&fullRec.blob)?await blobToDataURL(fullRec.blob):null});
+  }
+  return {app:'식물일지',version:1,createdAt:new Date().toISOString(),
+    stats:{plants:plants.length,journals:records.filter(r=>r.type==='journal').length,events:records.filter(r=>r.type==='event').length,photos:photos.length},
+    data:{plants,records,species,envdays,photos}};
+}
+
+let backupFile=null;
+async function exportBackup(){
+  toast('백업을 만드는 중…');
+  let backup; try{ backup=await buildBackup(); }catch(e){ toast('백업 생성 실패'); return; }
+  const fname='식물일지_백업_'+todayISO().replace(/-/g,'')+'.json';
+  const blob=new Blob([JSON.stringify(backup)],{type:'application/json'});
+  backupFile=new File([blob],fname,{type:'application/json'});
+  const mb=(blob.size/1048576).toFixed(1), s=backup.stats;
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">백업 만들기</div><span style="width:20px;"></span></div>
+    <div class="sbody" style="text-align:center;">
+      <div class="bk-ok"><span>✓</span></div>
+      <div style="font-size:15px;font-weight:800;margin-top:4px;">백업을 만들었어요</div>
+      <div style="font-size:12px;color:var(--green-d);margin-top:6px;word-break:break-all;">${fname}</div>
+      <div style="font-size:11.5px;color:var(--sub);margin-top:5px;">식물 ${s.plants} · 일지 ${s.journals} · 이벤트 ${s.events} · 사진 ${s.photos}장 · ${mb}MB</div>
+      <button class="bigbtn" onclick="shareBackup()" style="margin-top:16px;">📤 저장 / 공유</button>
+      <p style="font-size:11px;color:#A9AE9B;margin-top:10px;line-height:1.5;">아이폰: 공유창에서 <b>'파일'에 저장</b> · AirDrop · iCloud 중 선택<br>PC: 곧바로 다운로드됩니다</p>
+    </div>`);
+}
+async function shareBackup(){
+  if(!backupFile)return;
+  if(navigator.canShare&&navigator.canShare({files:[backupFile]})){
+    try{ await navigator.share({files:[backupFile],title:'식물일지 백업'}); closeSheet(); return; }
+    catch(e){ if(e&&e.name==='AbortError')return; }
+  }
+  // 폴백: 다운로드 (PC / share 미지원)
+  const url=URL.createObjectURL(backupFile);
+  const a=document.createElement('a');a.href=url;a.download=backupFile.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  closeSheet();toast('백업 파일을 저장했어요');
+}
+
+function pickFile(accept,cb){
+  const inp=document.createElement('input');inp.type='file';inp.accept=accept;
+  inp.onchange=async()=>{const f=(inp.files||[])[0];if(f)await cb(f);};inp.click();
+}
+let pendingBackup=null;
+function importBackup(){
+  pickFile('application/json,.json', async(file)=>{
+    let parsed; try{ parsed=JSON.parse(await file.text()); }catch(e){ toast('백업 파일을 읽을 수 없어요'); return; }
+    if(!parsed||!parsed.data||!Array.isArray(parsed.data.plants)){ toast('올바른 백업 파일이 아니에요'); return; }
+    pendingBackup=parsed;
+    const d=parsed.data, dt=(parsed.createdAt||'').slice(0,16).replace('T',' ');
+    const nPhoto=(d.photos||[]).length;
+    showSheet(`<div class="grip"></div>
+      <div class="shead"><button class="x" onclick="cancelImport()">✕</button><div class="st">백업 가져오기</div><span style="width:20px;"></span></div>
+      <div class="sbody" style="text-align:center;">
+        <div class="bk-warn"><span>⚠️</span></div>
+        <div style="font-size:15px;font-weight:800;margin-top:4px;">현재 데이터를 덮어써요</div>
+        <div style="font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5;">이 백업으로 전체를 교체합니다.<br>지금 정원·기록·사진은 사라져요.</div>
+        <div class="bk-info">불러올 백업<br><b style="word-break:break-all;">${(file.name||'').replace(/</g,'')}</b><br>${dt?'생성 '+dt+' · ':''}식물 ${(d.plants||[]).length} · 사진 ${nPhoto}장</div>
+        <div style="display:flex;gap:9px;margin-top:16px;">
+          <button class="bigbtn ghost2" onclick="cancelImport()" style="flex:1;">취소</button>
+          <button class="bigbtn danger2" onclick="confirmImport()" style="flex:1;">덮어쓰고 복원</button></div>
+      </div>`);
+  });
+}
+function cancelImport(){ pendingBackup=null; closeSheet(); }
+async function confirmImport(){
+  const b=pendingBackup; if(!b)return; pendingBackup=null;
+  closeSheet(); toast('복원 중…');
+  try{ await restoreBackup(b); }catch(e){ toast('복원 실패: '+((e&&e.message)||e)); return; }
+  setTimeout(()=>location.reload(),300); // 자동 새로고침으로 깨끗하게 재적재
+}
+async function restoreBackup(b){
+  const d=b.data;
+  for(const s of ['plants','records','species','photos','photos_full']) await clearStore(s);
+  await dbDel('meta','envdays');
+  for(const p of (d.plants||[])) await dbPut('plants',p);
+  for(const r of (d.records||[])) await dbPut('records',r);
+  for(const s of (d.species||[])) await dbPut('species',s);
+  for(const ph of (d.photos||[])){
+    await dbPut('photos',{id:ph.id,plantId:ph.plantId,recordId:ph.recordId,kind:ph.kind,w:ph.w,h:ph.h,createdAt:ph.createdAt,thumb:ph.thumb?dataURLtoBlob(ph.thumb):null});
+    if(ph.full) await dbPut('photos_full',{id:ph.id,blob:dataURLtoBlob(ph.full)});
+  }
+  await dbPut('meta',{k:'envdays',v:d.envdays||{}});
+  await dbPut('meta',{k:'seeded',v:true,at:new Date().toISOString()});
+}
+
+/* ---------- Helpers ---------- */
+const SEASON_KEY='summer';
+function sp(p){return SPECIES[p.speciesKey]||{};}
+function waterInterval(p){const s=sp(p);const w=(s.care&&s.care.water&&s.care.water[SEASON_KEY])||{};return w.intervalDays||7;}
+function daysSince(dateStr){if(!dateStr)return 0;const d=new Date(dateStr+'T00:00:00');const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.max(0,Math.round((t-d)/86400000));}
+function isoDate(d){d=d||new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function todayISO(){return isoDate();}
+// 식물별 기록
+function recordsOf(id){return RECORDS.filter(r=>r.plantId===id);}
+// 마지막 물주기 기록 → 며칠 전
+function lastWaterRecord(p){
+  const waters=recordsOf(p.id).filter(r=>r.type==='care'&&r.careType==='물주기');
+  if(!waters.length) return null;
+  waters.sort((a,b)=>b.date.localeCompare(a.date));
+  return waters[0];
+}
+function lastWater(p){const r=lastWaterRecord(p); if(!r) return null; return daysSince(r.date);}
+function gaveWaterToday(p){const r=lastWaterRecord(p); return r&&r.date===todayISO();}
+// 마지막 "흙 확인(촉촉)" 기록
+function lastSoilCheck(p){
+  const cs=recordsOf(p.id).filter(r=>r.type==='care'&&r.careType==='흙확인');
+  if(!cs.length)return null;
+  cs.sort((a,b)=>b.date.localeCompare(a.date));
+  return cs[0];
+}
+const SOIL_DEFER_DAYS=2; // 흙 촉촉 확인 시 미루는 일수
+function waterStatus(p){
+  const last=lastWater(p); const rec=waterInterval(p);
+  // 흙 확인이 마지막 물주기보다 최근이면, 그 시점부터 미룸
+  const sc=lastSoilCheck(p);
+  let deferOver=null;
+  if(sc){
+    const lwr=lastWaterRecord(p);
+    if(!lwr||sc.date>=lwr.date){deferOver=daysSince(sc.date)-SOIL_DEFER_DAYS;}
+  }
+  if(last===null){
+    const over=deferOver!==null?deferOver:99;
+    return {last:null,rec,over,never:true,deferred:deferOver!==null&&deferOver<0};
+  }
+  let over=last-rec;
+  if(deferOver!==null&&deferOver<over)over=deferOver; // 흙 확인이 더 최근이면 그걸로
+  return {last,rec,over,never:false,deferred:deferOver!==null&&deferOver<0};
+}
+// 최근 건강 (마지막 일지 기준)
+function lastHealth(p){
+  const js=recordsOf(p.id).filter(r=>r.type==='journal'&&r.health!=null);
+  if(!js.length) return null;
+  js.sort((a,b)=>b.date.localeCompare(a.date));
+  return js[0].health; // 1~5
+}
+function healthColor(p){
+  const h=lastHealth(p);
+  if(h==null) return '#C3C7B4'; // 회색: 아직 기록 없음
+  if(h<=2) return '#D9694B';    // 빨강
+  if(h===3) return '#E0A24E';   // 주황
+  return '#6FA85C';             // 초록
+}
+function gradOf(p){return sp(p).grad||'#5C7A45,#9CB870';}
+function emojiOf(p){return sp(p).emoji||'🪴';}
+function phStyle(p){const pid=coverPhotoId(p);const url=pid?photoThumb(pid):null;return url?`background-image:url(${url});`:`background:linear-gradient(135deg,${gradOf(p)});`;}
+function activePlants(){return PLANTS.filter(p=>!p.archived);}
+function archivedPlants(){return PLANTS.filter(p=>p.archived);}
+function fmtPrice(n){return n?Number(n).toLocaleString()+'원':'—';}
+function todayStr(){const d=new Date();return `${d.getMonth()+1}월 ${d.getDate()}일`;}
+function weekday(){return ['일','월','화','수','목','금','토'][new Date().getDay()];}
+function envSetToday(){return !!ENVDAYS[todayISO()];}
+function curEnv(){return ENVDAYS[todayISO()]||{weather:'☀️ 맑음',temp:22,humid:45};}
+
+/* ---------- Router ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('screen-'+id);
+  if(el){el.classList.add('active');el.querySelector('.content')?.scrollTo(0,0);}
+  document.getElementById('fab').style.display=['home','plants','detail'].includes(id)?'flex':'none';
+}
+function curScreen(){const a=document.querySelector('.screen.active');return a?a.id.replace('screen-',''):'home';}
+
+/* ---------- Render: HOME ---------- */
+function renderHome(){
+  const act=activePlants();
+  const due=act.map(p=>({p,w:waterStatus(p)})).filter(x=>x.w.over>=-1&&!gaveWaterToday(x.p)&&!x.w.deferred).sort((a,b)=>b.w.over-a.w.over);
+  const dueCount=due.filter(x=>x.w.over>=0).length;
+  const deck=due.length?due.slice(0,8).map(({p,w})=>{
+    let badge;
+    if(w.never) badge='<span class="badge" style="background:rgba(199,122,62,.95);">기록 없음</span>';
+    else if(w.over>0) badge=`<span class="badge" style="background:rgba(199,122,62,.95);">${w.over}일 지남</span>`;
+    else badge='<span class="badge" style="background:rgba(76,122,62,.92);">살펴볼 때</span>';
+    const sub=w.never?'아직 물 기록 없음':`물 준 지 ${w.last}일 · 권장 ${w.rec}일`;
+    return `<div class="ccard">
+      <div class="cph" style="${phStyle(p)}" onclick="openDetail('${p.id}')">${hasCover(p)?'':emojiOf(p)}${badge}</div>
+      <div class="cbody"><div class="cn">${p.nickname}</div>
+      <div class="csu ${w.over>0?'warn':''}">${sub}</div>
+      <div style="display:flex;gap:6px;margin-top:11px;">
+        <button class="cbtn" style="flex:2;margin:0;" onclick="quickCare('${p.id}',event)">💧 줬어요</button>
+        <button class="cbtn" style="flex:1;margin:0;background:#EDEAE0;color:#8B9179;" onclick="soilOk('${p.id}',event)" title="흙이 아직 촉촉해요">🤏</button>
+      </div></div></div>`;
+  }).join(''):'<div class="empty" style="width:100%;"><div class="ic">🌿</div>오늘은 모두 충분해요</div>';
+
+  const warnCount=act.filter(p=>{const h=lastHealth(p);return h!=null&&h<=3;}).length;
+  // 최근 일지
+  const journals=RECORDS.filter(r=>r.type==='journal').slice(0,5);
+  const jlist=journals.length?journals.map(r=>{
+    const p=PLANTS.find(x=>x.id===r.plantId); if(!p) return '';
+    const tagTxt=(r.tags&&r.tags.length)?r.tags[0]:(r.memo?r.memo.slice(0,12):'일지');
+    const jpid=(r.photos&&r.photos.length)?r.photos[0]:coverPhotoId(p);
+    const jurl=jpid?photoThumb(jpid):null;
+    const jstyle=jurl?`background-image:url(${jurl});`:`background:linear-gradient(135deg,${gradOf(p)});`;
+    return `<div class="jrow" onclick="openDetail('${p.id}',1)">
+      <div class="jt" style="${jstyle}">${jurl?'':emojiOf(p)}</div>
+      <div class="jm"><div class="jn">${p.nickname}</div><div class="js">${relDate(r.date)} · ${tagTxt}</div></div>
+      <div class="jc">›</div></div>`;
+  }).join(''):'<div class="empty" style="padding:30px;"><div class="ic">📷</div>아직 일지가 없어요.<br>＋ 버튼으로 첫 일지를 남겨보세요.</div>';
+
+  return `<div class="screen" id="screen-home"><div class="content">
+    <div class="safetop"></div>
+    <div class="appbar"><div class="greet"><div class="d">${todayStr()} ${weekday()}요일 · 여름</div><div class="h">오늘의 정원 🌿</div></div>
+      <button class="iconbtn" onclick="go('settings')">⚙</button></div>
+    <div class="strip">
+      <div class="schip alert" onclick="go('plants')"><span class="arr">›</span><div class="num">${dueCount}</div><div class="lab">살펴볼 시간</div></div>
+      <div class="schip" onclick="go('plants')"><span class="arr">›</span><div class="num">${warnCount}</div><div class="lab">상태 주의</div></div>
+      <div class="schip" onclick="go('plants')"><span class="arr">›</span><div class="num">${act.length}</div><div class="lab">전체 식물</div></div>
+    </div>
+    <div class="sect"><span class="t">살펴볼 시간 · <b>${dueCount}</b></span><span class="more">밀어서 →</span></div>
+    <div class="deck">${deck}</div>
+    <div class="sect" style="padding-top:10px;"><span class="t">최근 일지</span><span class="more">전체 보기</span></div>
+    <div class="jlist">${jlist}</div>
+    <div style="height:90px;"></div>
+  </div>${navBar('home')}</div>`;
+}
+function relDate(iso){
+  const d=daysSince(iso);
+  if(d===0)return '오늘'; if(d===1)return '어제';
+  if(d<7)return d+'일 전'; if(d<14)return '1주 전';
+  if(d<30)return Math.floor(d/7)+'주 전'; return Math.floor(d/30)+'개월 전';
+}
+
+/* ---------- Render: PLANTS ---------- */
+let plantView='all';
+function renderPlants(){
+  const act=activePlants();
+  let body;
+  if(!act.length){
+    body=`<div class="empty"><div class="ic">🪴</div>아직 식물이 없어요.<br>오른쪽 위 [＋ 추가]로 첫 식물을 등록해보세요.</div>`;
+  }else if(plantView==='all'){
+    body=`<div class="grid">${act.map(plantCard).join('')}</div>`;
+  }else{
+    const groups={};
+    act.forEach(p=>{const loc=p.location||'기타';(groups[loc]=groups[loc]||[]).push(p);});
+    body=Object.entries(groups).map(([loc,arr])=>
+      `<div class="ghead"><span class="gt">${loc}</span><span class="gc">${arr.length}</span><span class="gline"></span></div>
+       <div class="grid">${arr.map(plantCard).join('')}</div>`).join('');
+  }
+  const arch=archivedPlants();
+  const archRow=arch.length?`<div class="archive" onclick="toast('보관함은 다음 단계에서 열람 가능')">🗄️ 보관함 (떠난 식물) <span>${arch.length} ▸</span></div>`:'<div style="height:30px;"></div>';
+  return `<div class="screen" id="screen-plants"><div class="content">
+    <div class="safetop"></div>
+    <div class="appbar"><div class="title">내 식물 <small>${act.length}</small></div>
+      <button class="addbtn" onclick="openRegister()">＋ 추가</button></div>
+    <div class="ctrl"><div class="segs"><span class="s ${plantView==='all'?'on':''}" onclick="setPlantView('all')">전체</span><span class="s ${plantView==='loc'?'on':''}" onclick="setPlantView('loc')">위치별</span></div>
+      <span class="sortbtn">↕ 최근 기록순</span></div>
+    ${body}
+    ${archRow}
+    <div style="height:80px;"></div>
+  </div>${navBar('plants')}</div>`;
+}
+function plantCard(p){
+  const w=waterStatus(p),done=gaveWaterToday(p),s=sp(p);
+  const wtxt=done?'오늘 물 줌':(w.never?'물 기록 없음':'물 준 지 '+w.last+'일');
+  return `<div class="pcard">
+    <div class="pph" style="${phStyle(p)}" onclick="openDetail('${p.id}')">${hasCover(p)?'':emojiOf(p)}
+      <span class="health" style="background:${healthColor(p)};"></span>
+      <button class="hb" onclick="quickCare('${p.id}',event)">${done?'✓':'💧'}</button></div>
+    <div class="pbody" onclick="openDetail('${p.id}')"><div class="pn">${p.nickname}</div>
+      <div class="psp">${s.scientificName||s.koreanName||'종 미연결'}</div>
+      <div class="pw ${w.over>0&&!done?'warn':''}">${wtxt}</div></div></div>`;
+}
+function setPlantView(v){plantView=v;refreshScreen('plants');}
+
+/* ---------- Render: DETAIL ---------- */
+let detailId=null, detailTab=0;
+function openDetail(id,tab){detailId=id;detailTab=tab||0;refreshScreen('detail');go('detail');}
+function curPlant(){return PLANTS.find(p=>p.id===detailId);}
+function renderDetail(){
+  const p=curPlant();if(!p)return '<div class="screen" id="screen-detail"></div>';
+  const s=sp(p);
+  const tabs=['프로필','타임라인','성장','도감'];
+  return `<div class="screen" id="screen-detail"><div class="content">
+    <div class="dhead"><div class="dph" style="${phStyle(p)}">${hasCover(p)?'':emojiOf(p)}</div><div class="dov"></div>
+      <button class="backbtn" onclick="go('plants')">‹</button>
+      <button class="editbtn" onclick="openEditPlant('${p.id}')">✎</button>
+      <div class="dc"><div class="dn">${p.nickname}</div><div class="dsp">${s.scientificName||s.koreanName||''} ${s.difficulty?'· '+s.difficulty:''}</div>
+        <div class="dmeta"><span>🌡 ${healthColor(p)==='#E0A24E'?'건강 주의':'건강 좋음'}</span><span>함께한 지 ${daysSince(p.acquiredDate)}일</span></div></div></div>
+    <div class="dact"><button class="a1" onclick="quickCare('${p.id}',event)">💧 줬어요</button><button class="a2" onclick="openRecordSheet('${p.id}')">＋ 기록하기</button></div>
+    <div class="tabs">${tabs.map((t,i)=>`<div class="t ${detailTab===i?'on':''}" onclick="setDetailTab(${i})">${t}</div>`).join('')}</div>
+    <div id="detailPanes">${renderPane(p)}</div>
+  </div>${navBar('plants')}</div>`;
+}
+function setDetailTab(i){detailTab=i;
+  if(GROWTH.timer){clearInterval(GROWTH.timer);GROWTH.timer=null;}
+  document.getElementById('detailPanes').innerHTML=renderPane(curPlant());
+  document.querySelectorAll('#screen-detail .tabs .t').forEach((t,idx)=>t.classList.toggle('on',idx===i));
+  if(i===2)initGrowth(curPlant());}
+function renderPane(p){
+  if(detailTab===0)return paneProfile(p);
+  if(detailTab===1)return paneTimeline(p);
+  if(detailTab===2)return paneGrowth(p);
+  return paneSpecies(p);
+}
+function paneProfile(p){
+  const s=sp(p);
+  const recs=recordsOf(p.id);
+  const waterCnt=recs.filter(r=>r.type==='care'&&r.careType==='물주기').length;
+  const journalCnt=recs.filter(r=>r.type==='journal').length;
+  const repotCnt=recs.filter(r=>r.type==='event'&&r.eventType==='분갈이').length;
+  const heights=recs.filter(r=>r.type==='journal'&&r.height).map(r=>({d:r.date,h:Number(r.height)})).sort((a,b)=>a.d.localeCompare(b.d));
+  let heightDelta='—';
+  if(heights.length>=2){const diff=heights[heights.length-1].h-heights[0].h;heightDelta=(diff>=0?'+':'')+diff+'cm';}
+  else if(heights.length===1){heightDelta=heights[0].h+'cm';}
+  return `<div class="tabpane">
+    <div class="gcard"><div class="gh"><span>입양 정보</span><span class="ed" onclick="openEditPlant('${p.id}')">✎ 수정</span></div>
+      <div class="ln"><span class="k">들인 날</span><span class="v">${p.acquiredDate||'—'}</span></div>
+      <div class="ln"><span class="k">구매처</span><span class="v">${p.purchasePlace||'—'}</span></div>
+      <div class="ln"><span class="k">가격</span><span class="v">${fmtPrice(p.price)}</span></div></div>
+    <div class="gcard"><div class="gh"><span>현재 상태</span><span class="ed" onclick="openEditPlant('${p.id}')">✎ 수정</span></div>
+      <div class="ln"><span class="k">위치</span><span class="v">${p.location||'—'}</span></div>
+      <div class="ln"><span class="k">화분</span><span class="v">${p.potSize||'—'}</span></div>
+      <div class="ln"><span class="k">흙</span><span class="v">${p.soil||(s.care&&s.care.soilMix?'도감 기본':'—')}</span></div></div>
+    <div class="gcard"><div class="gh"><span>케어 설정</span></div>
+      <div class="ln"><span class="k">물주기 (여름)</span><span class="v">${waterInterval(p)}일 · 도감 기본</span></div></div>
+    <div class="gcard"><div class="gh"><span>요약</span></div>
+      <div class="statline">
+        <div class="st"><div class="num">${waterCnt}</div><div class="lab">물 준 횟수</div></div>
+        <div class="st"><div class="num">${journalCnt}</div><div class="lab">일지</div></div>
+        <div class="st"><div class="num">${repotCnt}</div><div class="lab">분갈이</div></div>
+        <div class="st"><div class="num">${heightDelta}</div><div class="lab">키 변화</div></div></div></div>
+  </div>`;
+}
+let tlFilter='all';
+function paneTimeline(p){
+  let recs=recordsOf(p.id).slice();
+  if(tlFilter==='journal')recs=recs.filter(r=>r.type==='journal');
+  else if(tlFilter==='event')recs=recs.filter(r=>r.type==='event');
+  recs.sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||'').localeCompare(a.createdAt||''));
+
+  let rows='';
+  if(tlFilter==='all'){
+    // 연속 물주기 압축
+    const compact=[];
+    for(const r of recs){
+      const prev=compact[compact.length-1];
+      if(r.type==='care'&&r.careType==='물주기'&&prev&&prev._waterGroup){prev.items.push(r);}
+      else if(r.type==='care'&&r.careType==='물주기'){compact.push({_waterGroup:true,items:[r]});}
+      else compact.push(r);
+    }
+    rows=compact.map(item=>{
+      if(item._waterGroup){
+        const dates=item.items.map(x=>x.date.slice(5).replace('-','.')).join(' · ');
+        return tlItem('#7FB36A','💧 물 '+item.items.length+'회','',dates,null,'care',item.items[0]);
+      }
+      return tlRender(item,p);
+    }).join('');
+  }else{
+    rows=recs.map(r=>tlRender(r,p)).join('');
+  }
+  // 입양 시작점 (전체일 때만)
+  if(tlFilter==='all'){
+    rows+=tlItem('#9AA08F','🌱 입양',(p.purchasePlace||'')+(p.price?' · '+Number(p.price).toLocaleString()+'원':''),(p.acquiredDate||'').slice(5).replace('-','.')+' 시작',null,'start',null);
+  }
+  return `<div class="tabpane">
+    <div class="tlfilter">
+      <span class="chip ${tlFilter==='all'?'on':''}" onclick="setTlFilter('all')">전체</span>
+      <span class="chip ${tlFilter==='journal'?'on':''}" onclick="setTlFilter('journal')">일지만</span>
+      <span class="chip ${tlFilter==='event'?'on':''}" onclick="setTlFilter('event')">이벤트만</span>
+    </div>
+    <div class="tl">${rows||'<div class="empty" style="padding:30px;">해당 기록이 없어요</div>'}</div>
+  </div>`;
+}
+function tlRender(r,p){
+  const env=r.env?`${r.env.weather} · ${r.env.temp}°C / ${r.env.humid}%`:'';
+  if(r.type==='journal'){
+    const healthTxt=['','나쁨','주의','보통','좋음','최고'][r.health||0];
+    const es=[healthTxt?'건강 '+healthTxt:'',r.height?'키 '+r.height+'cm':'',(r.tags||[]).join('·')].filter(Boolean).join(' · ');
+    let ph='';
+    if(r.photos&&r.photos.length){const arr='['+r.photos.map(x=>"'"+x+"'").join(',')+']';ph='<div class="phrow">'+r.photos.map((pid,i)=>`<div class="ph" style="background-image:url(${photoThumb(pid)})" onclick="openViewer(${arr},${i})"></div>`).join('')+'</div>';}
+    return `<div class="ti"><span class="dot" style="background:#5C8AC4;"></span><div class="dt">${r.date.slice(5).replace('-','.')} 일지</div>
+      <div class="ev"><span class="del" onclick="delRecord('${r.id}')">✕</span><div class="et">📷 ${r.memo?r.memo.slice(0,20):'관찰 일지'}</div>
+      ${es?`<div class="es">${es}</div>`:''}${ph}${env?`<div class="envtag">${env}</div>`:''}</div></div>`;
+  }
+  if(r.type==='event'){
+    return `<div class="ti"><span class="dot" style="background:#C77A3E;"></span><div class="dt">${r.date.slice(5).replace('-','.')} 이벤트</div>
+      <div class="ev event"><span class="del" onclick="delRecord('${r.id}')">✕</span><div class="et">🪴 ${r.eventType}</div>
+      ${r.detail?`<div class="es">${r.detail}</div>`:''}${env?`<div class="envtag">${env}</div>`:''}</div></div>`;
+  }
+  // 단일 care
+  const icon={'물주기':'💧','분무':'💦','영양제':'🧪','잎닦기':'🧽','흙확인':'🤏'}[r.careType]||'💧';
+  const label=r.careType==='흙확인'?'🤏 흙 확인 (촉촉)':icon+' '+r.careType;
+  return tlItem('#7FB36A',label,'',r.date.slice(5).replace('-','.'),env,'care',r);
+}
+function tlItem(dotColor,title,es,dt,env,cls,rec){
+  return `<div class="ti ${cls}"><span class="dot" style="background:${dotColor};"></span><div class="dt">${dt}</div>
+    <div class="ev ${cls==='event'?'event':''}">${rec&&rec.id?`<span class="del" onclick="delRecord('${rec.id}')">✕</span>`:''}<div class="et">${title}</div>
+    ${es?`<div class="es">${es}</div>`:''}${env?`<div class="envtag">${env}</div>`:''}</div></div>`;
+}
+function setTlFilter(f){tlFilter=f;document.getElementById('detailPanes').innerHTML=renderPane(curPlant());}
+async function delRecord(id){
+  const r=RECORDS.find(x=>x.id===id);
+  if(r&&r.photos&&r.photos.length){for(const pid of r.photos) await deletePhoto(pid);}
+  await dbDel('records',id);await loadAll();
+  refreshScreen('detail');refreshScreen('home');refreshScreen('plants');toast('기록을 삭제했어요');
+}
+function daysBetween(a,b){if(!a||!b)return 0;const d1=new Date(a+'T00:00:00'),d2=new Date(b+'T00:00:00');return Math.round((d2-d1)/86400000);}
+function dPlus(p,date){const n=daysBetween(p.acquiredDate,date);return 'D'+(n>=0?'+':'')+n;}
+function growthPhotos(p){
+  const list=[];
+  recordsOf(p.id).filter(r=>r.type==='journal'&&r.photos&&r.photos.length).forEach(r=>{
+    r.photos.forEach(pid=>{if(PHOTOS[pid])list.push({pid,date:r.date,createdAt:r.createdAt});});
+  });
+  list.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.createdAt||'').localeCompare(b.createdAt||''));
+  return list;
+}
+function heightSeries(p){
+  return recordsOf(p.id).filter(r=>r.type==='journal'&&r.height!=null&&r.height!=='').map(r=>({day:daysBetween(p.acquiredDate,r.date),cm:Number(r.height),date:r.date})).filter(x=>!isNaN(x.cm)).sort((a,b)=>a.day-b.day);
+}
+function heightSVG(p,hs){
+  const W=360,H=150,padL=30,padR=12,padT=20,padB=28;
+  const days=hs.map(x=>x.day),cms=hs.map(x=>x.cm);
+  const dmin=Math.min(...days),dmax=Math.max(...days);
+  let cmin=Math.min(...cms),cmax=Math.max(...cms); if(cmin===cmax){cmin-=1;cmax+=1;}
+  const X=d=>padL+(dmax===dmin?0.5:(d-dmin)/(dmax-dmin))*(W-padL-padR);
+  const Y=c=>padT+(1-(c-cmin)/(cmax-cmin))*(H-padT-padB);
+  const pts=hs.map(h=>X(h.day).toFixed(1)+','+Y(h.cm).toFixed(1)).join(' ');
+  const dots=hs.map(h=>`<circle cx="${X(h.day).toFixed(1)}" cy="${Y(h.cm).toFixed(1)}" r="3.5" fill="#3D5E30"/>`).join('');
+  const mid=Math.round((cmin+cmax)/2);
+  const gl=[cmax,mid,cmin].map(c=>`<line x1="${padL}" y1="${Y(c).toFixed(1)}" x2="${W-padR}" y2="${Y(c).toFixed(1)}" stroke="#ECE9DE" stroke-width="1"/><text x="4" y="${(Y(c)+3).toFixed(1)}" font-size="10" fill="#A9AE9B">${Math.round(c)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="margin-top:4px;">${gl}<polyline points="${pts}" fill="none" stroke="#4C7A3E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}<text x="${padL}" y="${H-8}" font-size="10" fill="#A9AE9B" text-anchor="middle">${dPlus(p,hs[0].date)}</text><text x="${W-padR}" y="${H-8}" font-size="10" fill="#A9AE9B" text-anchor="end">${dPlus(p,hs[hs.length-1].date)}</text></svg>`;
+}
+function paneGrowth(p){
+  const gp=growthPhotos(p);
+  if(!gp.length){
+    return `<div class="tabpane"><div class="empty" style="padding:46px 24px;"><div class="ic">🌱</div>아직 사진이 없어요.<br><span style="font-size:12px;">일지에 사진을 남기면<br>여기에 성장 기록이 쌓여요.</span></div></div>`;
+  }
+  const arr='['+gp.map(x=>"'"+x.pid+"'").join(',')+']';
+  const strip=gp.map((g,i)=>`<div class="gpf"><div class="gimg" style="background-image:url(${photoThumb(g.pid)})" onclick="openViewer(${arr},${i})"></div><div class="glab">${dPlus(p,g.date)}</div></div>`).join('');
+  let cmp='';
+  if(gp.length>=2){
+    const first=gp[0],last=gp[gp.length-1];
+    cmp=`<div class="grow2">
+      <div><div class="gh2" style="margin:6px 2px 6px;">처음 ↔ 최신</div>
+        <div class="cmpbox"><div class="cmplayer" id="cmpLast"></div><span class="cmptag tr">최신 ${dPlus(p,last.date)}</span><div class="cmplayer cmpfirst" id="cmpFirst"></div><span class="cmptag tl">처음 ${dPlus(p,first.date)}</span><div class="cmpline" id="cmpLine"></div></div>
+        <input type="range" min="0" max="100" value="50" oninput="cmpMove(this.value)" aria-label="비교">
+      </div>
+      <div><div class="gh2" style="margin:6px 2px 6px;">재생 <span class="gsub2" id="tlDay"></span></div>
+        <div class="tlbox" onclick="tlToggle()"><div class="tlframe" id="tlFrame"></div><div class="tlplay" id="tlPlay">▶</div></div>
+        <input type="range" min="0" max="${gp.length-1}" value="0" oninput="tlSeek(+this.value)" aria-label="재생">
+      </div>
+    </div>`;
+  }else{
+    cmp='<div class="note2">사진이 2장 이상 쌓이면 비교·재생을 볼 수 있어요.</div>';
+  }
+  const hs=heightSeries(p);
+  let graph='';
+  if(hs.length>=2) graph=`<div class="gh2">키 변화 <span class="gsub2">측정 ${hs.length}회 · ${hs[0].cm} → ${hs[hs.length-1].cm}cm</span></div>${heightSVG(p,hs)}`;
+  else if(hs.length===1) graph=`<div class="gh2">키 변화</div><div class="note2">측정이 2회 이상이면 그래프가 그려져요. (현재 ${hs[0].cm}cm)</div>`;
+  return `<div class="tabpane">
+    <div class="gh2">사진 기록 <span class="gsub2">${gp.length}장${gp.length>3?' · 밀어서 →':''}</span></div>
+    <div class="gstrip">${strip}</div>
+    ${cmp}
+    ${graph}
+  </div>`;
+}
+let GROWTH={frames:[],idx:0,timer:null};
+async function initGrowth(p){
+  if(GROWTH.timer){clearInterval(GROWTH.timer);GROWTH.timer=null;}
+  const gp=growthPhotos(p); GROWTH.frames=gp; GROWTH.idx=0;
+  if(gp.length>=2){
+    const uFirst=await photoFull(gp[0].pid), uLast=await photoFull(gp[gp.length-1].pid);
+    const ef=document.getElementById('cmpFirst'), el=document.getElementById('cmpLast');
+    if(ef)ef.style.backgroundImage=`url(${uFirst})`;
+    if(el)el.style.backgroundImage=`url(${uLast})`;
+    tlSeek(0);
+  }
+}
+function cmpMove(v){const f=document.getElementById('cmpFirst'),l=document.getElementById('cmpLine');if(f)f.style.clipPath=`inset(0 ${100-v}% 0 0)`;if(l)l.style.left=v+'%';}
+async function tlSeek(i){
+  const fr=GROWTH.frames; if(!fr.length)return;
+  if(i<0)i=0; if(i>=fr.length)i=fr.length-1; GROWTH.idx=i;
+  const u=await photoFull(fr[i].pid);
+  const el=document.getElementById('tlFrame'); if(el&&u)el.style.backgroundImage=`url(${u})`;
+  const p=curPlant(),d=document.getElementById('tlDay'); if(d&&p)d.textContent=dPlus(p,fr[i].date);
+  const r=document.querySelector('.grow2 input[type=range][aria-label="재생"]'); if(r)r.value=i;
+}
+function tlToggle(){
+  const play=document.getElementById('tlPlay');
+  if(GROWTH.timer){clearInterval(GROWTH.timer);GROWTH.timer=null;if(play)play.style.display='';return;}
+  if(GROWTH.frames.length<2)return;
+  if(GROWTH.idx>=GROWTH.frames.length-1)GROWTH.idx=-1;
+  if(play)play.style.display='none';
+  GROWTH.timer=setInterval(()=>{
+    let i=GROWTH.idx+1;
+    if(i>=GROWTH.frames.length){clearInterval(GROWTH.timer);GROWTH.timer=null;if(play)play.style.display='';return;}
+    tlSeek(i);
+  },750);
+}
+/* 전체화면 사진 뷰어 */
+let VIEWER={ids:[],i:0};
+async function openViewer(ids,i){
+  VIEWER.ids=ids||[];VIEWER.i=i||0;
+  document.getElementById('viewer').classList.add('show');
+  await viewerShow();
+}
+async function viewerShow(){
+  const id=VIEWER.ids[VIEWER.i]; const u=await photoFull(id);
+  const img=document.getElementById('viewerImg'); if(img)img.src=u||'';
+  const c=document.getElementById('viewerCount'); if(c)c.textContent=VIEWER.ids.length>1?(VIEWER.i+1)+' / '+VIEWER.ids.length:'';
+  const multi=VIEWER.ids.length>1;
+  const pv=document.querySelector('.vprev'),nx=document.querySelector('.vnext');
+  if(pv)pv.style.display=multi?'':'none'; if(nx)nx.style.display=multi?'':'none';
+}
+function viewerNav(d,e){if(e)e.stopPropagation();let i=VIEWER.i+d;if(i<0)i=VIEWER.ids.length-1;if(i>=VIEWER.ids.length)i=0;VIEWER.i=i;viewerShow();}
+function closeViewer(e,force){if(force||(e&&e.target&&e.target.id==='viewer'))document.getElementById('viewer').classList.remove('show');}
+function paneSpecies(p){
+  const s=sp(p);if(!s.key)return `<div class="tabpane"><div class="empty">연결된 도감이 없어요.</div></div>`;
+  const w=(s.care&&s.care.water)||{};
+  return `<div class="tabpane">
+    <div class="gcard"><div class="gh">이 종 핵심</div>
+      <div class="ln"><span class="k">원산지</span><span class="v">${s.origin||'—'}</span></div>
+      <div class="ln"><span class="k">빛</span><span class="v">${((s.care&&s.care.light)||'').slice(0,16)||'—'}</span></div></div>
+    <div class="gcard"><div class="gh">계절별 물주기 · 지금 여름</div>
+      <div class="seasonbox">
+        <div class="season"><div class="sn">봄</div><div class="sd">${(w.spring&&w.spring.intervalDays)||'—'}일</div></div>
+        <div class="season now"><div class="sn">여름</div><div class="sd">${(w.summer&&w.summer.intervalDays)||'—'}일</div></div>
+        <div class="season"><div class="sn">가을</div><div class="sd">${(w.fall&&w.fall.intervalDays)||'—'}일</div></div>
+        <div class="season"><div class="sn">겨울</div><div class="sd">${(w.winter&&w.winter.intervalDays)||'—'}일</div></div></div></div>
+    ${s.koreaNote?`<div class="gcard" style="background:#F0F4EC;border-color:#D9E4D0;"><div class="gh" style="color:#5E7D52;">🇰🇷 한국 환경 메모</div><div class="para" style="color:#3D5E30;">${s.koreaNote}</div></div>`:''}
+    <div class="speclink" onclick="openSpecies('${s.key}')">📖 전체 도감 페이지 보기 ›</div>
+  </div>`;
+}
+
+/* ---------- Render: DOGAM ---------- */
+function renderDogam(){
+  const linkedKeys=new Set(activePlants().map(p=>p.speciesKey));
+  const all=Object.values(SPECIES);
+  const linked=all.filter(s=>linkedKeys.has(s.key));
+  const cards=linked.map(s=>{
+    const cnt=activePlants().filter(p=>p.speciesKey===s.key).length;
+    return `<div class="spcard" onclick="openSpecies('${s.key}')">
+      <div class="spph" style="background:linear-gradient(135deg,${s.grad});">${s.emoji}</div>
+      <div style="flex:1;min-width:0;"><div class="spn">${s.koreanName||s.key}</div><div class="spsc">${s.scientificName||''}</div>
+        <div class="splink">내 식물 ${cnt} · ${s.difficulty||''}</div></div>
+      <span class="badge ${s.userConfirmed?'conf':'imp'}">${s.userConfirmed?'검수됨':'검수 전'}</span><span class="ar">›</span></div>`;
+  }).join('');
+  return `<div class="screen" id="screen-dogam"><div class="content">
+    <div class="safetop"></div>
+    <div class="appbar"><div class="title">도감 <small>${all.length}종</small></div>
+      <button class="addbtn" onclick="toast('도감 추가는 다음 단계에서')">＋ 추가</button></div>
+    <div class="search">🔍 종 이름으로 검색</div>
+    <div class="seclbl">내 식물과 연결됨</div>
+    ${cards||'<div class="empty">연결된 종이 없어요</div>'}
+    <div style="height:30px;"></div>
+  </div>${navBar('dogam')}</div>`;
+}
+let speciesKey=null;
+function openSpecies(k){speciesKey=k;refreshScreen('species');go('species');}
+function renderSpecies(){
+  const s=SPECIES[speciesKey];if(!s)return '<div class="screen" id="screen-species"></div>';
+  const c=s.care||{},w=c.water||{};
+  const issues=(s.commonIssues||[]).map(i=>`<div class="issue"><div class="sym">${i.symptom}</div><div class="sol">→ ${i.solution}</div></div>`).join('');
+  return `<div class="screen" id="screen-species"><div class="content">
+    <div class="dhead" style="height:170px;"><div class="dph" style="background:linear-gradient(135deg,${s.grad});">${s.emoji}</div><div class="dov"></div>
+      <button class="backbtn" onclick="go('dogam')">‹</button>
+      <div class="dc"><div class="dn">${s.koreanName||s.key}</div><div class="dsp" style="font-style:italic;">${s.scientificName||''}</div>
+        <div class="dmeta">${s.family?'<span>'+s.family+'</span>':''}${s.type?'<span>'+s.type+'</span>':''}${s.difficulty?'<span>'+s.difficulty+'</span>':''}</div></div></div>
+    <div style="padding:6px 16px 30px;">
+      <div class="gcard"><div class="gh">기본 정보</div>
+        <div class="ln"><span class="k">원산지</span><span class="v">${s.origin||'—'}</span></div>
+        <div class="ln"><span class="k">최대 크기</span><span class="v">${s.maxHeight?'~'+s.maxHeight+'cm':'—'}</span></div>
+        <div class="ln"><span class="k">독성</span><span class="v">${s.toxicity||'—'}</span></div>
+        <div class="ln"><span class="k">공기정화</span><span class="v">${s.airPurifying?'예':'아니오'}</span></div></div>
+      ${s.characteristics?`<div class="gcard"><div class="gh">특징</div><div class="para">${s.characteristics}</div></div>`:''}
+      <div class="gcard"><div class="gh">케어 가이드</div>
+        <div class="ln"><span class="k">빛</span><span class="v">${(c.light||'').slice(0,18)||'—'}</span></div>
+        <div class="ln"><span class="k">온도</span><span class="v">${c.tempRange||'—'}</span></div>
+        <div class="ln"><span class="k">습도</span><span class="v">${c.humidity||'—'}</span></div>
+        <div class="ln"><span class="k">흙</span><span class="v">${(c.soilMix||'').slice(0,16)||'—'}</span></div>
+        <div class="ln"><span class="k">비료</span><span class="v">${(c.fertilizer||'').slice(0,14)||'—'}</span></div></div>
+      <div class="gcard"><div class="gh">계절별 물주기 · 지금 여름</div>
+        <div class="seasonbox">
+          <div class="season"><div class="sn">봄</div><div class="sd">${(w.spring&&w.spring.intervalDays)||'—'}일</div></div>
+          <div class="season now"><div class="sn">여름</div><div class="sd">${(w.summer&&w.summer.intervalDays)||'—'}일</div></div>
+          <div class="season"><div class="sn">가을</div><div class="sd">${(w.fall&&w.fall.intervalDays)||'—'}일</div></div>
+          <div class="season"><div class="sn">겨울</div><div class="sd">${(w.winter&&w.winter.intervalDays)||'—'}일</div></div></div></div>
+      ${issues?`<div class="gcard"><div class="gh">흔한 문제</div>${issues}</div>`:''}
+      ${s.koreaNote?`<div class="gcard" style="background:#F0F4EC;border-color:#D9E4D0;"><div class="gh" style="color:#5E7D52;">🇰🇷 한국 환경 메모</div><div class="para" style="color:#3D5E30;">${s.koreaNote}</div></div>`:''}
+    </div></div></div>`;
+}
+
+/* ---------- Render: SETTINGS ---------- */
+function renderSettings(){
+  return `<div class="screen" id="screen-settings"><div class="content">
+    <div class="safetop"></div>
+    <div class="appbar"><div class="title">설정</div><button class="iconbtn" onclick="go('home')">✕</button></div>
+    <div class="seclbl">내 정원 요약</div>
+    <div class="statbar">
+      <div class="sc"><div class="n">${activePlants().length}</div><div class="l">식물</div></div>
+      <div class="sc"><div class="n">${Object.keys(PHOTOS).length}</div><div class="l">사진</div></div>
+      <div class="sc"><div class="n">${RECORDS.filter(r=>r.type==='journal').length}</div><div class="l">일지</div></div>
+      <div class="sc"><div class="n">${RECORDS.length}</div><div class="l">전체 기록</div></div></div>
+    <div class="setgrp"><div class="sgl">데이터</div>
+      <div class="setrow" onclick="exportBackup()"><span class="ic">📤</span><div class="sm"><div class="stt">백업 내보내기</div><div class="sss">사진 포함 전체를 파일 하나로</div></div><span class="ar">›</span></div>
+      <div class="setrow" onclick="importBackup()"><span class="ic">📥</span><div class="sm"><div class="stt">백업 가져오기</div><div class="sss">파일에서 복원 (덮어쓰기)</div></div><span class="ar">›</span></div>
+    </div>
+    <div class="setgrp"><div class="sgl">관리</div>
+      <div class="setrow" onclick="toast('위치 관리는 다음 단계에서')"><span class="ic">📍</span><div class="sm"><div class="stt">위치 관리</div><div class="sss">거실·베란다 등 편집</div></div><span class="ar">›</span></div>
+    </div>
+    <div class="setgrp"><div class="sgl">개발용 (테스트)</div>
+      <div class="setrow" onclick="resetData()"><span class="ic">🔄</span><div class="sm"><div class="stt">초기 데이터로 리셋</div><div class="sss">16종 처음 상태로 되돌리기</div></div><span class="ar">›</span></div>
+    </div>
+    <p style="font-size:10.5px;color:#A9AE9B;margin:14px 16px;text-align:center;">데이터는 이 브라우저(IndexedDB)에 저장됩니다.<br>이것이 1단계의 핵심 — 새로고침해도 안 사라집니다.</p>
+    <div style="height:20px;"></div>
+  </div></div>`;
+}
+
+/* ---------- Nav ---------- */
+function navBar(active){
+  const items=[['home','⌂','홈'],['plants','▦','내 식물'],['dogam','📖','도감']];
+  return `<div class="nav">${items.map(([id,ic,lb])=>`<div class="it ${active===id?'on':''}" onclick="go('${id}')"><i>${ic}</i>${lb}</div>`).join('')}</div>`;
+}
+
+/* ---------- 기록 저장 공통 ---------- */
+function newRecord(plantId,type,extra){
+  return Object.assign({id:'r'+Date.now()+Math.floor(Math.random()*1000),plantId,type,date:todayISO(),createdAt:new Date().toISOString(),env:curEnv()},extra);
+}
+async function saveRecord(rec){await dbPut('records',rec);await loadAll();}
+
+/* ---------- 온습도 (D10): 그날 1번 → 자동 적용 ---------- */
+let envCallback=null;
+function ensureEnv(cb){
+  if(envSetToday()){cb();return;}
+  promptEnv(cb);
+}
+function promptEnv(cb){
+  envCallback=cb;
+  const weathers=[['☀️','맑음'],['☁️','흐림'],['🌧️','비'],['❄️','눈']];
+  const last=Object.keys(ENVDAYS).length?ENVDAYS[Object.keys(ENVDAYS).sort().pop()]:{temp:22,humid:45,weather:'☀️ 맑음'};
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="cancelEnv()">✕</button><div class="st">오늘의 환경 ☀️</div><span style="width:20px;"></span></div>
+    <div class="sbody">
+      <p style="font-size:11.5px;color:var(--sub);margin:4px 0 12px;">오늘 첫 기록이에요. 한 번만 확인하면 오늘 기록에 모두 적용돼요. (어제 값 미리 채움)</p>
+      <div class="weather" id="envWeather">${weathers.map(w=>{const v=w[0]+' '+w[1];return `<div class="wbtn ${last.weather===v?'on':''}" onclick="pickWeather(this,'${v}')"><div class="we">${w[0]}</div><div class="wl">${w[1]}</div></div>`;}).join('')}</div>
+      <div class="th"><div class="ti2"><span class="tl">🌡</span><input id="envTemp" type="number" value="${last.temp}"><span class="tu">°C</span></div>
+        <div class="ti2"><span class="tl">💧</span><input id="envHumid" type="number" value="${last.humid}"><span class="tu">%</span></div></div>
+      <button class="bigbtn" onclick="confirmEnv()">확인</button>
+    </div>`);
+  pickedWeather=last.weather;
+}
+let pickedWeather='☀️ 맑음';
+function pickWeather(el,v){document.querySelectorAll('#envWeather .wbtn').forEach(w=>w.classList.remove('on'));el.classList.add('on');pickedWeather=v;}
+async function confirmEnv(){
+  const temp=Number(document.getElementById('envTemp').value)||22;
+  const humid=Number(document.getElementById('envHumid').value)||45;
+  ENVDAYS[todayISO()]={weather:pickedWeather,temp,humid};
+  await dbPut('meta',{k:'envdays',v:ENVDAYS});
+  closeSheet();
+  if(envCallback){const c=envCallback;envCallback=null;setTimeout(c,50);}
+}
+let pendingEnvCleanup=null;
+function cancelEnv(){if(pendingEnvCleanup){pendingEnvCleanup();pendingEnvCleanup=null;}envCallback=null;closeSheet();}
+
+/* ---------- CARE (실제 저장) ---------- */
+let lastCareUndo=null;
+function quickCare(id,e){
+  if(e)e.stopPropagation();
+  const p=PLANTS.find(x=>x.id===id);
+  if(gaveWaterToday(p)){toast(p.nickname+' 오늘 이미 물 줬어요');return;}
+  ensureEnv(()=>doCare(id,'물주기'));
+}
+function soilOk(id,e){
+  if(e)e.stopPropagation();
+  const p=PLANTS.find(x=>x.id===id);
+  ensureEnv(async()=>{
+    const rec=newRecord(id,'care',{careType:'흙확인',note:'촉촉'});
+    await saveRecord(rec);
+    lastCareUndo=rec.id;
+    refreshScreen(curScreen());
+    showToast('🤏 '+p.nickname+' 흙 확인 · '+SOIL_DEFER_DAYS+'일 뒤 다시 알려드려요',true);
+  });
+}
+async function doCare(id,type){
+  const p=PLANTS.find(x=>x.id===id);
+  const rec=newRecord(id,'care',{careType:type});
+  await saveRecord(rec);
+  lastCareUndo=rec.id;
+  refreshScreen(curScreen());
+  if(type==='물주기'){
+    document.getElementById('confirmIc').textContent='💧';
+    document.getElementById('confirmTitle').textContent='물 줬어요';
+    document.getElementById('confirmSub').textContent=p.nickname+' · 오늘';
+    document.getElementById('confirmNext').textContent='다음 권장: '+waterInterval(p)+'일 후';
+    const cm=document.getElementById('confirmMask');cm.classList.add('show');
+    setTimeout(()=>{cm.classList.remove('show');showToast('💧 '+p.nickname+' 물 기록됨',true);},1000);
+  }else{
+    showToast('✓ '+p.nickname+' '+type+' 기록됨',true);
+  }
+}
+function showToast(msg,showUndo){
+  const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastUndo').style.display=showUndo?'inline':'none';
+  t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function toast(msg){showToast(msg,false);}
+async function undoCare(){
+  if(lastCareUndo){await dbDel('records',lastCareUndo);await loadAll();refreshScreen(curScreen());lastCareUndo=null;}
+  document.getElementById('toast').classList.remove('show');
+}
+
+/* ---------- Record sheets (실제 구현) ---------- */
+let recordTarget=null;
+function openRecordSheet(id){
+  recordTarget=id||detailId||null;
+  if(!recordTarget){
+    // 식물 미선택 → 선택 단계
+    const opts=activePlants().map(p=>`<div class="evi" onclick="recordTarget='${p.id}';openRecordSheet('${p.id}')"><span class="ic">${emojiOf(p)}</span><div><div class="et">${p.nickname}</div><div class="es">${sp(p).koreanName||''}</div></div><span class="ar">›</span></div>`).join('');
+    showSheet(`<div class="grip"></div><div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">어떤 식물?</div><span style="width:20px;"></span></div><div class="sbody"><div class="fl">기록할 식물 선택</div><div class="evlist">${opts}</div></div>`);
+    return;
+  }
+  const name=PLANTS.find(p=>p.id===recordTarget).nickname;
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">${name} · 기록</div><span style="width:20px;"></span></div>
+    <div class="sbody">
+      <div class="fl">무엇을 기록할까요</div>
+      <div class="recsel">
+        <div class="recbtn" onclick="openCareSheet()"><div class="ic">💧</div><div class="rl">케어</div></div>
+        <div class="recbtn" onclick="openJournalSheet()"><div class="ic">📷</div><div class="rl">일지</div></div>
+        <div class="recbtn" onclick="openEventSheet()"><div class="ic">🪴</div><div class="rl">이벤트</div></div>
+      </div>
+    </div>`);
+}
+function tgtName(){const p=PLANTS.find(x=>x.id===recordTarget);return p?p.nickname:'';}
+function envCardHtml(){
+  if(!envSetToday())return '';
+  const e=curEnv();
+  return `<div class="fl">오늘 환경 <span class="auto">자동 적용됨</span></div>
+    <div class="envcard"><div class="et"><span>${e.weather} · 🌡 ${e.temp}°C · 💧 ${e.humid}%</span></div></div>`;
+}
+let careType='물주기';
+function openCareSheet(){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">${tgtName()} · 케어</div><button class="save" onclick="submitCare()">저장</button></div>
+    <div class="sbody">
+      <div class="fl">무엇을 했나요</div>
+      <div class="typegrid">
+        <div class="typebtn on" onclick="pickType(this,'물주기')"><span class="ic">💧</span>물주기</div>
+        <div class="typebtn" onclick="pickType(this,'분무')"><span class="ic">💦</span>분무</div>
+        <div class="typebtn" onclick="pickType(this,'영양제')"><span class="ic">🧪</span>영양제</div>
+        <div class="typebtn" onclick="pickType(this,'잎닦기')"><span class="ic">🧽</span>잎닦기</div>
+      </div>
+      ${envCardHtml()}
+      <div class="fl">날짜</div>
+      <div class="dater"><span class="dl">오늘 (${todayStr()})</span><span class="dv">기본</span></div>
+      <button class="bigbtn" onclick="submitCare()">저장</button>
+    </div>`);
+  careType='물주기';
+}
+function pickType(el,t){document.querySelectorAll('.typebtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');careType=t;}
+function submitCare(){
+  const id=recordTarget,t=careType;
+  closeSheet();
+  ensureEnv(()=>doCare(id,t));
+}
+/* 일지 */
+let journalHealth=4,journalTags=[];
+let journalPhotos=[];  // 일지 작성 중 임시 사진 id들 (저장 시 기록에 연결)
+let regPhoto=null;     // 등록/편집 중 임시 대표사진 id
+function openJournalSheet(){
+  journalHealth=4;journalTags=[];journalPhotos=[];
+  const tags=['새 잎','꽃','잎 노랗게','잎 마름','벌레','웃자람'];
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="cancelJournal()">✕</button><div class="st">${tgtName()} · 일지</div><button class="save" onclick="submitJournal()">저장</button></div>
+    <div class="sbody">
+      <div class="fl">사진</div>
+      ${jPhotoArea()}
+      <div class="fl">오늘 건강 상태</div>
+      <div class="health5" id="jHealth">
+        ${['😟 나쁨','😐 주의','🙂 보통','😊 좋음','🤩 최고'].map((x,i)=>{const[e,l]=x.split(' ');return `<div class="hbtn ${i+1===4?'on':''}" onclick="pickHealth(this,${i+1})"><div class="e">${e}</div><div class="l">${l}</div></div>`;}).join('')}
+      </div>
+      <div class="fl">증상 태그 (선택)</div>
+      <div class="tags" id="jTags">${tags.map(t=>`<span class="tagchip" onclick="toggleTag(this,'${t}')">${t}</span>`).join('')}</div>
+      <div class="fl">측정값 (선택)</div>
+      <div class="measure"><div class="mi"><span class="ml">키</span><input id="jHeight" type="number" placeholder="—"><span class="mu">cm</span></div><div class="mi"><span class="ml">잎</span><input id="jLeaf" type="number" placeholder="—"><span class="mu">cm</span></div></div>
+      ${envCardHtml()}
+      <div class="fl">메모 (선택)</div>
+      <textarea class="inp" id="jMemo" placeholder="오늘의 관찰을 적어보세요"></textarea>
+      <button class="bigbtn" onclick="submitJournal()">저장</button>
+    </div>`);
+}
+function pickHealth(el,v){document.querySelectorAll('#jHealth .hbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');journalHealth=v;}
+function toggleTag(el,t){el.classList.toggle('on');if(journalTags.includes(t))journalTags=journalTags.filter(x=>x!==t);else journalTags.push(t);}
+function submitJournal(){
+  const memo=document.getElementById('jMemo').value.trim();
+  const height=document.getElementById('jHeight').value;
+  const leaf=document.getElementById('jLeaf').value;
+  const id=recordTarget,health=journalHealth,tags=journalTags.slice();
+  const photos=journalPhotos.slice(); journalPhotos=[];
+  pendingEnvCleanup=()=>{photos.forEach(pid=>deletePhoto(pid));};
+  closeSheet();
+  ensureEnv(async()=>{
+    pendingEnvCleanup=null;
+    const rec=newRecord(id,'journal',{health,tags,height:height||null,leaf:leaf||null,memo,photos});
+    await saveRecord(rec);
+    for(const pid of photos) await tagPhoto(pid,{plantId:id,recordId:rec.id,kind:'journal'});
+    refreshScreen(curScreen());refreshScreen('home');refreshScreen('plants');
+    toast(photos.length?'📷 일지 저장됨':'일지 저장됨');
+  });
+}
+function jPhotoArea(){
+  const thumbs=journalPhotos.map(id=>`<div class="jph" style="background-image:url(${photoThumb(id)})" onclick="openViewer(['${id}'],0)"><span class="rm" onclick="rmJournalPhoto('${id}',event)">✕</span></div>`).join('');
+  return `<div class="photorow" id="jPhotos">${thumbs}<div class="addph" onclick="pickJournalPhotos()"><div class="ic">＋</div><div class="t2">추가</div></div></div>`;
+}
+function pickJournalPhotos(){
+  pickImage(true, async(files)=>{
+    for(const f of files){ try{ const id=await savePhotoFile(f,{kind:'journal'}); journalPhotos.push(id);}catch(e){} }
+    const el=document.getElementById('jPhotos'); if(el) el.outerHTML=jPhotoArea();
+  });
+}
+function rmJournalPhoto(id,e){ e.stopPropagation(); deletePhoto(id); journalPhotos=journalPhotos.filter(x=>x!==id); const el=document.getElementById('jPhotos'); if(el) el.outerHTML=jPhotoArea(); }
+function cancelJournal(){ journalPhotos.forEach(id=>deletePhoto(id)); journalPhotos=[]; closeSheet(); }
+/* 이벤트 */
+function openEventSheet(){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">${tgtName()} · 이벤트</div><span style="width:20px;"></span></div>
+    <div class="sbody"><div class="fl">어떤 일이 있었나요</div>
+      <div class="evlist">
+        <div class="evi" onclick="openRepotSheet()"><span class="ic">🪴</span><div><div class="et">분갈이</div><div class="es">화분 크기·흙 배합 기록</div></div><span class="ar">›</span></div>
+        <div class="evi" onclick="openMoveSheet()"><span class="ic">📍</span><div><div class="et">위치 이동</div><div class="es">어디 → 어디</div></div><span class="ar">›</span></div>
+        <div class="evi" onclick="openSimpleEvent('가지치기')"><span class="ic">✂️</span><div><div class="et">가지치기</div><div class="es">전정·정리</div></div><span class="ar">›</span></div>
+        <div class="evi" onclick="openSimpleEvent('치료')"><span class="ic">💊</span><div><div class="et">치료</div><div class="es">병충해 대응</div></div><span class="ar">›</span></div>
+        <div class="evi" onclick="openSimpleEvent('번식')"><span class="ic">🌱</span><div><div class="et">번식</div><div class="es">꺾꽂이·포기나눔</div></div><span class="ar">›</span></div>
+      </div>
+    </div>`);
+}
+function openRepotSheet(){
+  const p=PLANTS.find(x=>x.id===recordTarget);
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="openEventSheet()">‹</button><div class="st">분갈이</div><button class="save" onclick="submitRepot()">저장</button></div>
+    <div class="sbody">
+      <div class="fl">화분 변경</div>
+      <div class="measure"><div class="mi"><span class="ml">전</span><input id="repotFrom" type="number" placeholder="${(p.potSize||'').replace(/[^0-9]/g,'')||'12'}"><span class="mu">cm</span></div><div class="mi"><span class="ml">후</span><input id="repotTo" type="number" placeholder="15"><span class="mu">cm</span></div></div>
+      <div class="fl">흙 배합</div>
+      <input class="inp" id="repotSoil" placeholder="예: 배수 위주 (마사+펄라이트)">
+      <div class="fl">메모 (선택)</div>
+      <input class="inp" id="repotMemo" placeholder="예: 뿌리 꽉 차서 한 치수 올림">
+      <p style="font-size:11px;color:#A9AE9B;margin-top:10px;">저장 시 프로필의 '현재 화분'이 자동 갱신됩니다.</p>
+      <button class="bigbtn" onclick="submitRepot()">저장</button>
+    </div>`);
+}
+function submitRepot(){
+  const from=document.getElementById('repotFrom').value;
+  const to=document.getElementById('repotTo').value;
+  const soil=document.getElementById('repotSoil').value.trim();
+  const memo=document.getElementById('repotMemo').value.trim();
+  const id=recordTarget;
+  closeSheet();
+  ensureEnv(async()=>{
+    const detail=[from&&to?`${from}→${to}cm`:'',soil].filter(Boolean).join(' · ');
+    const rec=newRecord(id,'event',{eventType:'분갈이',detail,memo,from,to,soil});
+    await saveRecord(rec);
+    // 프로필 자동 갱신
+    const p=PLANTS.find(x=>x.id===id);
+    if(to){p.potSize='토분 '+to+'cm';}
+    if(soil){p.soil=soil;}
+    await dbPut('plants',p);await loadAll();
+    refreshScreen(curScreen());refreshScreen('plants');
+    toast('🪴 분갈이 기록됨 · 화분 정보 갱신');
+  });
+}
+function openMoveSheet(){
+  const p=PLANTS.find(x=>x.id===recordTarget);
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="openEventSheet()">‹</button><div class="st">위치 이동</div><button class="save" onclick="submitMove()">저장</button></div>
+    <div class="sbody">
+      <div class="fl">어디에서</div>
+      <input class="inp" id="moveFrom" value="${(p.location||'').replace(/"/g,'&quot;')}" readonly>
+      <div class="fl">어디로</div>
+      <input class="inp" id="moveTo" placeholder="예: 베란다">
+      <div class="fl">메모 (선택)</div>
+      <input class="inp" id="moveMemo" placeholder="예: 햇빛 더 받게">
+      <p style="font-size:11px;color:#A9AE9B;margin-top:10px;">저장 시 프로필의 '현재 위치'가 자동 갱신됩니다.</p>
+      <button class="bigbtn" onclick="submitMove()">저장</button>
+    </div>`);
+}
+function submitMove(){
+  const from=document.getElementById('moveFrom').value.trim();
+  const to=document.getElementById('moveTo').value.trim();
+  const memo=document.getElementById('moveMemo').value.trim();
+  const id=recordTarget;
+  if(!to){toast('옮긴 위치를 입력해주세요');return;}
+  closeSheet();
+  ensureEnv(async()=>{
+    const rec=newRecord(id,'event',{eventType:'위치 이동',detail:from+' → '+to,memo});
+    await saveRecord(rec);
+    const p=PLANTS.find(x=>x.id===id);p.location=to;await dbPut('plants',p);await loadAll();
+    refreshScreen(curScreen());refreshScreen('plants');
+    toast('📍 위치 이동 기록됨 · 위치 갱신');
+  });
+}
+function openSimpleEvent(name){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="openEventSheet()">‹</button><div class="st">${name}</div><button class="save" onclick="submitSimpleEvent('${name}')">저장</button></div>
+    <div class="sbody">
+      <div class="fl">${name} 내용</div>
+      <input class="inp" id="evDetail" placeholder="간단히 적어주세요">
+      <div class="fl">메모 (선택)</div>
+      <textarea class="inp" id="evMemo" placeholder="메모"></textarea>
+      <button class="bigbtn" onclick="submitSimpleEvent('${name}')">저장</button>
+    </div>`);
+}
+function submitSimpleEvent(name){
+  const detail=document.getElementById('evDetail').value.trim();
+  const memo=document.getElementById('evMemo').value.trim();
+  const id=recordTarget;
+  closeSheet();
+  ensureEnv(async()=>{
+    const rec=newRecord(id,'event',{eventType:name,detail,memo});
+    await saveRecord(rec);
+    refreshScreen(curScreen());
+    toast('🪴 '+name+' 기록됨');
+  });
+}
+
+/* ---------- REGISTER / EDIT (실제 저장!) ---------- */
+function speciesOptions(sel){
+  return Object.values(SPECIES).map(s=>`<option value="${s.key}" ${s.key===sel?'selected':''}>${s.koreanName||s.key}</option>`).join('');
+}
+function regPhotobox(curUrl){
+  const bg=curUrl?`background-image:url(${curUrl});`:'';
+  const inner=curUrl?'<div class="repl">사진 변경</div>':'<div class="ic">📷</div><div class="tx">대표 사진 추가</div>';
+  return `<div class="photobox" id="regPhotobox" style="${bg}" onclick="pickRegPhoto()">${inner}</div>`;
+}
+function pickRegPhoto(){
+  pickImage(false, async(files)=>{
+    try{
+      const id=await savePhotoFile(files[0],{kind:'cover'});
+      if(regPhoto) await deletePhoto(regPhoto);
+      regPhoto=id;
+      const box=document.getElementById('regPhotobox');
+      if(box){box.style.backgroundImage=`url(${photoThumb(id)})`;box.innerHTML='<div class="repl">사진 변경</div>';}
+    }catch(e){toast('사진을 불러오지 못했어요');}
+  });
+}
+function cancelPlantSheet(){ if(regPhoto){deletePhoto(regPhoto);regPhoto=null;} closeSheet(); }
+function openRegister(){
+  regPhoto=null;
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="cancelPlantSheet()">✕</button><div class="st">새 식물</div><button class="save" onclick="submitPlant(null)">저장</button></div>
+    <div class="sbody">
+      ${regPhotobox(null)}
+      <div class="fl">별명 *</div>
+      <input class="inp" id="f_nick" placeholder="예: 거실 티트리" oninput="validatePlantForm()">
+      <div class="fl">종 (도감 연결)</div>
+      <select class="inp" id="f_species">${speciesOptions('tea-tree')}</select>
+      <div class="fl">위치</div>
+      <input class="inp" id="f_loc" placeholder="예: 거실 창가" value="거실 창가">
+      <div class="fl">입양 정보</div>
+      <input class="inp" id="f_date" type="date" style="margin-bottom:7px;">
+      <input class="inp" id="f_place" placeholder="구매처 (예: 양재꽃시장)" style="margin-bottom:7px;">
+      <input class="inp" id="f_price" placeholder="가격 (숫자만, 예: 15000)" inputmode="numeric">
+      <div class="fl">화분 / 흙 (선택)</div>
+      <input class="inp" id="f_pot" placeholder="화분 (예: 토분 15cm)" style="margin-bottom:7px;">
+      <input class="inp" id="f_soil" placeholder="흙 (예: 배수 위주 배합)">
+      <button class="bigbtn" id="submitBtn" onclick="submitPlant(null)" disabled>저장</button>
+      <p style="font-size:11.5px;color:#A9AE9B;margin-top:10px;text-align:center;">별명만 넣으면 저장 가능. 나머지는 나중에 채워도 됨.</p>
+    </div>`);
+  setTimeout(()=>{document.getElementById('f_date').value=new Date().toISOString().slice(0,10);},50);
+}
+function openEditPlant(id){
+  const p=PLANTS.find(x=>x.id===id);if(!p)return;
+  regPhoto=null;
+  const curId=coverPhotoId(p), curUrl=curId?photoThumb(curId):null;
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="cancelPlantSheet()">✕</button><div class="st">정보 수정</div><button class="save" onclick="submitPlant('${id}')">저장</button></div>
+    <div class="sbody">
+      ${regPhotobox(curUrl)}
+      <div class="fl">별명 *</div>
+      <input class="inp" id="f_nick" value="${(p.nickname||'').replace(/"/g,'&quot;')}" oninput="validatePlantForm()">
+      <div class="fl">종 (도감 연결)</div>
+      <select class="inp" id="f_species">${speciesOptions(p.speciesKey)}</select>
+      <div class="fl">위치</div>
+      <input class="inp" id="f_loc" value="${(p.location||'').replace(/"/g,'&quot;')}">
+      <div class="fl">입양 정보</div>
+      <input class="inp" id="f_date" type="date" value="${p.acquiredDate||''}" style="margin-bottom:7px;">
+      <input class="inp" id="f_place" value="${(p.purchasePlace||'').replace(/"/g,'&quot;')}" placeholder="구매처" style="margin-bottom:7px;">
+      <input class="inp" id="f_price" value="${p.price||''}" placeholder="가격" inputmode="numeric">
+      <div class="fl">화분 / 흙</div>
+      <input class="inp" id="f_pot" value="${(p.potSize||'').replace(/"/g,'&quot;')}" placeholder="화분" style="margin-bottom:7px;">
+      <input class="inp" id="f_soil" value="${(p.soil||'').replace(/"/g,'&quot;')}" placeholder="흙">
+      <button class="bigbtn" id="submitBtn" onclick="submitPlant('${id}')">변경 저장</button>
+      <button class="ghostbtn" onclick="confirmArchive('${id}')">🗄️ 이 식물 보관함으로 보내기</button>
+    </div>`);
+}
+function validatePlantForm(){
+  const nick=document.getElementById('f_nick').value.trim();
+  const btn=document.getElementById('submitBtn');if(btn)btn.disabled=!nick;
+}
+async function submitPlant(id){
+  const nick=document.getElementById('f_nick').value.trim();
+  if(!nick){toast('별명을 입력해주세요');return;}
+  const data={
+    nickname:nick,
+    speciesKey:document.getElementById('f_species').value,
+    location:document.getElementById('f_loc').value.trim(),
+    acquiredDate:document.getElementById('f_date').value||null,
+    purchasePlace:document.getElementById('f_place').value.trim(),
+    price:document.getElementById('f_price').value.replace(/[^0-9]/g,'')||null,
+    potSize:document.getElementById('f_pot').value.trim(),
+    soil:document.getElementById('f_soil').value.trim(),
+  };
+  if(id){
+    const p=PLANTS.find(x=>x.id===id);Object.assign(p,data);
+    if(regPhoto){const old=p.coverPhotoId;p.coverPhotoId=regPhoto;await tagPhoto(regPhoto,{plantId:p.id,kind:'cover'});if(old&&old!==regPhoto)await deletePhoto(old);regPhoto=null;}
+    await dbPut('plants',p);
+  }else{
+    const p={id:'p'+Date.now(),archived:false,createdAt:new Date().toISOString(),coverPhotoId:null,...data};
+    if(regPhoto){p.coverPhotoId=regPhoto;await tagPhoto(regPhoto,{plantId:p.id,kind:'cover'});regPhoto=null;}
+    await dbPut('plants',p);
+  }
+  await loadAll();
+  closeSheet();
+  if(id){refreshScreen('detail');refreshScreen('plants');toast('✓ 저장됐어요');}
+  else{refreshScreen('plants');refreshScreen('home');go('plants');toast('🌱 '+nick+' 추가됨 (저장됨)');}
+}
+function confirmArchive(id){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="openEditPlant('${id}')">‹</button><div class="st">보관함으로</div><span style="width:20px;"></span></div>
+    <div class="sbody">
+      <div class="placeholder-note" style="margin-top:8px;color:#8B6F52;background:#FBF3EC;border-color:#E8D5C0;">🗄️ 보관함으로 보내면 목록에서 숨겨지지만 <b>기록은 보존</b>됩니다. 나중에 되돌릴 수 있어요.</div>
+      <button class="bigbtn" style="background:var(--warn);" onclick="doArchive('${id}')">보관함으로 보내기</button>
+      <button class="ghostbtn" style="color:var(--sub);" onclick="openEditPlant('${id}')">취소</button>
+    </div>`);
+}
+async function doArchive(id){
+  const p=PLANTS.find(x=>x.id===id);p.archived=true;await dbPut('plants',p);await loadAll();
+  closeSheet();go('plants');refreshScreen('plants');refreshScreen('home');toast('🗄️ 보관함으로 옮겼어요');
+}
+
+/* ---------- Reset (dev) ---------- */
+async function resetData(){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">데이터 리셋</div><span style="width:20px;"></span></div>
+    <div class="sbody">
+      <div class="placeholder-note" style="margin-top:8px;color:#8B6F52;background:#FBF3EC;border-color:#E8D5C0;">⚠️ 추가·수정한 모든 내용이 사라지고 <b>초기 16종 상태</b>로 되돌아갑니다.</div>
+      <button class="bigbtn" style="background:var(--warn);" onclick="doReset()">초기 상태로 리셋</button>
+      <button class="ghostbtn" style="color:var(--sub);" onclick="closeSheet()">취소</button>
+    </div>`);
+}
+async function doReset(){
+  await dbDel('meta','seeded');await dbDel('meta','envdays');
+  for(const p of PLANTS){await dbDel('plants',p.id);}
+  for(const k in SPECIES){await dbDel('species',k);}
+  for(const r of RECORDS){await dbDel('records',r.id);}
+  for(const id of Object.keys(PHOTOS)){await deletePhoto(id);}
+  ENVDAYS={};
+  await seedIfEmpty();await loadAll();
+  closeSheet();go('home');['home','plants','dogam','species','settings'].forEach(refreshScreen);toast('🔄 초기 상태로 리셋됨');
+}
+
+/* ---------- Sheet helpers ---------- */
+function showSheet(html){document.getElementById('sheet').innerHTML=html;document.getElementById('sheetMask').classList.add('show');document.getElementById('sheet').classList.add('show');}
+function closeSheet(){document.getElementById('sheet').classList.remove('show');document.getElementById('sheetMask').classList.remove('show');}
+
+/* ---------- 5단계: PWA (영구저장 요청 + 설치 안내) ---------- */
+async function requestPersist(){
+  try{ if(navigator.storage&&navigator.storage.persist){ await navigator.storage.persist(); } }catch(e){}
+}
+function isStandalone(){ return (('standalone' in navigator)&&navigator.standalone) || (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches); }
+async function initInstallHint(){
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(!isIOS||isStandalone())return;            // 아이폰 + 아직 미설치일 때만
+  try{ const m=await dbGet('meta','installHintDismissed'); if(m&&m.v)return; }catch(e){}
+  const el=document.getElementById('installHint'); if(el)el.classList.add('show');
+}
+async function dismissInstallHint(){
+  const el=document.getElementById('installHint'); if(el)el.classList.remove('show');
+  try{ await dbPut('meta',{k:'installHintDismissed',v:true}); }catch(e){}
+}
+
+/* ---------- Build & init ---------- */
+function refreshScreen(id){
+  const map={home:renderHome,plants:renderPlants,detail:renderDetail,dogam:renderDogam,species:renderSpecies,settings:renderSettings};
+  if(!map[id])return;
+  const old=document.getElementById('screen-'+id);
+  const wasActive=old&&old.classList.contains('active');
+  const tmp=document.createElement('div');tmp.innerHTML=map[id]();
+  const fresh=tmp.firstElementChild;
+  if(wasActive)fresh.classList.add('active');
+  if(old)old.replaceWith(fresh);else document.getElementById('screens').appendChild(fresh);
+  if(id==='detail'&&detailTab===2){const cp=curPlant();if(cp)setTimeout(()=>initGrowth(cp),0);}
+}
+async function init(){
+  try{
+    await openDB();
+    await seedIfEmpty();
+    await loadAll();
+    ['home','plants','detail','dogam','species','settings'].forEach(refreshScreen);
+    go('home');
+    requestPersist();
+    initInstallHint();
+  }catch(err){
+    document.getElementById('screens').innerHTML=`<div class="empty" style="padding-top:120px;"><div class="ic">⚠️</div>저장소를 열 수 없어요.<br><span style="font-size:11px;">${err.message||err}</span><br><br>Safari 시크릿 모드에서는 IndexedDB가 제한될 수 있어요.<br>일반 모드에서 열어주세요.</div>`;
+  }
+}
+init();
+</script>
+</body>
+</html>
