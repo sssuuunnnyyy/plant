@@ -321,6 +321,40 @@
   .installhint .ih-tx{font-size:12px;line-height:1.55;flex:1;}
   .installhint .ih-sh{font-size:12px;}
   .installhint .ih-x{flex:none;background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+
+  /* ---- 7단계: 도감 ---- */
+  .dsearch{margin:2px 16px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13px;display:flex;gap:7px;align-items:center;}
+  .dsearch input{border:none;outline:none;background:none;flex:1;min-width:0;font-size:13px;font-family:inherit;color:var(--ink);}
+  .dsearch input::placeholder{color:#A9AE9B;}
+  .spbadge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;flex:none;}
+  .spbadge.conf{background:#E7F0E1;color:#3D5E30;}
+  .spbadge.imp{background:#F3EFE2;color:#9A8A5E;}
+  .acc{background:#fff;border:1px solid var(--line);border-radius:13px;margin-top:9px;overflow:hidden;}
+  .acc>.ah{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+  .acc>.ah .at{font-size:13.5px;font-weight:800;}
+  .acc>.ah .ad{font-size:11px;color:#A9AE9B;margin-top:2px;line-height:1.5;}
+  .acc>.ah .ac{font-size:13px;color:#A9AE9B;flex:none;margin-left:10px;transition:transform .2s;}
+  .acc>.ab{padding:0 13px 14px;display:none;}
+  .acc.open>.ab{display:block;}
+  .acc.open>.ah .ac{transform:rotate(180deg);}
+  .acc .fl{margin-top:11px;}
+  .spact{display:flex;gap:8px;margin-top:14px;}
+  .spact button{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:12.5px;font-weight:800;color:var(--ink);font-family:inherit;cursor:pointer;}
+  .spact button.warn{color:#B4553A;}
+  .hint{font-size:11.5px;color:#A9AE9B;margin-top:8px;line-height:1.55;}
+  .okbox{background:#EFF6EB;border:1px solid #D5E4CC;color:#3D5E30;border-radius:11px;padding:11px 12px;font-size:12.5px;line-height:1.55;margin-top:10px;}
+  .errbox{background:#FBEFEA;border:1px solid #EFD6C9;color:#A8502F;border-radius:11px;padding:11px 12px;font-size:12.5px;line-height:1.55;margin-top:10px;}
+  .pickrow{display:flex;gap:9px;}
+  .pickrow>div{flex:1;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(40,50,30,.05);}
+  .pickrow .pi{font-size:21px;}
+  .pickrow .pt{font-size:13.5px;font-weight:800;margin-top:7px;}
+  .pickrow .ps{font-size:11px;color:#A9AE9B;margin-top:3px;line-height:1.5;}
+  .seasrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .seasrow .sc{background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 4px;text-align:center;}
+  .seasrow .sc .l{font-size:10px;color:#A9AE9B;}
+  .seasrow .sc input{border:none;outline:none;background:none;width:100%;text-align:center;font-size:15px;font-weight:800;font-family:inherit;color:var(--ink);padding:2px 0 0;}
+  .issbox{background:#F9F8F3;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;}
+  .issbox .rm{font-size:11px;font-weight:800;color:#B4553A;background:none;border:none;padding:2px 0 0;cursor:pointer;font-family:inherit;}
 </style>
 </head>
 <body>
@@ -348,7 +382,7 @@
     <button class="ih-x" onclick="dismissInstallHint()">알겠어요</button>
   </div>
 </div>
-<div class="stage-badge">6단계 · 보관함</div>
+<div class="stage-badge">7단계 · 도감</div>
 <script>
 const SEED={"species": {"tea-tree": {"speciesKey": "tea-tree", "koreanName": "티트리", "scientificName": "Melaleuca alternifolia", "englishName": "Tea Tree", "family": "도금양과(Myrtaceae)", "origin": "호주 동부 (습지·하천가)", "characteristics": "가늘고 부드러운 침엽 같은 잎을 가진 호주 원산 상록 관목. 성장이 빠르고 향이 좋다.", "type": "관목", "maxHeight": 700, "difficulty": "어려움", "difficultyReason": "한국 실내에서 과습·분갈이 스트레스에 약하고 빛을 많이 요구함", "care": {"light": "직사광 충분히. 햇빛 잘 드는 창가", "water": {"spring": {"intervalDays": 5, "note": "속까지 마르면 흠뻑. 과습 금물"}, "summer": {"intervalDays": 3, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 12, "note": "물 줄이기"}}, "humidity": "보통", "tempRange": "10–30°C (영하 금물)", "soilMix": "분갈이흙 + 마사토 5:5 (배수 중요)", "fertilizer": "봄~여름 묽은 액비 가끔"}, "commonIssues": [{"symptom": "끝잎 갈변·고사", "causes": ["과습/배수 불량", "분갈이 몸살"], "solution": "배수 좋은 흙, 마르면 흠뻑, 밝고 통풍 좋은 자리"}, {"symptom": "전체 시들음", "causes": ["뿌리 과습", "건조 방치"], "solution": "흙 상태 확인해 물 조절, 통풍"}], "toxicity": "잎·오일 섭취 시 독성", "airPurifying": false, "koreaNote": "여름 베란다 직사광+통풍 좋아함. 겨울은 얼지 않는 베란다 월동 가능(5도↑, 찬바람 주의).", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌿", "grad": "#5C7A45,#9CB870", "key": "tea-tree"}, "eucalyptus": {"speciesKey": "eucalyptus", "koreanName": "유칼립투스", "scientificName": "Eucalyptus (cinerea 등)", "englishName": "Eucalyptus", "family": "도금양과(Myrtaceae)", "origin": "호주", "characteristics": "은청색 둥근 잎과 청량한 향이 특징인 호주 원산. 물을 좋아하나 뿌리가 예민하고 과습·건조 양쪽에 민감.", "type": "관목", "maxHeight": 1000, "difficulty": "어려움", "difficultyReason": "뿌리가 예민해 분갈이에 약하고 과습·건조 모두에 민감", "care": {"light": "하루 5~6시간 이상 직사광", "water": {"spring": {"intervalDays": 5, "note": "속까지 마르면 흠뻑"}, "summer": {"intervalDays": 3, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 12, "note": "물 줄이기"}}, "humidity": "보통", "tempRange": "5–30°C", "soilMix": "분갈이흙 + 마사토/펄라이트 30~50%", "fertilizer": "봄~여름 가끔"}, "commonIssues": [{"symptom": "잎 마름·줄기 고사", "causes": ["과습/배수 불량"], "solution": "물 끊고 통풍·밝은 곳에서 말리기, 죽은 줄기 제거"}, {"symptom": "분갈이 후 시들음", "causes": ["예민한 뿌리 손상"], "solution": "뿌리 안 털고 통째로, 회복까지 안정"}], "toxicity": "섭취 시 독성", "airPurifying": false, "koreaNote": "여름 직사광·통풍 좋아함. 분갈이는 뿌리 안 건드리고. 겨울 추위 약해 실내 또는 얼지 않는 곳.", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🍃", "grad": "#4A6A4E,#7CA06A", "key": "eucalyptus"}, "plumeria-filifolia": {"speciesKey": "plumeria-filifolia", "koreanName": "플루메리아 필리폴리아", "scientificName": "Plumeria filifolia", "englishName": "Needle-Leaf Frangipani", "family": "협죽도과(Apocynaceae)", "origin": "쿠바 (석회암 바위 비탈)", "characteristics": "바늘처럼 가는 잎이 특징인 희귀 쿠바 원산 플루메리아. 노란 목의 흰 꽃. 다른 플루메리아보다 예민하고 더 따뜻한 환경 요구.", "type": "관목", "maxHeight": 300, "difficulty": "어려움", "difficultyReason": "열대성으로 추위·저광에 약하고 환경 변화에 잎을 떨굼", "care": {"light": "하루 5시간 이상 직사광. 가장 밝은 곳", "water": {"spring": {"intervalDays": 7, "note": "흙 완전히 마르면 흠뻑"}, "summer": {"intervalDays": 5, "note": "성장기"}, "fall": {"intervalDays": 12, "note": "점차 줄이기"}, "winter": {"intervalDays": 30, "note": "휴면, 거의 안 줌"}}, "humidity": "보통", "tempRange": "15–30°C (10도 이하 위험)", "soilMix": "배양토 + 마사/펄라이트 (배수 좋게)", "fertilizer": "여름 인산 많은 비료"}, "commonIssues": [{"symptom": "잎 떨굼", "causes": ["추위", "이사/환경 변화", "저광"], "solution": "따뜻하고 밝은 곳, 물 아끼며 적응 기다리기"}, {"symptom": "잎 노랗게", "causes": ["과습"], "solution": "물 줄이고 완전히 마른 뒤 급수"}], "toxicity": "수액 독성·자극", "airPurifying": false, "koreaNote": "한국 봄 쌀쌀할 때 잎 떨굴 수 있음(정상). 여름 더위·강한 빛에 호전. 겨울 실내 10도↑, 잎 떨구고 휴면 가능.", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌺", "grad": "#7A5578,#B080A0", "key": "plumeria-filifolia"}, "euphorbia-hedyotoides": {"speciesKey": "euphorbia-hedyotoides", "koreanName": "유포르비아 헤디오토이데스", "scientificName": "Euphorbia hedyotoides", "englishName": "Needle-Leaf Euphorbia", "family": "대극과(Euphorbiaceae)", "origin": "마다가스카르 남부 (반사막 가시숲)", "characteristics": "땅속에 물 저장하는 뚱뚱한 괴근(caudex)을 가진 다육성 관목. 가는 가지에 좁은 잎과 작은 노란 꽃. 가뭄에 매우 강하고 키우기 쉬운 편.", "type": "다육(괴근)", "maxHeight": 150, "difficulty": "쉬움", "difficultyReason": "가뭄에 강하고 잘 안 죽지만 빛이 충분해야 함", "care": {"light": "밝은 직사광. 약한 빛 못 견딤", "water": {"spring": {"intervalDays": 10, "note": "흙 완전히 마르면 흠뻑"}, "summer": {"intervalDays": 7, "note": "성장기"}, "fall": {"intervalDays": 14, "note": "줄이기"}, "winter": {"intervalDays": 30, "note": "휴면, 거의 안 줌"}}, "humidity": "낮음", "tempRange": "15–35°C (10도 이상)", "soilMix": "다육·선인장 배합 (마사·화산석 위주)", "fertilizer": "성장기 묽게 가끔"}, "commonIssues": [{"symptom": "웃자람·약해짐", "causes": ["빛 부족"], "solution": "밝은 직사광 자리로 이동"}, {"symptom": "무름", "causes": ["과습"], "solution": "물 줄이고 완전히 마른 뒤 급수"}], "toxicity": "흰 유액 피부·눈 자극, 섭취 독성", "airPurifying": false, "koreaNote": "여름 베란다 직사광에서 잘 큼. 겨울 잎 떨구고 휴면 가능, 실내 10도↑. 다육처럼 관리.", "generatedAt": "2026-05-31T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌵", "grad": "#458077,#70B0A0", "key": "euphorbia-hedyotoides"}, "dracaena-marginata": {"speciesKey": "dracaena-marginata", "koreanName": "드라세나 마지나타", "scientificName": "Dracaena marginata", "englishName": "Madagascar Dragon Tree", "family": "아스파라거스과(Asparagaceae)", "origin": "마다가스카르", "characteristics": "가늘고 긴 띠 모양 잎에 붉은-자주 테두리가 있는 관엽. 가는 목질 줄기(케인)에서 잎이 분수처럼 뻗고, 줄기에 잎 떨어진 자국이 고리처럼 남는다.", "type": "관엽", "maxHeight": 200, "difficulty": "쉬움", "difficultyReason": "건조와 약한 빛을 잘 견딤. 과습과 수돗물 불소·염소로 인한 잎끝 갈변 정도만 주의.", "care": {"light": "밝은 간접광. 약한 빛도 견디지만 빛이 많을수록 붉은색이 선명해짐", "water": {"spring": {"intervalDays": 10, "note": "흙이 절반 이상 마르면 흠뻑"}, "summer": {"intervalDays": 7, "note": "증발 빠름"}, "fall": {"intervalDays": 12, "note": "성장 둔화"}, "winter": {"intervalDays": 18, "note": "과습 주의, 물 줄이기"}}, "humidity": "보통(40~50%)", "tempRange": "15~28°C (10°C 이하 주의)", "soilMix": "배수 좋은 실내 분갈이흙 + 펄라이트", "fertilizer": "봄~여름 월 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎끝 갈변", "causes": ["수돗물 불소·염소", "건조", "과습"], "solution": "받아둔 물 사용, 적정 습도, 물주기 조절"}, {"symptom": "아래 잎 누렇게 떨어짐", "causes": ["자연스러운 노화", "빛 부족"], "solution": "오래된 아래 잎은 정상. 너무 잦으면 밝은 자리로"}], "toxicity": "반려동물(개·고양이)에게 독성", "airPurifying": true, "koreaNote": "동향 베란다 빛으로도 무난. 붉은 색을 살리려면 가장 밝은 자리나 식물등. 겨울 추운 베란다는 10°C 이상 유지하고 찬바람 주의.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🪴", "grad": "#5C7A45,#9CB870", "key": "dracaena-marginata"}, "dracaena-marginata-tarzan": {"speciesKey": "dracaena-marginata-tarzan", "koreanName": "드라세나 마지나타 '타잔' (추정)", "scientificName": "Dracaena marginata 'Tarzan'", "englishName": "Dracaena Tarzan", "family": "아스파라거스과(Asparagaceae)", "origin": "마다가스카르(원예 품종)", "characteristics": "마지나타의 변종으로 잎이 더 넓고(약 1.5cm) 두껍고 진하며 풍성하게 퍼진다. 잎폭과 색이 일반 마지나타보다 강해 '타잔'으로 추정(미확정).", "type": "관엽", "maxHeight": 200, "difficulty": "쉬움", "difficultyReason": "마지나타와 동일하게 강건. 물꽂이 번식도 잘 됨.", "care": {"light": "밝은 간접광", "water": {"spring": {"intervalDays": 3, "note": "물꽂이 중: 2~3일마다 물 갈기"}, "summer": {"intervalDays": 3, "note": "물꽂이 중: 자주 물 갈기"}, "fall": {"intervalDays": 3, "note": "물꽂이 중: 물 갈기"}, "winter": {"intervalDays": 4, "note": "물꽂이 중: 물 갈기"}}, "humidity": "보통", "tempRange": "15~28°C", "soilMix": "(흙에 옮길 때) 배수 좋은 분갈이흙 + 펄라이트", "fertilizer": "뿌리 내린 뒤 봄~여름 가끔"}, "commonIssues": [{"symptom": "물꽂이 줄기 물러짐", "causes": ["물을 오래 안 갈음", "무름병"], "solution": "물 자주 갈기, 무른 부분 잘라내고 깨끗한 물에"}, {"symptom": "잎끝 갈변", "causes": ["수돗물 불소", "건조"], "solution": "받아둔 물, 습도 유지"}], "toxicity": "반려동물에게 독성", "airPurifying": true, "koreaNote": "뿌리가 5cm 이상 자라면 배수 좋은 흙에 옮겨심기 좋음. 따뜻하고 밝은 곳에서 뿌리가 빨리 난다.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🪴", "grad": "#4E6E4E,#82A877", "key": "dracaena-marginata-tarzan"}, "begonia-don-miller": {"speciesKey": "begonia-don-miller", "koreanName": "베고니아 던밀러", "scientificName": "Begonia 'Don Miller'", "englishName": "Angel Wing Begonia 'Don Miller' (aka 'Frosty')", "family": "베고니아과(Begoniaceae)", "origin": "교배종 ('Torch' × U062)", "characteristics": "천사날개형 케인 베고니아. 연초록 잎에 자잘한 은점이 빽빽하고, 빛을 많이 받으면 은색이 짙어진다. 마디 있는 붉은 줄기, 처지는 분홍 꽃송이(직사광 시 장미빛).", "type": "관엽", "maxHeight": 120, "difficulty": "쉬움", "difficultyReason": "더위에 강하고 가지가 잘 뻗어 풍성해짐. 케인 베고니아 중 강건한 편.", "care": {"light": "반음지~밝은 간접광. 빛이 많을수록 은색·꽃색이 진해짐(직사광은 서서히 적응)", "water": {"spring": {"intervalDays": 5, "note": "흙 위 2cm 마르면 흠뻑"}, "summer": {"intervalDays": 4, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 10, "note": "과습 주의"}}, "humidity": "높은 편 선호(50%+)", "tempRange": "16~28°C (추위 약함)", "soilMix": "배수 좋은 상토 + 펄라이트", "fertilizer": "봄~가을 월 1~2회 묽은 액비"}, "commonIssues": [{"symptom": "잎 가장자리 갈변", "causes": ["건조", "직사광"], "solution": "습도 올리고 빛 조절"}, {"symptom": "웃자람", "causes": ["빛 부족"], "solution": "밝은 자리, 순지르기로 풍성하게"}], "toxicity": "반려동물에게 약한 독성(수산칼슘)", "airPurifying": false, "koreaNote": "한국 여름 더위를 잘 견딤. 겨울 10°C 이하 주의. 줄기를 잘라 물꽂이/삽목으로 쉽게 번식.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌸", "grad": "#7A4578,#B070A8", "key": "begonia-don-miller"}, "brachychiton-rupestris": {"speciesKey": "brachychiton-rupestris", "koreanName": "퀸즐랜드 보틀트리", "scientificName": "Brachychiton rupestris", "englishName": "Queensland Bottle Tree", "family": "아욱과(Malvaceae)", "origin": "호주 퀸즐랜드", "characteristics": "줄기 밑동에 물을 저장해 술병 모양으로 부푸는 괴간식물. 어릴 땐 손바닥꼴 가는 갈래잎(유엽)이고 자라면 잎이 단순해지며 줄기가 부푼다(병 모양까지 5~10년).", "type": "관목", "maxHeight": 300, "difficulty": "중간", "difficultyReason": "과습에 약하고 빛을 많이 요구. 어린 묘목은 정착기 물관리가 필요.", "care": {"light": "직사광~밝은 간접광. 남향/서향 창. 빛이 많아야 줄기 형태가 잡힘", "water": {"spring": {"intervalDays": 10, "note": "흙이 거의 마르면. 단 어린 묘목은 완전히 말리지 않기"}, "summer": {"intervalDays": 7, "note": "증발 빠름"}, "fall": {"intervalDays": 14, "note": "물 줄이기"}, "winter": {"intervalDays": 25, "note": "휴면기 물 거의 끊기"}}, "humidity": "낮음~보통(건조 견딤)", "tempRange": "18~30°C (서리 금물, 추위 약함)", "soilMix": "배수 매우 좋은 흙(다육·선인장 흙 + 모래/펄라이트)", "fertilizer": "봄에 연 1회"}, "commonIssues": [{"symptom": "줄기·뿌리 무름", "causes": ["과습", "배수 불량"], "solution": "물 줄이고 배수 좋은 흙, 마른 뒤 관수"}, {"symptom": "잎 떨굼", "causes": ["계절 변화(반낙엽성)", "환경 변화"], "solution": "자연스러운 현상, 적응 후 새잎이 남"}], "toxicity": "알려진 강한 독성 없음(자료 제한적, 반려동물 섭취는 피하기)", "airPurifying": false, "koreaNote": "빛을 많이 필요로 해 동향 베란다는 부족할 수 있음 → 가장 밝은 자리나 식물등 권장. 겨울 추운 베란다 피해 실내로. 어린 묘목이라 과습과 완전건조 둘 다 주의.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌳", "grad": "#8A7048,#C0A06A", "key": "brachychiton-rupestris"}, "plerandra-elegantissima": {"speciesKey": "plerandra-elegantissima", "koreanName": "아랄리아 (false aralia)", "scientificName": "Plerandra elegantissima", "englishName": "False Aralia", "family": "두릅나무과(Araliaceae)", "origin": "뉴칼레도니아", "characteristics": "가늘고 긴 톱니 소엽 7~10개가 한 점에서 손바닥처럼 펼쳐지는 잎. 잎자루에 갈색 점박이 무늬, 거의 검은빛 도는 진한 구릿빛 초록. 성숙하면 잎이 넓어짐. (옛 이름 Dizygotheca / Schefflera elegantissima)", "type": "관엽", "maxHeight": 200, "difficulty": "쉬움", "difficultyReason": "흔한 '까다롭다'는 평판은 환경이 급변할 때에 한함.", "care": {"light": "밝은 간접광 선호하나 중간~약한 빛도 잘 견딤", "water": {"spring": {"intervalDays": 6, "note": "흙 표면 마르면. 살짝 촉촉하게 유지"}, "summer": {"intervalDays": 5, "note": "증발 빠름"}, "fall": {"intervalDays": 8, "note": "성장 둔화"}, "winter": {"intervalDays": 12, "note": "물 줄이기"}}, "humidity": "높은 편 선호(건조하면 잎을 떨굴 수 있음)", "tempRange": "16~28°C (추위·찬바람 약함)", "soilMix": "배수 좋은 실내 분갈이흙", "fertilizer": "봄~여름 월 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎 떨굼", "causes": ["급격한 환경 변화", "물·온도 스트레스"], "solution": "한자리에 안정되게 두고 물주기를 일정하게"}, {"symptom": "잎끝 마름", "causes": ["건조"], "solution": "습도 올리기"}], "toxicity": "약한 독성(반려동물 주의)", "airPurifying": true, "koreaNote": "환경 급변에 예민하니 자주 옮기지 않기. 겨울 찬바람 주의.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌴", "grad": "#3A5A3E,#6E8C5A", "key": "plerandra-elegantissima"}, "coleus-black-dragon": {"speciesKey": "coleus-black-dragon", "koreanName": "콜레우스 (블랙 드래곤)", "scientificName": "Coleus scutellarioides 'Black Dragon'", "englishName": "Coleus 'Black Dragon'", "family": "꿀풀과(Lamiaceae)", "origin": "동남아시아(원예 품종)", "characteristics": "검붉은-자주 잎에 밝은 라임색 주름 가장자리, 분홍-빨강 잎맥. 사각 줄기에 잎이 마주난다. 벨벳 같은 질감. (옛 분류 Plectranthus / Solenostemon)", "type": "관엽", "maxHeight": 60, "difficulty": "쉬움", "difficultyReason": "빛과 물만 맞으면 빨리 자람. 추위에만 약함.", "care": {"light": "밝은 빛. 빛이 충분해야 색이 진하고, 부족하면 초록으로 돌아가며 웃자람. 강한 직사광은 탈 수 있음", "water": {"spring": {"intervalDays": 3, "note": "흙 마르면 바로. 마르면 금방 축 처짐"}, "summer": {"intervalDays": 2, "note": "물 많이"}, "fall": {"intervalDays": 4, "note": "성장 둔화"}, "winter": {"intervalDays": 6, "note": "물 줄이되 마르지 않게"}}, "humidity": "보통~높음", "tempRange": "18~30°C (10°C 이하 위험, 추위에 매우 약함)", "soilMix": "배수 좋고 보습되는 상토", "fertilizer": "봄~가을 2주 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎 색 흐려지고 웃자람", "causes": ["빛 부족"], "solution": "밝은 자리로, 순지르기"}, {"symptom": "축 처짐", "causes": ["물 부족"], "solution": "바로 관수, 꾸준히 촉촉하게"}, {"symptom": "꽃대 올라옴", "causes": ["개화기"], "solution": "꽃대를 제거해 잎을 유지"}], "toxicity": "반려동물·사람에 약한 독성(에센셜 오일)", "airPurifying": false, "koreaNote": "추위에 매우 약해 겨울은 무조건 실내. 빛을 충분히 줘야 색이 발현됨. 순지르기로 풍성하게. 줄기 물꽂이 번식이 쉬움.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🍂", "grad": "#5A3A4A,#8C5A6A", "key": "coleus-black-dragon"}, "asparagus-setaceus-nanus": {"speciesKey": "asparagus-setaceus-nanus", "koreanName": "아스파라거스 나누스", "scientificName": "Asparagus setaceus 'Nanus'", "englishName": "Asparagus Fern (dwarf)", "family": "아스파라거스과(Asparagaceae)", "origin": "남아프리카", "characteristics": "가늘고 부드러운 깃털/레이스 같은 엽상지가 수평으로 펼쳐진다. '나누스'는 소형 품종. 이름은 '고사리'지만 고사리가 아닌 아스파라거스속. 줄기에 작은 가시가 있음.", "type": "관엽", "maxHeight": 100, "difficulty": "쉬움", "difficultyReason": "강건하나 건조하거나 빛이 부족하면 잎(엽상지)을 노랗게 떨굼.", "care": {"light": "밝은 간접광. 직사광은 피하고 약간의 그늘도 견딤", "water": {"spring": {"intervalDays": 4, "note": "꾸준히 촉촉하게. 마르면 잎이 노래짐"}, "summer": {"intervalDays": 3, "note": "증발 빠름, 물 자주"}, "fall": {"intervalDays": 6, "note": "성장 둔화"}, "winter": {"intervalDays": 8, "note": "물 줄이되 완전건조 금물"}}, "humidity": "높은 편 선호(건조하면 갈변·낙엽, 분무 도움)", "tempRange": "13~28°C (추위 약함)", "soilMix": "배수와 보습이 균형 잡힌 상토(괴근이 물을 저장)", "fertilizer": "봄~여름 월 1~2회 묽은 액비"}, "commonIssues": [{"symptom": "잎(엽상지) 노랗게 우수수", "causes": ["건조", "빛 부족", "물 부족"], "solution": "습도·물 보충, 밝은 간접광으로"}, {"symptom": "갈변", "causes": ["직사광", "저습"], "solution": "직사광 피하고 분무"}], "toxicity": "열매에 독성(반려동물 주의), 줄기 가시 주의", "airPurifying": true, "koreaNote": "건조에 약하니 습도에 신경. 직사광 피하고 밝은 간접광에 두기. 겨울 실내 월동. 빛이 부족하면 웃자라므로 식물등이 도움.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌿", "grad": "#5C8A55,#9CC080", "key": "asparagus-setaceus-nanus"}, "tomato-cherry": {"speciesKey": "tomato-cherry", "koreanName": "방울토마토", "scientificName": "Solanum lycopersicum var. cerasiforme", "englishName": "Cherry Tomato", "family": "가지과(Solanaceae)", "origin": "남아메리카(재배종)", "characteristics": "떡잎은 길쭉하고, 본잎은 가장자리가 갈라지고 톱니가 있어 바질과 구분됨. 자라면 노란 꽃 뒤 방울 열매. 한해살이 채소.", "type": "채소(한해살이)", "maxHeight": 150, "difficulty": "중간", "difficultyReason": "빛과 물을 많이 요구.", "care": {"light": "빛이 아주 많이 필요(하루 6시간 이상 직사광 수준). 실내라면 식물등이 사실상 필수", "water": {"spring": {"intervalDays": 2, "note": "흙 마르면 충분히. 어린 모종은 마르지 않게"}, "summer": {"intervalDays": 1, "note": "물 많이"}, "fall": {"intervalDays": 3, "note": "성장 둔화"}, "winter": {"intervalDays": 4, "note": "실내 월동 시 물 줄이기"}}, "humidity": "보통", "tempRange": "18~28°C (서리 약함)", "soilMix": "배수 좋고 영양 풍부한 상토", "fertilizer": "본잎 후 2주 1회, 꽃·열매기에 인산·칼륨 비료"}, "commonIssues": [{"symptom": "웃자람(가늘고 길쭉)", "causes": ["빛 부족"], "solution": "강한 빛/식물등, 통풍, 흙 살짝 더 덮어 지지"}, {"symptom": "본잎 후 성장 더딤", "causes": ["빛·영양 부족"], "solution": "빛 충분히, 본잎 후 묽은 액비"}], "toxicity": "잎·줄기에 독성(솔라닌), 열매는 식용", "airPurifying": false, "koreaNote": "동향 베란다는 빛이 부족하니 식물등 강력 권장. 본잎 2~3장 나면 개별 화분으로 옮겨심기.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🍅", "grad": "#A84838,#D07058", "key": "tomato-cherry"}, "basil-sweet": {"speciesKey": "basil-sweet", "koreanName": "스위트바질", "scientificName": "Ocimum basilicum", "englishName": "Sweet Basil", "family": "꿀풀과(Lamiaceae)", "origin": "열대 아시아·아프리카", "characteristics": "떡잎은 길쭉하고, 본잎은 둥글고 매끈하며 향이 난다(토마토 잎과 구분). 사각 줄기. 한해살이 허브.", "type": "허브(한해살이)", "maxHeight": 60, "difficulty": "쉬움", "difficultyReason": "빛과 물만 맞으면 잘 자람. 추위와 과습에만 주의.", "care": {"light": "빛 많이(하루 6시간 이상 밝은 빛/직사광). 실내라면 식물등이 도움", "water": {"spring": {"intervalDays": 2, "note": "흙 표면 마르면. 마르면 금방 처짐"}, "summer": {"intervalDays": 1, "note": "물 많이"}, "fall": {"intervalDays": 3, "note": "성장 둔화"}, "winter": {"intervalDays": 4, "note": "물 줄이기"}}, "humidity": "보통", "tempRange": "18~30°C (추위 약함)", "soilMix": "배수 좋은 상토", "fertilizer": "본잎 후 2주 1회 묽은 액비"}, "commonIssues": [{"symptom": "웃자람", "causes": ["빛 부족"], "solution": "밝은 빛, 순지르기로 풍성하게"}, {"symptom": "꽃대 올라옴", "causes": ["개화"], "solution": "꽃대를 따주면 잎이 계속 나 수확이 늘어남"}], "toxicity": "식용 안전", "airPurifying": false, "koreaNote": "빛이 충분해야 향과 잎이 좋음. 순지르기하면 풍성. 추위에 약해 겨울 실내.", "generatedAt": "2026-06-08T12:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌿", "grad": "#4C8A45,#82C060", "key": "basil-sweet"}, "cordyline-fruticosa": {"speciesKey": "cordyline-fruticosa", "koreanName": "코르딜리네 (품종 'Kiwi' 추정)", "scientificName": "Cordyline fruticosa", "englishName": "Ti Plant / Hawaiian Ti ('Kiwi' 추정)", "family": "아스파라거스과(Asparagaceae)", "origin": "동남아시아·태평양 도서 (원예 품종)", "characteristics": "마디 자국 있는 가는 목대 끝에 잎이 로제트로 달리는 목대 식물. 잎은 넓은 피침형으로 초록 중심 + 크림·흰색 세로 무늬 + 가장자리에 분홍빛. 잎이 짧은 잎자루로 줄기를 감싸고, 물꽂이 뿌리는 흰색/반투명 — 이 두 가지로 드라세나와 구분됨. 빛 많이 받을수록 분홍·붉은색이 진해짐.", "type": "관엽", "maxHeight": 150, "difficulty": "쉬움", "difficultyReason": "강건하고 물꽂이 번식이 잘 됨. 추위와 건조에만 주의.", "care": {"light": "밝은 간접광~약한 직사광. 빛이 많을수록 분홍·붉은색이 진해짐", "water": {"spring": {"intervalDays": 3, "note": "물꽂이 중: 2~3일마다 물 갈기"}, "summer": {"intervalDays": 3, "note": "물꽂이 중: 자주 물 갈기"}, "fall": {"intervalDays": 3, "note": "물꽂이 중: 물 갈기"}, "winter": {"intervalDays": 4, "note": "물꽂이 중: 물 갈기"}}, "humidity": "보통~약간 높은 편 선호. 건조하면 잎끝 갈변", "tempRange": "16~28°C (추위 약함)", "soilMix": "(흙에 옮길 때) 배수 좋은 상토 + 펄라이트", "fertilizer": "뿌리 내린 뒤 봄~여름 월 1회 묽은 액비"}, "commonIssues": [{"symptom": "잎끝/가장자리 갈변", "causes": ["건조", "수돗물 불소·염소"], "solution": "받아둔 물 사용, 습도 유지"}, {"symptom": "물꽂이 줄기 물러짐", "causes": ["물을 오래 안 갈음", "무름병"], "solution": "물 자주 갈기, 무른 부분 잘라내고 깨끗한 물에"}, {"symptom": "색이 흐려짐", "causes": ["빛 부족"], "solution": "더 밝은 자리로"}], "toxicity": "반려동물(고양이·개)에게 독성(사포닌)", "airPurifying": false, "koreaNote": "뿌리 5cm↑ 자라면 배수 좋은 흙으로. 겨울 실내 10°C 이상.", "generatedAt": "2026-06-08T15:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌺", "grad": "#7A4555,#B07088", "key": "cordyline-fruticosa"}, "begonia-maculata": {"speciesKey": "begonia-maculata", "koreanName": "베고니아 마큘라타 (폴카)", "scientificName": "Begonia maculata", "englishName": "Polka Dot Begonia", "family": "베고니아과(Begoniaceae)", "origin": "브라질", "characteristics": "천사날개형 케인 베고니아. 잎 윗면은 초록 바탕에 은색 물방울 점, 뒷면은 진한 자주빛. 빛을 세게 받으면 윗면이 붉게/브론즈빛으로 뜸. 마디 있는 케인 줄기에 흰분홍 꽃송이가 처져 핌.", "type": "관엽", "maxHeight": 150, "difficulty": "중간", "difficultyReason": "빛·습도·물 균형이 필요. 과습 시 줄기 무름, 건조 시 잎끝 갈변. 같은 케인이라도 던밀러보다 약간 까다로움.", "care": {"light": "밝은 간접광. 한여름 직사광은 잎이 탈 수 있어 주의", "water": {"spring": {"intervalDays": 5, "note": "흙 위 2cm 마르면 흠뻑"}, "summer": {"intervalDays": 4, "note": "증발 빠름"}, "fall": {"intervalDays": 7, "note": "성장 둔화"}, "winter": {"intervalDays": 10, "note": "과습 주의"}}, "humidity": "높은 편 선호(50%+). 건조하면 잎 가장자리 바삭", "tempRange": "16~28°C (추위 약함, 15°C↑ 권장)", "soilMix": "배수 좋은 상토 + 펄라이트", "fertilizer": "봄~가을 월 1~2회 묽은 액비"}, "commonIssues": [{"symptom": "잎 가장자리·끝 바삭 갈변", "causes": ["건조", "직사광"], "solution": "습도 올리고 빛 조절"}, {"symptom": "줄기·밑동 무름", "causes": ["과습"], "solution": "물 줄이고 통풍 확보"}, {"symptom": "휑하게 웃자람", "causes": ["케인 특성", "빛 부족"], "solution": "순지르기로 옆가지 유도해 풍성하게"}], "toxicity": "반려동물에게 약한 독성(수산칼슘)", "airPurifying": false, "koreaNote": "줄기 물꽂이/삽목으로 쉽게 번식. 겨울 15°C 이상.", "generatedAt": "2026-06-08T15:00:00", "source": "ai", "userConfirmed": false, "emoji": "🌸", "grad": "#7A4578,#B070A8", "key": "begonia-maculata"}, "unknown-cane-1": {"speciesKey": "unknown-cane-1", "koreanName": "미확인 목대 (드라세나/코르딜리네 계열)", "scientificName": "미확인 (Dracaena 또는 Cordyline 추정)", "englishName": "Unidentified cane cutting", "family": "아스파라거스과(Asparagaceae) 추정", "origin": "미상", "characteristics": "마디 자국이 빙 둘러 있는 목질 줄기. 새순만으론 드라세나·코르딜리네·유카가 비슷해 종 확정 불가 — 잎 2~3장 펼쳐져야 가름. 잘린 목대 마디에서 새순이 터지는 회복 방식은 드라세나(특히 행운목/Dracaena fragrans 계열)에 가장 전형적이라 그쪽 가능성이 높음.", "type": "관엽 (추정)", "maxHeight": null, "difficulty": "미확인", "difficultyReason": "", "care": {"light": "밝은 간접광", "water": {"spring": {"intervalDays": 3, "note": "물꽂이 중: 2~3일마다 물 갈기"}, "summer": {"intervalDays": 3, "note": "물꽂이 중: 자주 물 갈기"}, "fall": {"intervalDays": 3, "note": "물꽂이 중: 물 갈기"}, "winter": {"intervalDays": 4, "note": "물꽂이 중: 물 갈기"}}, "humidity": "보통", "tempRange": "15~28°C (추정)", "soilMix": "(흙에 옮길 때) 배수 좋은 분갈이흙 + 펄라이트", "fertilizer": "뿌리 내린 뒤"}, "commonIssues": [{"symptom": "물꽂이 줄기 물러짐", "causes": ["물을 오래 안 갈음", "무름병"], "solution": "물 자주 갈기, 무른 부분 제거"}, {"symptom": "새순만 나고 뿌리가 안 남", "causes": ["아직 발근 전"], "solution": "따뜻하고 밝은 곳 유지, 물 자주 갈며 발근 기다리기"}], "toxicity": "미상 (드라세나/코르딜리네라면 반려동물 독성 가능)", "airPurifying": false, "koreaNote": "", "generatedAt": "2026-06-08T15:00:00", "source": "manual", "userConfirmed": false, "emoji": "🪴", "grad": "#6A6A50,#9C9C78", "key": "unknown-cane-1"}}, "plants": []};
 /* ============================================================
@@ -1048,26 +1082,51 @@ function paneSpecies(p){
   </div>`;
 }
 
-/* ---------- Render: DOGAM ---------- */
-function renderDogam(){
-  const linkedKeys=new Set(activePlants().map(p=>p.speciesKey));
-  const all=Object.values(SPECIES);
-  const linked=all.filter(s=>linkedKeys.has(s.key));
-  const cards=linked.map(s=>{
-    const cnt=activePlants().filter(p=>p.speciesKey===s.key).length;
-    return `<div class="spcard" onclick="openSpecies('${s.key}')">
-      <div class="spph" style="background:linear-gradient(135deg,${s.grad});">${s.emoji}</div>
+/* ---------- Render: DOGAM (7단계: 전체 종 + 검색) ---------- */
+let DOGAM_Q='';
+function spCardHtml(s){
+  const cnt=activePlants().filter(p=>p.speciesKey===s.key).length;
+  const sub=cnt>0?`내 식물 ${cnt} · ${s.difficulty||''}`:(s.difficulty||s.type||'');
+  return `<div class="spcard" onclick="openSpecies('${s.key}')">
+      <div class="spph" style="background:linear-gradient(135deg,${s.grad});">${s.emoji||'🌿'}</div>
       <div style="flex:1;min-width:0;"><div class="spn">${s.koreanName||s.key}</div><div class="spsc">${s.scientificName||''}</div>
-        <div class="splink">내 식물 ${cnt} · ${s.difficulty||''}</div></div>
-      <span class="badge ${s.userConfirmed?'conf':'imp'}">${s.userConfirmed?'검수됨':'검수 전'}</span><span class="ar">›</span></div>`;
-  }).join('');
+        <div class="splink">${sub}</div></div>
+      <span class="spbadge ${s.userConfirmed?'conf':'imp'}">${s.userConfirmed?'검수됨':'검수 전'}</span><span class="ar">›</span></div>`;
+}
+function dogamListHtml(){
+  const q=(DOGAM_Q||'').trim().toLowerCase();
+  const linkedKeys=new Set(activePlants().map(p=>p.speciesKey));
+  let all=Object.values(SPECIES);
+  all.sort((a,b)=>(a.koreanName||a.key||'').localeCompare(b.koreanName||b.key||'','ko'));
+  if(q){
+    all=all.filter(s=>((s.koreanName||'')+' '+(s.scientificName||'')+' '+(s.englishName||'')+' '+(s.key||'')).toLowerCase().indexOf(q)>=0);
+    if(!all.length)return '<div class="empty">찾는 종이 없어요</div>';
+    return `<div class="seclbl">검색 결과 ${all.length}종</div>${all.map(spCardHtml).join('')}`;
+  }
+  const linked=all.filter(s=>linkedKeys.has(s.key));
+  const rest=all.filter(s=>!linkedKeys.has(s.key));
+  let h='';
+  h+=`<div class="seclbl">내 식물과 연결됨 ${linked.length}</div>`;
+  h+=linked.length?linked.map(spCardHtml).join(''):'<div class="empty">연결된 종이 없어요</div>';
+  if(rest.length){
+    h+=`<div class="seclbl">아직 안 키우는 종 ${rest.length}</div>`;
+    h+=rest.map(spCardHtml).join('');
+  }
+  return h;
+}
+function onDogamSearch(v){
+  DOGAM_Q=v;
+  const el=document.getElementById('dogamList');
+  if(el)el.innerHTML=dogamListHtml();
+}
+function renderDogam(){
+  const total=Object.keys(SPECIES).length;
   return `<div class="screen" id="screen-dogam"><div class="content">
     <div class="safetop"></div>
-    <div class="appbar"><div class="title">도감 <small>${all.length}종</small></div>
-      <button class="addbtn" onclick="toast('도감 추가는 다음 단계에서')">＋ 추가</button></div>
-    <div class="search">🔍 종 이름으로 검색</div>
-    <div class="seclbl">내 식물과 연결됨</div>
-    ${cards||'<div class="empty">연결된 종이 없어요</div>'}
+    <div class="appbar"><div class="title">도감 <small>${total}종</small></div>
+      <button class="addbtn" onclick="openAddSpecies()">＋ 추가</button></div>
+    <div class="dsearch"><span>🔍</span><input id="dogamQ" placeholder="종 이름으로 검색" value="${(DOGAM_Q||'').replace(/"/g,'&quot;')}" oninput="onDogamSearch(this.value)"></div>
+    <div id="dogamList">${dogamListHtml()}</div>
     <div style="height:30px;"></div>
   </div>${navBar('dogam')}</div>`;
 }
@@ -1076,9 +1135,10 @@ function openSpecies(k){speciesKey=k;refreshScreen('species');go('species');}
 function renderSpecies(){
   const s=SPECIES[speciesKey];if(!s)return '<div class="screen" id="screen-species"></div>';
   const c=s.care||{},w=c.water||{};
+  const inUse=PLANTS.filter(p=>p.speciesKey===s.key).length;
   const issues=(s.commonIssues||[]).map(i=>`<div class="issue"><div class="sym">${i.symptom}</div><div class="sol">→ ${i.solution}</div></div>`).join('');
   return `<div class="screen" id="screen-species"><div class="content">
-    <div class="dhead" style="height:170px;"><div class="dph" style="background:linear-gradient(135deg,${s.grad});">${s.emoji}</div><div class="dov"></div>
+    <div class="dhead" style="height:170px;"><div class="dph" style="background:linear-gradient(135deg,${s.grad});">${s.emoji||'🌿'}</div><div class="dov"></div>
       <button class="backbtn" onclick="go('dogam')">‹</button>
       <div class="dc"><div class="dn">${s.koreanName||s.key}</div><div class="dsp" style="font-style:italic;">${s.scientificName||''}</div>
         <div class="dmeta">${s.family?'<span>'+s.family+'</span>':''}${s.type?'<span>'+s.type+'</span>':''}${s.difficulty?'<span>'+s.difficulty+'</span>':''}</div></div></div>
@@ -1091,20 +1151,421 @@ function renderSpecies(){
       ${s.characteristics?`<div class="gcard"><div class="gh">특징</div><div class="para">${s.characteristics}</div></div>`:''}
       <div class="gcard"><div class="gh">케어 가이드</div>
         <div class="ln"><span class="k">빛</span><span class="v">${(c.light||'').slice(0,18)||'—'}</span></div>
+        <div class="ln"><span class="k">놓을 자리</span><span class="v">${(c.placement||'').slice(0,18)||'—'}</span></div>
         <div class="ln"><span class="k">온도</span><span class="v">${c.tempRange||'—'}</span></div>
         <div class="ln"><span class="k">습도</span><span class="v">${c.humidity||'—'}</span></div>
         <div class="ln"><span class="k">흙</span><span class="v">${(c.soilMix||'').slice(0,16)||'—'}</span></div>
-        <div class="ln"><span class="k">비료</span><span class="v">${(c.fertilizer||'').slice(0,14)||'—'}</span></div></div>
-      <div class="gcard"><div class="gh">계절별 물주기 · 지금 여름</div>
+        <div class="ln"><span class="k">비료</span><span class="v">${(c.fertilizer||'').slice(0,14)||'—'}</span></div>
+        <div class="ln"><span class="k">분갈이</span><span class="v">${(c.repot||'').slice(0,16)||'—'}</span></div></div>
+      <div class="gcard"><div class="gh">계절별 물주기</div>
         <div class="seasonbox">
           <div class="season"><div class="sn">봄</div><div class="sd">${(w.spring&&w.spring.intervalDays)||'—'}일</div></div>
-          <div class="season now"><div class="sn">여름</div><div class="sd">${(w.summer&&w.summer.intervalDays)||'—'}일</div></div>
+          <div class="season"><div class="sn">여름</div><div class="sd">${(w.summer&&w.summer.intervalDays)||'—'}일</div></div>
           <div class="season"><div class="sn">가을</div><div class="sd">${(w.fall&&w.fall.intervalDays)||'—'}일</div></div>
           <div class="season"><div class="sn">겨울</div><div class="sd">${(w.winter&&w.winter.intervalDays)||'—'}일</div></div></div></div>
       ${issues?`<div class="gcard"><div class="gh">흔한 문제</div>${issues}</div>`:''}
       ${s.koreaNote?`<div class="gcard" style="background:#F0F4EC;border-color:#D9E4D0;"><div class="gh" style="color:#5E7D52;">🇰🇷 한국 환경 메모</div><div class="para" style="color:#3D5E30;">${s.koreaNote}</div></div>`:''}
+      <div class="spact">
+        <button onclick="openSpeciesForm('${s.key}')">✏️ 수정</button>
+        <button onclick="toggleSpeciesConfirm('${s.key}')">${s.userConfirmed?'검수 해제':'✓ 검수 완료'}</button>
+        <button class="warn" onclick="askDeleteSpecies('${s.key}')">삭제</button>
+      </div>
+      <p class="hint" style="text-align:center;">${inUse?`이 종으로 키우는 식물 ${inUse}개 — 삭제할 수 없어요`:'이 종을 쓰는 식물이 없어 삭제할 수 있어요'}</p>
     </div></div></div>`;
 }
+
+/* ============================================================
+   7단계 — 도감 종 추가 / 수정 / 삭제 / 검수
+   ============================================================ */
+const SEASON_LIST=[['spring','봄'],['summer','여름'],['fall','가을'],['winter','겨울']];
+const SP_GRADS=['#5C7A45,#9CB870','#4A6E52,#8FB59A','#6A6A50,#9C9C78','#3F6B5C,#86B3A2','#7A6A45,#B8A374','#4C7A3E,#93BE7E','#5E6E7A,#9BAAB8','#7A4F55,#B98D93'];
+const SP_EMOJIS=['🌿','🪴','🌱','🍃','🌵','🌴','🌾','🌺'];
+
+function pickGrad(){return SP_GRADS[Math.floor(Math.random()*SP_GRADS.length)];}
+function autoSeasons(base){
+  base=Math.max(1,Math.round(base));
+  return {spring:base,summer:Math.max(1,Math.round(base*0.7)),fall:Math.max(1,Math.round(base*1.3)),winter:Math.max(1,Math.round(base*2))};
+}
+function slugKey(s){
+  let base=(s.englishName||s.scientificName||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  if(!base)base='sp-'+Date.now().toString(36);
+  let k=base,n=2;
+  while(SPECIES[k]){k=base+'-'+n;n++;}
+  return k;
+}
+function findSpeciesByName(name){
+  const t=(name||'').trim().toLowerCase();
+  if(!t)return null;
+  return Object.values(SPECIES).find(s=>(s.koreanName||'').trim().toLowerCase()===t)||null;
+}
+function normSeasons(w,fallback){
+  const got={};
+  SEASON_LIST.forEach(function(pair){
+    const k=pair[0];
+    let v=w?w[k]:null;
+    if(typeof v==='number')v={intervalDays:v};
+    if(v&&typeof v==='object'&&+v.intervalDays>0)got[k]={intervalDays:Math.max(1,Math.round(+v.intervalDays)),note:(v.note||'')};
+  });
+  const keys=Object.keys(got);
+  const RATIO={spring:1,summer:0.7,fall:1.3,winter:2};
+  let base=+fallback||0;
+  if(keys.length)base=got[keys[0]].intervalDays/RATIO[keys[0]];
+  if(!(base>0))base=7;
+  const auto=autoSeasons(base);
+  const out={};
+  SEASON_LIST.forEach(function(pair){const k=pair[0];out[k]=got[k]||{intervalDays:auto[k],note:''};});
+  return out;
+}
+function normalizeSpecies(raw,keyHint){
+  const o=raw||{};
+  const c=o.care||{};
+  const s={
+    koreanName:String(o.koreanName||o.name||'').trim(),
+    scientificName:String(o.scientificName||'').trim(),
+    englishName:String(o.englishName||'').trim(),
+    family:String(o.family||'').trim(),
+    origin:String(o.origin||'').trim(),
+    characteristics:String(o.characteristics||'').trim(),
+    type:String(o.type||'').trim(),
+    maxHeight:Math.max(0,Math.round(+o.maxHeight||0)),
+    difficulty:String(o.difficulty||'보통').trim(),
+    difficultyReason:String(o.difficultyReason||'').trim(),
+    care:{
+      light:String(c.light||o.light||'').trim(),
+      placement:String(c.placement||o.placement||'').trim(),
+      water:normSeasons(c.water,+o.waterDays||0),
+      humidity:String(c.humidity||o.humidity||'').trim(),
+      tempRange:String(c.tempRange||o.tempRange||'').trim(),
+      soilMix:String(c.soilMix||o.soilMix||'').trim(),
+      fertilizer:String(c.fertilizer||o.fertilizer||'').trim(),
+      repot:String(c.repot||o.repot||'').trim()
+    },
+    commonIssues:(Array.isArray(o.commonIssues)?o.commonIssues:[])
+      .filter(function(i){return i&&(i.symptom||i.solution);})
+      .map(function(i){return {symptom:String(i.symptom||'').trim(),causes:Array.isArray(i.causes)?i.causes:[],solution:String(i.solution||'').trim()};}),
+    toxicity:String(o.toxicity||'').trim(),
+    airPurifying:!!o.airPurifying,
+    koreaNote:String(o.koreaNote||'').trim(),
+    generatedAt:o.generatedAt||new Date().toISOString(),
+    source:o.source||'manual',
+    userConfirmed:!!o.userConfirmed,
+    emoji:o.emoji||'🌿',
+    grad:o.grad||pickGrad()
+  };
+  const k=keyHint||slugKey(s);
+  s.key=k;s.speciesKey=k;
+  return s;
+}
+function parseSpeciesText(txt){
+  const t=(txt||'').trim();
+  if(!t)return {err:''};
+  let raw;
+  try{raw=JSON.parse(t);}
+  catch(e){return {err:'내용을 읽을 수 없어요. { 로 시작해서 } 로 끝나는 부분 전체를 빠짐없이 붙여넣었는지 확인해 주세요.'};}
+  let arr;
+  if(Array.isArray(raw))arr=raw;
+  else if(raw&&raw.species&&typeof raw.species==='object'&&!Array.isArray(raw.species))arr=Object.values(raw.species);
+  else if(raw&&typeof raw==='object')arr=[raw];
+  else return {err:'식물 종 정보가 아닌 것 같아요.'};
+  const list=arr.filter(function(x){return x&&typeof x==='object';}).map(function(x){return normalizeSpecies(x);}).filter(function(x){return x.koreanName;});
+  if(!list.length)return {err:'이름(koreanName)이 안 보여요. 이름은 꼭 있어야 합니다.'};
+  return {list:list};
+}
+async function saveSpecies(s){
+  await dbPut('species',s);
+  SPECIES[s.key]=s;
+}
+
+/* ---------- 갈림길 ---------- */
+function openAddSpecies(){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">새 종 추가</div><span style="width:22px;"></span></div>
+    <div class="sbody">
+      <p class="hint" style="margin:2px 0 12px;">어떻게 넣을까요?</p>
+      <div class="pickrow">
+        <div onclick="openSpeciesPaste()"><div class="pi">📋</div><div class="pt">붙여넣기</div><div class="ps">Claude가 만들어준 내용 그대로</div></div>
+        <div onclick="openSpeciesForm(null)"><div class="pi">✏️</div><div class="pt">직접 입력</div><div class="ps">이름과 물주기만 있어도 OK</div></div>
+      </div>
+      <p class="hint" style="margin-top:14px;">직접 입력도 칸은 다 있어요. 빈칸은 비워두고 나중에 채워도 됩니다.</p>
+    </div>`);
+}
+
+/* ---------- A. 붙여넣기 ---------- */
+let PASTE_BUF=null;
+function openSpeciesPaste(){
+  PASTE_BUF=null;
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="openAddSpecies()">‹</button><div class="st">붙여넣기</div><span style="width:22px;"></span></div>
+    <div class="sbody">
+      <div class="fl">내용</div>
+      <textarea class="inp" id="spPaste" oninput="previewSpeciesPaste()" placeholder='{ "koreanName": "몬스테라", "care": { ... } }' style="min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;resize:vertical;"></textarea>
+      <div id="spPrev"></div>
+      <button class="bigbtn" id="spPasteBtn" onclick="commitSpeciesPaste()" disabled style="opacity:.4;">도감에 넣기</button>
+      <p class="hint">Claude에게 <b>"○○ 도감 카드 만들어줘"</b>라고 하면 여기에 붙여넣을 내용을 받을 수 있어요. 여러 종을 한 번에 넣어도 됩니다.</p>
+    </div>`);
+}
+function previewSpeciesPaste(){
+  const ta=document.getElementById('spPaste');
+  const prev=document.getElementById('spPrev');
+  const btn=document.getElementById('spPasteBtn');
+  if(!ta||!prev||!btn)return;
+  const r=parseSpeciesText(ta.value);
+  if(r.err||!r.list){
+    PASTE_BUF=null;
+    prev.innerHTML=r.err?`<div class="errbox">${r.err}</div>`:'';
+    btn.disabled=true;btn.style.opacity=.4;
+    return;
+  }
+  PASTE_BUF=r.list;
+  const rows=r.list.map(function(s){
+    const w=s.care.water;
+    const dup=findSpeciesByName(s.koreanName);
+    return `<div style="margin:3px 0;"><b>${s.koreanName}</b> · 물주기 봄 ${w.spring.intervalDays}일 / 여름 ${w.summer.intervalDays}일${dup?' <span style="color:#A8502F;">· 이미 있는 종</span>':''}</div>`;
+  }).join('');
+  prev.innerHTML=`<div class="okbox">${rows}<div style="margin-top:7px;opacity:.85;">내용 확인됐어요 · ${r.list.length}종</div></div>`;
+  btn.disabled=false;btn.style.opacity=1;
+}
+function commitSpeciesPaste(){
+  if(!PASTE_BUF||!PASTE_BUF.length)return;
+  const dups=PASTE_BUF.filter(function(s){return findSpeciesByName(s.koreanName);});
+  if(dups.length)return askOverwriteSpecies();
+  doCommitPaste();
+}
+function askOverwriteSpecies(){
+  const dups=PASTE_BUF.filter(function(s){return findSpeciesByName(s.koreanName);});
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="openSpeciesPaste()">‹</button><div class="st">이미 있는 종</div><span style="width:22px;"></span></div>
+    <div class="sbody">
+      <div class="placeholder-note" style="margin-top:8px;color:#8B6F52;background:#FBF3EC;border-color:#E8D5C0;">
+        <b>${dups.map(function(s){return s.koreanName;}).join(', ')}</b> — 도감에 이미 있어요.<br>새 내용으로 <b>바꿀까요?</b> 기존 내용은 사라집니다.<br><br>이 종으로 키우는 식물의 <b>기록은 그대로</b> 남아요.</div>
+      <button class="bigbtn" style="background:var(--warn);" onclick="doCommitPaste()">새 내용으로 바꾸기</button>
+      <button class="ghostbtn" style="color:var(--sub);" onclick="openSpeciesPaste()">취소</button>
+    </div>`);
+}
+async function doCommitPaste(){
+  if(!PASTE_BUF||!PASTE_BUF.length)return;
+  let n=0,last='';
+  for(const s of PASTE_BUF){
+    const ex=findSpeciesByName(s.koreanName);
+    if(ex){s.key=ex.key;s.speciesKey=ex.key;s.userConfirmed=ex.userConfirmed;}
+    await saveSpecies(s);
+    n++;last=s.koreanName;
+  }
+  PASTE_BUF=null;
+  closeSheet();
+  refreshScreen('dogam');refreshScreen('species');
+  go('dogam');
+  toast(n===1?`🌿 "${last}" 도감에 저장했어요`:`🌿 ${n}종 도감에 저장했어요`);
+}
+
+/* ---------- B. 직접 입력 (전체 항목) ---------- */
+let ISS_BUF=[];
+function accHtml(id,title,desc,body){
+  return `<div class="acc" id="acc_${id}"><div class="ah" onclick="toggleAcc('${id}')">
+      <div><div class="at">${title}</div><div class="ad">${desc}</div></div><span class="ac">⌄</span></div>
+    <div class="ab">${body}</div></div>`;
+}
+function toggleAcc(id){
+  const el=document.getElementById('acc_'+id);
+  if(el)el.classList.toggle('open');
+}
+function fieldHtml(id,label,ph,val){
+  return `<div class="fl" style="margin-top:11px;">${label}</div><input class="inp" id="${id}" placeholder="${ph||''}" value="${String(val||'').replace(/"/g,'&quot;')}">`;
+}
+function areaHtml(id,label,ph,val){
+  return `<div class="fl" style="margin-top:11px;">${label}</div><textarea class="inp" id="${id}" placeholder="${ph||''}" style="min-height:72px;resize:vertical;">${String(val||'')}</textarea>`;
+}
+function issueRowsHtml(){
+  if(!ISS_BUF.length)return '<p class="hint" style="margin:0 0 8px;">아직 없어요. 아래 버튼으로 추가하세요.</p>';
+  return ISS_BUF.map(function(it,i){
+    return `<div class="issbox">
+      <input class="inp" style="margin-bottom:6px;" placeholder="증상 (예: 잎끝 갈변)" value="${String(it.symptom||'').replace(/"/g,'&quot;')}" oninput="ISS_BUF[${i}].symptom=this.value">
+      <input class="inp" style="margin-bottom:6px;" placeholder="해결법" value="${String(it.solution||'').replace(/"/g,'&quot;')}" oninput="ISS_BUF[${i}].solution=this.value">
+      <button class="rm" onclick="rmIssueRow(${i})">✕ 이 항목 지우기</button></div>`;
+  }).join('');
+}
+function addIssueRow(){
+  ISS_BUF.push({symptom:'',solution:'',causes:[]});
+  const el=document.getElementById('issList');
+  if(el)el.innerHTML=issueRowsHtml();
+}
+function rmIssueRow(i){
+  ISS_BUF.splice(i,1);
+  const el=document.getElementById('issList');
+  if(el)el.innerHTML=issueRowsHtml();
+}
+function autoFillSeasons(from){
+  const src=document.getElementById('g_'+from);
+  if(!src)return;
+  const base=+src.value;
+  if(!(base>0))return;
+  const auto=autoSeasons(from==='spring'?base:Math.round(base/({spring:1,summer:0.7,fall:1.3,winter:2}[from])));
+  SEASON_LIST.forEach(function(pair){
+    const k=pair[0];
+    if(k===from)return;
+    const el=document.getElementById('g_'+k);
+    if(el&&!el.value)el.value=auto[k];
+  });
+}
+function seasonInputsHtml(w){
+  return '<div class="seasrow">'+SEASON_LIST.map(function(pair){
+    const k=pair[0],ko=pair[1];
+    const v=(w&&w[k]&&w[k].intervalDays)?w[k].intervalDays:'';
+    return `<div class="sc"><div class="l">${ko}</div><input id="g_${k}" inputmode="numeric" placeholder="—" value="${v}" onchange="autoFillSeasons('${k}')"></div>`;
+  }).join('')+'</div>';
+}
+function openSpeciesForm(key){
+  const s=key?SPECIES[key]:null;
+  const c=(s&&s.care)||{};
+  ISS_BUF=s?JSON.parse(JSON.stringify(s.commonIssues||[])):[];
+  const diffs=['쉬움','보통','어려움'];
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="${key?'closeSheet()':'openAddSpecies()'}">${key?'✕':'‹'}</button><div class="st">${key?'종 수정':'직접 입력'}</div><button class="save" onclick="submitSpecies(${key?"'"+key+"'":'null'})">저장</button></div>
+    <div class="sbody">
+      <div class="okbox" style="margin:2px 0 4px;">아래 <b>이름</b>과 <b>물주기</b>만 필수예요. 나머지는 비워둬도 됩니다.</div>
+      <div class="fl">이름 *</div>
+      <input class="inp" id="g_name" placeholder="예: 몬스테라" value="${String((s&&s.koreanName)||'').replace(/"/g,'&quot;')}">
+      <div class="fl" style="margin-top:13px;">물 주는 간격 (일) *</div>
+      ${seasonInputsHtml(c.water)}
+      <p class="hint">한 칸만 넣으면 나머지 계절은 자동으로 채워집니다. 고쳐도 돼요.</p>
+
+      ${accHtml('basic','기본 정보','학명 · 영어이름 · 과 · 원산지 · 분류 · 최대 크기 · 난이도 · 특징',
+        fieldHtml('g_sci','학명','Monstera deliciosa',s&&s.scientificName)+
+        fieldHtml('g_eng','영어 이름','Swiss Cheese Plant',s&&s.englishName)+
+        fieldHtml('g_family','과','천남성과(Araceae)',s&&s.family)+
+        fieldHtml('g_origin','원산지','중앙아메리카 열대우림',s&&s.origin)+
+        fieldHtml('g_type','분류','덩굴성 관엽 / 관목 / 다육 등',s&&s.type)+
+        fieldHtml('g_maxh','최대 크기 (cm, 숫자만)','300',s&&s.maxHeight?s.maxHeight:'')+
+        '<div class="fl" style="margin-top:11px;">난이도</div><select class="inp" id="g_diff">'+diffs.map(function(d){return `<option ${((s&&s.difficulty)||'보통')===d?'selected':''}>${d}</option>`;}).join('')+'</select>'+
+        areaHtml('g_char','특징','잎에 구멍이 생기는 대형 관엽식물…',s&&s.characteristics))}
+
+      ${accHtml('light','빛과 자리','일조량 · 놓을 자리 · 온도 · 습도',
+        areaHtml('g_light','일조량','밝은 간접광. 직사광은 잎이 탐',c.light)+
+        areaHtml('g_place','놓을 자리','거실 창가에서 1m 안쪽, 남향 커튼 뒤',c.placement)+
+        fieldHtml('g_temp','온도','18–28°C (10°C 이하 주의)',c.tempRange)+
+        fieldHtml('g_humid','습도','높음 / 보통 / 낮아도 됨',c.humidity))}
+
+      ${accHtml('soil','흙과 영양','흙 배합 · 비료 · 분갈이 주기',
+        areaHtml('g_soil','흙 배합','분갈이흙 + 펄라이트 7:3',c.soilMix)+
+        fieldHtml('g_fert','비료','봄~여름 2주에 한 번 액비',c.fertilizer)+
+        fieldHtml('g_repot','분갈이 주기','1~2년에 한 번, 봄',c.repot))}
+
+      ${accHtml('issue','자주 겪는 문제','증상과 해결법 · 여러 개 추가 가능',
+        '<div id="issList">'+issueRowsHtml()+'</div><button class="ghostbtn" style="margin-top:2px;" onclick="addIssueRow()">＋ 항목 추가</button>')}
+
+      ${accHtml('etc','그 외','독성 · 공기정화 · 한국 환경 메모 · 아이콘',
+        fieldHtml('g_tox','독성','반려동물 섭취 시 독성 있음',s&&s.toxicity)+
+        '<div class="fl" style="margin-top:11px;">공기정화</div><select class="inp" id="g_air"><option value="0" '+((s&&s.airPurifying)?'':'selected')+'>아니오</option><option value="1" '+((s&&s.airPurifying)?'selected':'')+'>예</option></select>'+
+        areaHtml('g_korea','한국 환경 메모','여름 베란다는 통풍 필수, 겨울은 실내로…',s&&s.koreaNote)+
+        '<div class="fl" style="margin-top:11px;">아이콘</div><select class="inp" id="g_emoji">'+SP_EMOJIS.map(function(e){return `<option ${((s&&s.emoji)||'🌿')===e?'selected':''}>${e}</option>`;}).join('')+'</select>')}
+
+      <button class="bigbtn" onclick="submitSpecies(${key?"'"+key+"'":'null'})">저장</button>
+      <p class="hint" style="text-align:center;">나중에 도감에서 언제든 고칠 수 있어요.</p>
+    </div>`);
+}
+function gv(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function collectSpeciesForm(){
+  const water={};
+  SEASON_LIST.forEach(function(pair){
+    const k=pair[0];const v=+gv('g_'+k);
+    if(v>0)water[k]={intervalDays:v,note:''};
+  });
+  return {
+    koreanName:gv('g_name'),
+    scientificName:gv('g_sci'),englishName:gv('g_eng'),family:gv('g_family'),
+    origin:gv('g_origin'),type:gv('g_type'),maxHeight:+gv('g_maxh')||0,
+    difficulty:gv('g_diff'),characteristics:gv('g_char'),
+    care:{light:gv('g_light'),placement:gv('g_place'),tempRange:gv('g_temp'),humidity:gv('g_humid'),
+      soilMix:gv('g_soil'),fertilizer:gv('g_fert'),repot:gv('g_repot'),water:water},
+    commonIssues:ISS_BUF.filter(function(i){return (i.symptom||'').trim()||(i.solution||'').trim();}),
+    toxicity:gv('g_tox'),airPurifying:gv('g_air')==='1',koreaNote:gv('g_korea'),
+    emoji:gv('g_emoji')||'🌿',source:'manual'
+  };
+}
+let FORM_PENDING=null;
+function submitSpecies(key){
+  const raw=collectSpeciesForm();
+  if(!raw.koreanName)return toast('이름을 넣어주세요');
+  const anyWater=Object.keys(raw.care.water).length>0;
+  if(!anyWater)return toast('물 주는 간격을 한 칸이라도 넣어주세요');
+  const old=key?SPECIES[key]:null;
+  if(old){raw.grad=old.grad;raw.userConfirmed=old.userConfirmed;raw.generatedAt=old.generatedAt;raw.source=old.source;}
+  const s=normalizeSpecies(raw,key||undefined);
+  if(!key){
+    const dup=findSpeciesByName(s.koreanName);
+    if(dup){FORM_PENDING=s;return askOverwriteForm(dup);}
+  }
+  doSaveSpeciesForm(s);
+}
+function askOverwriteForm(dup){
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">이미 있는 종</div><span style="width:22px;"></span></div>
+    <div class="sbody">
+      <div class="placeholder-note" style="margin-top:8px;color:#8B6F52;background:#FBF3EC;border-color:#E8D5C0;">
+        <b>${dup.koreanName}</b> — 도감에 이미 있어요.<br>방금 쓴 내용으로 <b>바꿀까요?</b><br><br>이 종으로 키우는 식물의 <b>기록은 그대로</b> 남아요.</div>
+      <button class="bigbtn" style="background:var(--warn);" onclick="confirmOverwriteForm('${dup.key}')">새 내용으로 바꾸기</button>
+      <button class="ghostbtn" style="color:var(--sub);" onclick="closeSheet()">취소</button>
+    </div>`);
+}
+function confirmOverwriteForm(key){
+  if(!FORM_PENDING)return closeSheet();
+  const old=SPECIES[key];
+  const s=FORM_PENDING;
+  s.key=key;s.speciesKey=key;
+  if(old){s.grad=old.grad;s.userConfirmed=old.userConfirmed;}
+  FORM_PENDING=null;
+  doSaveSpeciesForm(s);
+}
+async function doSaveSpeciesForm(s){
+  await saveSpecies(s);
+  closeSheet();
+  speciesKey=s.key;
+  refreshScreen('dogam');refreshScreen('species');refreshScreen('detail');
+  toast(`🌿 "${s.koreanName}" 저장했어요`);
+}
+
+/* ---------- 검수 도장 ---------- */
+async function toggleSpeciesConfirm(key){
+  const s=SPECIES[key];if(!s)return;
+  s.userConfirmed=!s.userConfirmed;
+  await saveSpecies(s);
+  refreshScreen('species');refreshScreen('dogam');
+  toast(s.userConfirmed?'✓ 검수 완료로 표시했어요':'검수 표시를 풀었어요');
+}
+
+/* ---------- 삭제 ---------- */
+function askDeleteSpecies(key){
+  const s=SPECIES[key];if(!s)return;
+  const used=PLANTS.filter(function(p){return p.speciesKey===key;});
+  if(used.length){
+    const names=used.map(function(p){return p.nickname||'이름없음';}).join(', ');
+    return showSheet(`<div class="grip"></div>
+      <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">삭제할 수 없어요</div><span style="width:22px;"></span></div>
+      <div class="sbody">
+        <div class="placeholder-note" style="margin-top:8px;color:#8B6F52;background:#FBF3EC;border-color:#E8D5C0;">
+          <b>${s.koreanName}</b>을(를) 쓰는 식물이 있어요 — ${names}<br><br>지우면 이 식물들이 물주기 정보를 잃어버립니다. 먼저 식물의 종을 다른 것으로 바꾸거나 보관함으로 보낸 뒤에 지워주세요.</div>
+        <button class="ghostbtn" style="color:var(--sub);" onclick="closeSheet()">알겠어요</button>
+      </div>`);
+  }
+  showSheet(`<div class="grip"></div>
+    <div class="shead"><button class="x" onclick="closeSheet()">✕</button><div class="st">종 삭제</div><span style="width:22px;"></span></div>
+    <div class="sbody">
+      <div class="placeholder-note" style="margin-top:8px;color:#8B6F52;background:#FBF3EC;border-color:#E8D5C0;">
+        <b>${s.koreanName}</b>을(를) 도감에서 지울까요?<br>이 종을 쓰는 식물은 없어요. 되돌릴 수 없습니다.</div>
+      <button class="bigbtn" style="background:var(--warn);" onclick="doDeleteSpecies('${key}')">삭제하기</button>
+      <button class="ghostbtn" style="color:var(--sub);" onclick="closeSheet()">취소</button>
+    </div>`);
+}
+async function doDeleteSpecies(key){
+  const s=SPECIES[key];if(!s)return;
+  const name=s.koreanName;
+  await dbDel('species',key);
+  delete SPECIES[key];
+  closeSheet();
+  go('dogam');refreshScreen('dogam');
+  toast(`"${name}" 도감에서 지웠어요`);
+}
+
 
 /* ---------- Render: SETTINGS ---------- */
 function renderSettings(){
